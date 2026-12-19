@@ -282,6 +282,12 @@ def gabarit(meta, corps, toc, nom, precedent, suivant, sommaire, groupe=None, nu
 <header class="entete"><div class="entete-int">
   <button type="button" class="btn-menu">sommaire</button>
   <a class="titre-site" href="index.html">calculabilité <span class="version">v2</span></a>
+  <div class="recherche" role="search">
+    <label for="champ-recherche">Chercher un résultat ou un chapitre</label>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="champ-recherche" placeholder="Chercher un théorème, une définition…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="liste-recherche">
+    <div class="resultats-recherche" hidden><ul id="liste-recherche" role="listbox" aria-label="Résultats de la recherche"></ul><p class="bilan-recherche" role="status"></p></div>
+  </div>
   <div class="selecteur" role="group" aria-label="Niveau de lecture">
     <button type="button" data-niveau="philo" title="Sens et implications"><span class="pastille philo" aria-hidden="true"></span>philosophique</button>
     <button type="button" data-niveau="tech" title="Preuves mathématiques"><span class="pastille tech" aria-hidden="true"></span>technique</button>
@@ -310,6 +316,8 @@ def gabarit(meta, corps, toc, nom, precedent, suivant, sommaire, groupe=None, nu
 <script src="assets/automates.js"></script>
 <script src="assets/niveaux.js"></script>
 <script src="assets/widgets.js"></script>
+<script src="assets/index-resultats.js"></script>
+<script src="assets/recherche.js"></script>
 </body>
 </html>
 """.format(tete_titre=html.escape(tete_titre), titre=titre, chapo=chapo, marge=marge, surtitre=surtitre, progression=progression, icones=ICONE_LUNE + ICONE_SOLEIL,
@@ -379,6 +387,19 @@ def archiver_programmes():
         z.write(os.path.join(os.path.dirname(ICI), "LICENSE-CODE"), "programmes/LICENSE-CODE")
 
 
+def ecrire_index_recherche(index_res, metas):
+    """assets/index-resultats.js : les chapitres, les annexes et tous les résultats, pour assets/recherche.js.
+    C'est un script et non un JSON chargé à la demande, pour que la recherche marche aussi en file://."""
+    import json
+    # n : nom, t : type, p : page, a : ancre, c : libellé du chapitre (pour les pages)
+    entrees = [{"n": metas[nom]["titre"], "t": "annexe" if g == "Annexes" else "chapitre", "p": nom, "a": "",
+                "c": metas[nom].get("court") or metas[nom]["titre"]} for nom, g in PAGES if g]
+    entrees += [{"n": re.sub(r"<[^>]+>", "", n), "t": t.lower(), "p": p, "a": i} for n, t, p, i in index_res]
+    with open(os.path.join(SITE, "assets", "index-resultats.js"), "w", encoding="utf-8") as f:
+        f.write("/* Produit par _sources/build.py : ne pas modifier à la main. */\nwindow.INDEX_RESULTATS = [\n"
+                + ",\n".join(json.dumps(e, ensure_ascii=False) for e in entrees) + "\n];\n")
+
+
 def construire():
     archiver_programmes()
     metas = {}
@@ -410,6 +431,7 @@ def construire():
     for nom, _ in PAGES:
         corps, toc = transformer(sources[nom], nom, index_res)
         rendus[nom] = (corps, toc)
+    ecrire_index_recherche(index_res, metas)
     # index alphabétique des résultats, injecté dans l'accueil
     def cle(t):
         return unicodedata.normalize("NFKD", re.sub(r"<[^>]+>|\$", "", t[0])).encode("ascii", "ignore").decode().lower()

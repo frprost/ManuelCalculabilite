@@ -13,6 +13,12 @@
 <header class="entete"><div class="entete-int">
   <button type="button" class="btn-menu">sommaire</button>
   <a class="titre-site" href="index.html">calculabilité <span class="version">v2</span></a>
+  <div class="recherche" role="search">
+    <label for="champ-recherche">Chercher un résultat ou un chapitre</label>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="champ-recherche" placeholder="Chercher un théorème, une définition…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="liste-recherche">
+    <div class="resultats-recherche" hidden><ul id="liste-recherche" role="listbox" aria-label="Résultats de la recherche"></ul><p class="bilan-recherche" role="status"></p></div>
+  </div>
   <div class="selecteur" role="group" aria-label="Niveau de lecture">
     <button type="button" data-niveau="philo" title="Sens et implications"><span class="pastille philo" aria-hidden="true"></span>philosophique</button>
     <button type="button" data-niveau="tech" title="Preuves mathématiques"><span class="pastille tech" aria-hidden="true"></span>technique</button>
@@ -112,5 +118,7 @@
 <script src="assets/automates.js"></script>
 <script src="assets/niveaux.js"></script>
 <script src="assets/widgets.js"></script>
+<script src="assets/index-resultats.js"></script>
+<script src="assets/recherche.js"></script>
 </body>
 </html>
