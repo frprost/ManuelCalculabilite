@@ -11,24 +11,23 @@
 </head>
 <body>
 <header class="entete"><div class="entete-int">
-  <button type="button" class="btn-menu" aria-label="Sommaire">☰ Sommaire</button>
-  <a class="titre-site" href="index.html">Calculabilité <span>·</span> un manuel à trois niveaux <span class="version">version 2</span></a>
-  <span class="selecteur-legende">Niveau de lecture :</span>
+  <button type="button" class="btn-menu">sommaire</button>
+  <a class="titre-site" href="index.html">calculabilité <span class="version">v2</span></a>
   <div class="selecteur" role="group" aria-label="Niveau de lecture">
-    <button type="button" data-niveau="philo" title="Sens et implications">Philosophique</button>
-    <button type="button" data-niveau="tech" title="Preuves mathématiques">Technique</button>
-    <button type="button" data-niveau="techno" title="Constructions complètes, machines de Turing">Technologique</button>
-    <button type="button" data-niveau="tout" title="Afficher les trois niveaux">Tout</button>
+    <button type="button" data-niveau="philo" title="Sens et implications"><span class="pastille philo" aria-hidden="true"></span>philosophique</button>
+    <button type="button" data-niveau="tech" title="Preuves mathématiques"><span class="pastille tech" aria-hidden="true"></span>technique</button>
+    <button type="button" data-niveau="techno" title="Constructions complètes, machines de Turing"><span class="pastille techno" aria-hidden="true"></span>technologique</button>
+    <button type="button" data-niveau="tout" title="Afficher les trois niveaux">tout</button>
   </div>
-  <button type="button" class="btn-theme" aria-label="Changer de thème" title="Clair / sombre">◐</button>
-</div></header>
+  <button type="button" class="btn-theme" aria-label="Changer de thème" title="Clair / sombre"><svg class="ic-lune" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-soleil" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg></button>
+</div><div class="progression" aria-hidden="true"><div style="width:100%"></div></div></header>
 <div class="page">
 <nav class="sommaire" aria-label="Sommaire"><ul><li><a href="index.html">Accueil et mode d’emploi</a></li></ul><h2>Entrer dans le sujet</h2><ol><li><a href="motivations.html"><span class="num">1</span>Motivations</a></li><li><a href="trois-approches.html"><span class="num">2</span>Trois approches du calcul</a></li></ol><h2>Modèles de calcul</h2><ol><li><a href="machines-turing.html"><span class="num">3</span>Machines de Turing</a></li><li><a href="fonctions-recursives.html"><span class="num">4</span>Fonctions récursives</a></li><li><a href="lambda-calcul.html"><span class="num">5</span>λ-calcul</a></li><li><a href="equivalence.html"><span class="num">6</span>Équivalence des modèles</a></li><li><a href="these-church.html"><span class="num">7</span>Thèse de Church-Turing</a></li></ol><h2>Théorèmes fondamentaux</h2><ol><li><a href="universalite.html"><span class="num">8</span>Universalité</a></li><li><a href="smn-recursion.html"><span class="num">9</span>s-m-n et récursion</a></li></ol><h2>Limites du calcul</h2><ol><li><a href="indecidabilite.html"><span class="num">10</span>Indécidabilité</a></li><li><a href="semi-decidabilite.html"><span class="num">11</span>Semi-décidabilité</a></li><li><a href="hierarchie-arithmetique.html"><span class="num">12</span>Hiérarchie arithmétique</a></li><li><a href="incompletude.html"><span class="num">13</span>Incomplétude</a></li><li><a href="equations-diophantiennes.html"><span class="num">14</span>Équations diophantiennes</a></li><li><a href="logique-types.html"><span class="num">15</span>Logique et types</a></li><li><a href="theories-decidables.html"><span class="num">16</span>Théories décidables</a></li><li><a href="mathematiques-indecidables.html"><span class="num">17</span>Mathématiques ordinaires</a></li><li><a href="kolmogorov-omega.html"><span class="num">18</span>Kolmogorov et Ω</a></li><li><a href="langages.html"><span class="num">19</span>Langages et grammaires</a></li></ol><h2>Complexité</h2><ol><li><a href="complexite.html"><span class="num">20</span>Complexité</a></li><li><a href="hasard-quantique.html"><span class="num">21</span>Hasard et quantique</a></li></ol><h2>Études de cas</h2><ol><li><a href="ackermann.html"><span class="num">22</span>Fonction d’Ackermann</a></li><li><a href="castors-affaires.html"><span class="num">23</span>Castors affairés</a></li><li><a href="calculabilite-ia.html"><span class="num">24</span>Calculabilité et IA</a></li><li><a href="autres-modeles.html" aria-current="page"><span class="num">25</span>Autres modèles</a></li></ol><h2>Annexes</h2><ol><li><a href="parcours.html">Parcours de lecture</a></li><li><a href="cantor.html">Diagonale de Cantor</a></li><li><a href="notations.html">Notations</a></li><li><a href="bases.html">Notions de base</a></li><li><a href="leibniz.html">Leibniz et le binaire</a></li><li><a href="programmes.html">Programmes Python</a></li><li><a href="bibliographie.html">Bibliographie</a></li></ol></nav>
-<main class="contenu">
+<aside class="marge" aria-label="Repères du chapitre"><div class="prerequis"><strong>Pré-requis</strong><a href="equivalence.html">Équivalence des modèles</a> · <a href="indecidabilite.html">Indécidabilité</a> · <a href="langages.html">Langages et grammaires</a></div><nav class="toc-locale" aria-label="Dans ce chapitre"><strong>Dans ce chapitre</strong><ol><li><a href="#machines-a-compteurs">Machines à compteurs</a></li><li><a href="#automates-a-pile">Automates à pile</a></li><li><a href="#probleme-de-correspondance-de-post">Problème de correspondance de Post</a></li><li><a href="#diophantiennes">Équations diophantiennes</a></li><li><a href="#systemes-multiplicatifs-fractran">Systèmes multiplicatifs : FRACTRAN</a></li><li><a href="#automates-cellulaires">Automates cellulaires</a></li><li><a href="#exercices">Exercices</a></li></ol></nav><p class="position">chapitre 25 sur 25</p></aside>
+<main class="contenu numerote">
+<p class="surtitre">Études de cas · chapitre 25</p>
 <h1>Autres modèles de calcul</h1>
 <p class="chapo pas-philo">Deux compteurs, des dominos, des fractions, une règle locale à deux états : l’universalité surgit dans des systèmes d’une simplicité déconcertante. Et une pile ne suffit pas.</p><p class="chapo seulement philo">Deux compteurs, des dominos, des fractions, une rangée de cases qui changent de couleur selon leurs voisines : la capacité de tout calculer surgit dans des systèmes d’une simplicité déconcertante.</p>
-<div class="prerequis"><strong>Pré-requis</strong><a href="equivalence.html">Équivalence des modèles</a> · <a href="indecidabilite.html">Indécidabilité</a> · <a href="langages.html">Langages et grammaires</a></div>
-<nav class="toc-locale" aria-label="Dans ce chapitre"><strong>Dans ce chapitre</strong><ol><li><a href="#machines-a-compteurs">Machines à compteurs</a></li><li><a href="#automates-a-pile">Automates à pile</a></li><li><a href="#probleme-de-correspondance-de-post">Problème de correspondance de Post</a></li><li><a href="#diophantiennes">Équations diophantiennes</a></li><li><a href="#systemes-multiplicatifs-fractran">Systèmes multiplicatifs : FRACTRAN</a></li><li><a href="#automates-cellulaires">Automates cellulaires</a></li><li><a href="#exercices">Exercices</a></li></ol></nav>
 
 
 
@@ -1436,7 +1435,7 @@ $$\begin{aligned}
 </div></details>
 </div></div>
 
-<nav class="nav-chap"><a href="calculabilite-ia.html"><small>← Précédent</small>Calculabilité et intelligence artificielle</a><a href="parcours.html" style="text-align:right"><small>Suivant →</small>Parcours de lecture</a></nav>
+<nav class="nav-chap" aria-label="Chapitres voisins"><a class="precedent" href="calculabilite-ia.html"><small>← précédent · chap. 24</small>Calculabilité et intelligence artificielle</a><a class="suivant" href="parcours.html"><small>suivant →</small>Parcours de lecture</a></nav>
 <footer class="pied">Calculabilité — manuel à trois niveaux de lecture. Auteurs : Frédéric Prost et Claude. Texte sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">CC BY-SA 4.0</a>, code sous licence MIT. Les mathématiques sont rendues par KaTeX (licence MIT), embarqué localement : le site se lit sans connexion.</footer>
 </main>
 </div>
