@@ -29,6 +29,8 @@ Les résultats énoncés sans démonstration sont signalés « cité pour inform
 | `_sources/build.py` | assemblage : gabarit, sommaire, numérotation, liens précédent/suivant |
 | `assets/style.css` | mise en page (thème clair et sombre) |
 | `assets/*.js` | simulateurs interactifs (machines de Turing, λ-calcul, Post, automates cellulaires) |
+| `assets/recherche.js`, `assets/index-resultats.js` | recherche dans les chapitres et les résultats ; l’index est produit par le build |
+| `assets/fonts/` | police EB Garamond |
 | `assets/programmes/` | programmes Python du niveau technologique (archive produite par le build : `assets/programmes.zip`) |
 | `assets/code/` | programmes de vérification |
 

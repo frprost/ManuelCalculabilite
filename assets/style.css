@@ -129,7 +129,7 @@ button, input, select, textarea { font: inherit; }
   :root:not([data-theme="light"]) .ic-soleil { display: block; }
 }
 /* recherche */
-.recherche { position: relative; flex: 1 1 220px; max-width: 320px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 1px solid var(--trait-fort); border-radius: 3px; background: var(--carte); color: var(--texte-2); }
+.recherche { position: relative; flex: 1 1 220px; min-width: 0; max-width: 320px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 1px solid var(--trait-fort); border-radius: 3px; background: var(--carte); color: var(--texte-2); }
 html:not(.js) .recherche { display: none; }
 .recherche:focus-within { border-color: var(--accent); }
 .recherche svg { flex: none; }
@@ -181,6 +181,7 @@ html:not(.js) .recherche { display: none; }
 
 /* ---------- Titres et texte ---------- */
 h1, h2, h3, h4 { font-family: var(--serif); }
+.surtitre, .position { font-variant-numeric: oldstyle-nums; }
 .surtitre { margin: 0; font-variant-caps: small-caps; letter-spacing: .1em; font-size: 18px; color: var(--accent); }
 h1 { font-size: 54px; font-weight: 500; line-height: 1.08; letter-spacing: -.01em; margin: 6px 0 18px; text-wrap: balance; }
 h2 { font-size: 30px; font-weight: 500; line-height: 1.2; margin: 56px 0 14px; }
@@ -201,11 +202,11 @@ li { margin: 4px 0; }
 code, kbd { font-family: var(--mono); font-size: .78em; background: var(--code-fond); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
 pre { font-family: var(--mono); font-size: 14px; line-height: 1.5; background: var(--code-fond); padding: 12px 14px; border-radius: 3px; overflow-x: auto; }
 pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
-.katex { font-size: 1.08em; }
+.katex { font-size: 1.02em; }   /* accordé à l'œil sur la hauteur des lettres d'EB Garamond */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; position: relative; }
 .katex .katex-mathml { width: 1px; height: 1px; overflow: hidden; }
 blockquote { margin: 20px 0 20px 2em; padding: 0; font-style: italic; }
-table { border-collapse: collapse; font-size: 18px; line-height: 1.45; margin: 16px 0 22px; display: block; overflow-x: auto; max-width: 100%; }
+table { position: relative; border-collapse: collapse; font-size: 18px; line-height: 1.45; margin: 16px 0 22px; display: block; overflow-x: auto; max-width: 100%; }
 th, td { border: 0; border-bottom: 1px solid var(--trait); padding: 7px 16px 7px 0; text-align: left; vertical-align: top; }
 th { font-weight: 400; font-variant-caps: small-caps; letter-spacing: .06em; color: var(--texte-2); border-bottom-color: var(--trait-fort); }
 figure { margin: 24px 0; }
@@ -262,6 +263,7 @@ html.js.n-philo .contenu:not(.philo-tout) > .resultat.sans-philo, html.js.n-phil
 html.js .resultat.vue-philo > .enonce { display: none; }
 html.js .seulement { display: none; }
 html.js.n-philo .seulement.philo, html.js.n-tech .seulement.tech, html.js.n-techno .seulement.techno, html.js.tout .seulement { display: block; }
+.clair { margin-bottom: 16px; }
 .clair > :last-child { margin-bottom: 0; }
 .en-clair { font-weight: 500; }
 
@@ -285,7 +287,7 @@ details > summary { cursor: pointer; font-style: italic; font-size: 18px; color:
 details > summary:hover { color: var(--texte); }
 details.corrige { margin: 8px 0 6px; }
 details.corrige[open] > summary { margin-bottom: 6px; }
-.texte-corrige { overflow-x: auto; overflow-y: hidden; }
+.texte-corrige { position: relative; overflow-x: auto; overflow-y: hidden; }
 details.source { margin: 14px 0; border: 1px solid var(--trait-fort); border-radius: 3px; background: var(--fond); }
 details.source > summary { padding: 8px 12px; }
 details.source pre { margin: 0; max-height: 40em; overflow: auto; border-radius: 0 0 3px 3px; }
@@ -348,6 +350,10 @@ ol.biblio > li { margin: 0 0 8px; }
 
 /* ---------- Écrans moyens : la marge passe au-dessus du texte ---------- */
 @media (max-width: 1200px) {
+  .entete-int { gap: 10px 12px; }
+  .recherche { flex-basis: 150px; }
+  .selecteur { font-size: 17px; }
+  .selecteur button { padding: 0 10px 2px; gap: 6px; }
   .page { grid-template-columns: 210px minmax(0, 680px); grid-template-areas: "sommaire marge" "sommaire contenu"; grid-template-rows: auto 1fr; }
   .marge { position: static; padding: 18px 0 12px; border-bottom: 1px solid var(--trait); gap: 4px; line-height: 1.45; }
   .marge strong { display: inline; margin: 0 .5em 0 0; }
@@ -381,10 +387,13 @@ ol.biblio > li { margin: 0 0 8px; }
 }
 @media (max-width: 480px) {
   .contenu p { text-align: left; }
-  .selecteur { font-size: 15.5px; letter-spacing: .02em; }
-  .selecteur button { gap: 5px; padding: 0 3px 2px; }
+  /* une formule trop large défile dans son bloc, sans élargir la page */
+  .enonce, .niveau, .corps-exo { position: relative; overflow-x: auto; overflow-y: hidden; }
+  .selecteur { font-size: 15px; letter-spacing: 0; }
+  .selecteur button { gap: 4px; padding: 0 3px 2px; }
   .selecteur .pastille { width: 6px; height: 6px; }
-  .onglets { gap: 0 16px; font-size: 17px; letter-spacing: .03em; }
+  .onglets { gap: 0 12px; font-size: 15.5px; letter-spacing: .02em; }
+  .onglets button { gap: 5px; }
 }
 
 /* ---------- Impression ---------- */
@@ -397,6 +406,7 @@ ol.biblio > li { margin: 0 0 8px; }
   body { font-size: 11pt; line-height: 1.45; }
   h1 { font-size: 24pt; } h2 { font-size: 16pt; } h3 { font-size: 13pt; } .chapo { font-size: 13pt; }
   h1, h2, h3, h4, .entete-res { break-after: avoid; }
+  .entete-res { break-inside: avoid; }
   a { color: #000; }
   .entete, .sommaire, .marge, .onglets, .widget button, .nav-chap { display: none !important; }
   .page { display: block; max-width: none; padding: 0; }
@@ -405,3 +415,5 @@ ol.biblio > li { margin: 0 0 8px; }
   .niveau-titre { display: block !important; }
   pre, .atelier pre, details.source pre, .sortie, .programme { max-height: none; white-space: pre-wrap; }
 }
+/* les flèches de KaTeX (\vec) sont des SVG dans une boîte de largeur nulle */
+.katex svg { max-width: none; }

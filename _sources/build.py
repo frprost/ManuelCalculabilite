@@ -226,6 +226,17 @@ ICONE_SOLEIL = ('<svg class="ic-soleil" aria-hidden="true" width="18" height="18
                 'M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg>')
 
 
+def espaces_insecables(h):
+    """Espaces insécables devant : ; ? ! » et après «, hors balises, formules et code (typographie française)."""
+    morceaux = re.split(r"(<(pre|code|script|style|textarea|svg)\b.*?</\2>|<[^>]*>|\$\$.*?\$\$|\$[^$\n]+?\$)", h, flags=re.S)
+    sortie = []
+    for i in range(0, len(morceaux), 3):
+        sortie.append(re.sub(r"« ", "«\u00a0", re.sub(r" (?=[:;?!»](?:[\s)»,.]|$))", "\u00a0", morceaux[i])))
+        if i + 1 < len(morceaux):
+            sortie.append(morceaux[i + 1])
+    return "".join(sortie)
+
+
 def gabarit(meta, corps, toc, nom, precedent, suivant, sommaire, groupe=None, num=None, total=0):
     """precedent et suivant : (page, titre, numéro de chapitre ou None) ; num : numéro du chapitre, None hors chapitres."""
     titre = meta.get("titre", "")
@@ -460,7 +471,7 @@ def construire():
         return nom, metas[nom]["titre"], numero.get(nom)
     for k, (nom, g) in enumerate(PAGES):
         corps, toc = rendus[nom]
-        sortie = gabarit(metas[nom], corps, toc, nom, voisin(k - 1), voisin(k + 1), sommaire(nom), g, numero.get(nom), len(chapitres))
+        sortie = gabarit(metas[nom], espaces_insecables(corps), toc, nom, voisin(k - 1), voisin(k + 1), sommaire(nom), g, numero.get(nom), len(chapitres))
         with open(os.path.join(SITE, nom), "w", encoding="utf-8") as f:
             f.write(sortie)
     print("%d pages, %d résultats indexés" % (len(PAGES), len(index_res)))
