@@ -47,7 +47,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="ordre"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Ordre, soustraction et règles de calcul</div></div>
+<div class="resultat theoreme italique" id="ordre"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Ordre, soustraction et règles de calcul</div></div>
 <div class="enonce">
 <p>On pose $a\le b$ s’il existe $c\in\N$ tel que $b=a+c$ ; cet entier $c$ est alors unique, on le note $b-a$. On écrit $a&lt;b$ si $a\le b$ et $a\ne b$, c’est-à-dire si $b\ge a+1$. Alors :</p>
 <ol>
@@ -65,7 +65,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="bon-ordre"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Bon ordre et récurrence forte</div></div>
+<div class="resultat theoreme italique" id="bon-ordre"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Bon ordre et récurrence forte</div></div>
 <div class="enonce">
 <ol>
 <li>(Bon ordre) Toute partie non vide de $\N$ a un plus petit élément.</li>
@@ -79,7 +79,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="division"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Division euclidienne</div></div>
+<div class="resultat theoreme italique" id="division"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Division euclidienne</div></div>
 <div class="enonce"><p>Pour tous $a\in\N$ et $b\ge1$, il existe un unique couple $(q,r)$ tel que $a=bq+r$ et $0\le r&lt;b$. On note $q=\lfloor a/b\rfloor$ (quotient) et $r=a\bmod b$ (reste).</p></div>
 <div class="niveau" data-niveau="philo"><p>Partager $a$ objets en paquets de $b$ : il y a une seule façon de le faire si l’on exige qu’il reste moins d’un paquet. Cette opération, avec l’algorithme d’Euclide qui en découle, est le plus ancien algorithme encore utilisé quotidiennement : il sert, entre autres, au chiffrement des communications sur Internet.</p></div>
 <div class="niveau" data-niveau="tech">
@@ -110,7 +110,7 @@
 <div class="niveau" data-niveau="philo"><p>Les nombres premiers sont les « atomes » de la multiplication : on ne peut pas les casser en produit de nombres plus petits. Le théorème fondamental de l’arithmétique, ci-dessous, dit que tout entier est fait de ces atomes, d’une seule manière. Ni $0$ ni $1$ ne sont premiers : $1$ est l’élément neutre (le « produit vide »), et l’exclure est exactement ce qui rend la décomposition unique.</p></div>
 </div>
 
-<div class="resultat theoreme" id="infinite-premiers"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Diviseur premier et infinité des nombres premiers (Euclide)</div></div>
+<div class="resultat theoreme italique" id="infinite-premiers"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Diviseur premier et infinité des nombres premiers (Euclide)</div></div>
 <div class="enonce"><ol>
 <li>Tout entier $n\ge2$ a au moins un diviseur premier : son plus petit diviseur $d>1$ est premier. Si $n$ est composé, ce diviseur vérifie $d^2\le n$.</li>
 <li>Il existe une infinité de nombres premiers.</li>
@@ -126,7 +126,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="lemme-euclide"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Lemme d’Euclide</div></div>
+<div class="resultat theoreme italique" id="lemme-euclide"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Lemme d’Euclide</div></div>
 <div class="enonce"><p>Si un nombre premier $p$ divise un produit $ab$, alors $p\mid a$ ou $p\mid b$. Plus généralement, si $p\mid a_1a_2\cdots a_k$, alors $p$ divise l’un des $a_i$.</p></div>
 <div class="niveau" data-niveau="philo"><p>C’est la propriété qui fait des nombres premiers de vrais atomes. Elle est fausse pour les nombres composés : $6$ divise $4\times9=36$ sans diviser ni $4$ ni $9$. Elle n’a rien d’évident : pourquoi un nombre qui ne « voit » ni $a$ ni $b$ verrait-il leur produit ? La preuve ci-dessous repose sur la division euclidienne, c’est-à-dire, au fond, sur un algorithme.</p></div>
 <div class="niveau" data-niveau="tech">
@@ -141,7 +141,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="decomposition"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème fondamental de l’arithmétique</div></div>
+<div class="resultat theoreme italique" id="decomposition"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème fondamental de l’arithmétique</div></div>
 <div class="enonce"><p>Tout entier $n\ge1$ s’écrit comme un produit de nombres premiers
 $$n=p_1p_2\cdots p_k\qquad(k\ge0,\ p_1\le p_2\le\cdots\le p_k),$$
 et cette écriture est unique (pour $n=1$, c’est le produit vide, $k=0$). En regroupant les facteurs égaux : $n=\prod_{i\ge1}\mathrm{Pr}(i)^{e_i}$, où $\mathrm{Pr}(i)$ est le $i$-ième nombre premier et où les exposants $e_i\in\N$, presque tous nuls, sont déterminés par $n$.</p></div>

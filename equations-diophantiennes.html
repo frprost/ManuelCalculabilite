@@ -64,7 +64,7 @@ $$E=\{(a_1,\dots,a_m)\in\N^m:\exists x_1,\dots,x_n\in\N\ \ D(\vec a,\vec x)=0\}.
 <div class="niveau" data-niveau="techno"><p>Les ensembles diophantiens sont semi-décidables : pour savoir si $a\in E$, on essaie les $n$-uplets d’inconnues l’un après l’autre (par exemple par somme croissante), et l’on s’arrête si l’un d’eux annule $D$. Le programme s’arrête si $a\in E$, et tourne indéfiniment sinon. Toute la question du chapitre est de savoir si l’on peut faire mieux.</p></div>
 </div>
 
-<div class="resultat theoreme" id="reecritures"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Trois réécritures d’une équation</div></div>
+<div class="resultat theoreme italique" id="reecritures"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Trois réécritures d’une équation</div></div>
 <div class="enonce">
 <ol>
 <li><strong>Systèmes.</strong> Le système $D_1=0,\dots,D_k=0$ a les mêmes solutions que l’équation unique $D_1^2+\cdots+D_k^2=0$. Une équation s’écrit aussi $D_g=D_d$ avec deux polynômes à coefficients positifs.</li>
@@ -95,14 +95,14 @@ $$E=\{(a_1,\dots,a_m)\in\N^m:\exists x_1,\dots,x_n\in\N\ \ D(\vec a,\vec x)=0\}.
 
 <p>Les cinq résultats qui suivent préparent le sens difficile du <a href="#mrdp">théorème de Matiyasevich-Robinson-Davis-Putnam</a>, énoncé et démontré ensuite ; on suit l’exposé de Martin Davis (« Hilbert’s tenth problem is unsolvable », 1973). Les variables désignent des entiers naturels, et « diophantien » a le sens de la <a href="#def-diophantien">définition</a> ci-dessus. Le sens facile de MRDP a déjà été vu : un ensemble diophantien est semi-décidable. Tout le travail porte sur la réciproque, et le point clé est de montrer que l’exponentielle, qui croît trop vite pour un polynôme, est pourtant diophantienne.</p>
 
-<div class="resultat theoreme sans-philo" id="dioph-clotures"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Premières relations diophantiennes</div></div>
+<div class="resultat theoreme sans-philo italique" id="dioph-clotures"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Premières relations diophantiennes</div></div>
 <div class="enonce"><p>Les relations diophantiennes sont closes par $\wedge$, $\vee$, $\exists$ et substitution de fonctions diophantiennes. Les relations $a\le b$, $a&lt;b$, $a\ne b$, $a\mid b$, « $A\equiv B\pmod M$ » (pour des polynômes $A,B,M$), « $r$ est le reste de $a$ modulo $m$ » et « $q=\lfloor a/b\rfloor$ » sont diophantiennes.</p></div>
 <div class="niveau" data-niveau="tech">
 <p>$P=0\wedge Q=0\iff P^2+Q^2=0$ ; $P=0\vee Q=0\iff PQ=0$ (en renommant les inconnues pour qu’elles soient distinctes) ; $\exists x\,\exists\vec y\,P=0$ est déjà de la bonne forme ; $R(f(\vec a))\iff\exists z\,(z=f(\vec a)\wedge R(z))$. Puis $a\le b\iff\exists z\,a+z=b$ ; $a&lt;b\iff a+1\le b$ ; $a\ne b\iff a&lt;b\vee b&lt;a$ ; $a\mid b\iff\exists z\,b=az$ ; $A\equiv B\pmod M\iff\exists w\,(A-B-Mw)(A-B+Mw)=0$ (un multiple de $M$, de signe quelconque) ; $r=a\bmod m\iff r&lt;m\wedge a\equiv r\pmod m$ ; $q=\lfloor a/b\rfloor\iff\exists r\,(a=qb+r\wedge r&lt;b)$.</p>
 </div>
 </div>
 
-<div class="resultat theoreme sans-philo" id="pell"><div class="entete-res"><div class="type">Lemme</div><div class="nom">L’équation de Pell</div></div>
+<div class="resultat theoreme sans-philo italique" id="pell"><div class="entete-res"><div class="type">Lemme</div><div class="nom">L’équation de Pell</div></div>
 <div class="enonce"><p>Soit $a\ge2$, $d=a^2-1$, et $x_n,y_n$ les entiers définis par $x_n+y_n\sqrt d=(a+\sqrt d)^n$ ($n\ge0$). Alors :</p>
 <ol>
 <li>les solutions $(x,y)\in\N^2$ de $x^2-dy^2=1$ sont exactement les $(x_n,y_n)$ ;</li>
@@ -123,7 +123,7 @@ $$E=\{(a_1,\dots,a_m)\in\N^m:\exists x_1,\dots,x_n\in\N\ \ D(\vec a,\vec x)=0\}.
 </div>
 </div>
 
-<div class="resultat theoreme" id="pell-diophantien"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les solutions de Pell sont diophantiennes (Davis, d’après Matiyasevich)</div></div>
+<div class="resultat theoreme italique" id="pell-diophantien"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les solutions de Pell sont diophantiennes (Davis, d’après Matiyasevich)</div></div>
 <div class="enonce"><p>La relation « $a\ge2$, $k\ge1$ et $y=y_k(a)$ » est diophantienne. Plus précisément, pour $a\ge2$ et $k\ge1$, on a $x=x_k(a)$ et $y=y_k(a)$ si et seulement s’il existe $u,v,s,t,b,r,p,q,c,d',e$ tels que :</p>
 $$\begin{array}{ll}
 \text{(I)}\ x^2-(a^2-1)y^2=1 & \text{(V)}\ b=1+4py=a+qu\\
@@ -146,7 +146,7 @@ $$\begin{array}{ll}
 </div>
 </div>
 
-<div class="resultat theoreme sans-philo" id="exp-diophantienne"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Exponentielle, coefficients binomiaux et factorielle sont diophantiens</div></div>
+<div class="resultat theoreme sans-philo italique" id="exp-diophantienne"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Exponentielle, coefficients binomiaux et factorielle sont diophantiens</div></div>
 <div class="enonce"><p>Les relations $m=n^k$, $z=\binom nk$ et $m=n!$ sont diophantiennes.</p></div>
 <div class="niveau" data-niveau="tech">
 <p><em>Exponentielle.</em> Si $k=0$, $m=1$ ; si $n=0$ et $k\ge1$, $m=0$. Soit $n,k\ge1$. Posons $z=y_{k+1}(n+1)$ ; par le <a href="#pell">lemme</a> (4), $z\ge(2n+1)^k>n^k$. Prenons $a>n+z$ et $M=2an-n^2-1$ ; alors $M\ge2a-n-1\ge a>z>n^k$ (car $n\ge1$). Par le lemme (3), $n^k\equiv x_k(a)-y_k(a)(a-n)\pmod M$. Donc $m=n^k$ si et seulement si il existe $z,a,x,y$ avec : $z=y_{k+1}(n+1)$, $a>n+z$, $y=y_k(a)$, $x^2-(a^2-1)y^2=1$ (ce qui force $x=x_k(a)$), $m<2an-n^2-1$ et $m\equiv x-y(a-n)\pmod{2an-n^2-1}$. Tout cela est diophantien par la <a href="#pell-diophantien">proposition précédente</a> et le <a href="#dioph-clotures">lemme de clôture</a>.</p>
@@ -155,7 +155,7 @@ $$\begin{array}{ll}
 </div>
 </div>
 
-<div class="resultat theoreme" id="quantificateur-borne"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Le quantificateur universel borné (Davis, Putnam, Robinson, 1961)</div></div>
+<div class="resultat theoreme italique" id="quantificateur-borne"><div class="entete-res"><div class="type">Lemme <span class="attribution">— Davis, Putnam, Robinson, 1961</span></div><div class="nom">Le quantificateur universel borné</div></div>
 <div class="enonce"><p>Si $P(y,k,\vec x,\vec v)$ est un polynôme, la relation $R(y,\vec v)\iff\forall k\ (1\le k\le y\Rightarrow\exists\vec x\ P(y,k,\vec x,\vec v)=0)$ est diophantienne.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Une affirmation de la forme « pour tout $k$ de 1 à $y$, il existe une solution… » peut s’écrire comme une seule équation.</p>
@@ -173,7 +173,7 @@ $$1+ct=M,\qquad M\ \Big|\ \prod_{j=0}^{u}(a_i-j)\ \ (i=1,\dots,m),\qquad M\mid P
 </div>
 </div>
 
-<div class="resultat theoreme" id="mrdp"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de Matiyasevich-Robinson-Davis-Putnam (1970)</div></div>
+<div class="resultat theoreme italique" id="mrdp"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1970</span></div><div class="nom">Théorème de Matiyasevich-Robinson-Davis-Putnam</div></div>
 <div class="enonce"><p>Un ensemble $A\subseteq\N$ est semi-décidable si et seulement s’il est <strong>diophantien</strong> : il existe un polynôme $P(x,y_1,\dots,y_k)$ à coefficients entiers tel que $x\in A\iff\exists y_1,\dots,y_k\in\N\ P(x,\vec y)=0$. Par conséquent, le <strong>dixième problème de Hilbert</strong> (trouver une méthode qui décide si une équation polynomiale à coefficients entiers a une solution entière) n’a pas de solution.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Un ensemble de nombres peut être listé par un programme si et seulement s’il peut être décrit par une équation polynomiale à coefficients entiers. Par conséquent, aucune méthode ne peut dire si une équation quelconque a des solutions entières.</p>
@@ -200,7 +200,7 @@ $$1+ct=M,\qquad M\ \Big|\ \prod_{j=0}^{u}(a_i-j)\ \ (i=1,\dots,m),\qquad M\mid P
 
 <p>Le théorème MRDP identifie deux classes définies indépendamment, à deux mille ans d’intervalle : les ensembles diophantiens et les ensembles semi-décidables. Tout ce que l’on sait des seconds se transporte aux premiers. Les résultats qui suivent sont, pour la plupart, des théorèmes de calculabilité déjà établis dans ce manuel, relus en arithmétique ; ils donnent des énoncés sur les nombres qu’aucun arithméticien n’aurait songé à conjecturer.</p>
 
-<div class="resultat theoreme" id="clotures-mrdp"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">Ce que sont les ensembles diophantiens</div></div>
+<div class="resultat theoreme italique" id="clotures-mrdp"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">Ce que sont les ensembles diophantiens</div></div>
 <div class="enonce">
 <ol>
 <li>L’ensemble des nombres premiers, l’ensemble des puissances de 2, et plus généralement tout ensemble décidable, sont diophantiens.</li>
@@ -219,7 +219,7 @@ $$1+ct=M,\qquad M\ \Big|\ \prod_{j=0}^{u}(a_i-j)\ \ (i=1,\dots,m),\qquad M\mid P
 </div>
 </div>
 
-<div class="resultat theoreme" id="equation-universelle"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Équation diophantienne universelle</div></div>
+<div class="resultat theoreme italique" id="equation-universelle"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Équation diophantienne universelle</div></div>
 <div class="enonce"><p>Il existe un polynôme $U(a,k,y_1,\dots,y_n)$ à coefficients entiers tel que, pour tout ensemble diophantien $E\subseteq\N$, il existe un entier $k$ avec</p>
 $$E=\{a:\exists y_1,\dots,y_n\in\N\ \ U(a,k,\vec y)=0\}.$$
 <p>On peut choisir $U$ de degré au plus 4.</p></div>
@@ -239,7 +239,7 @@ $$U(a,k,c,\vec y)=\big(2c-(a+k)(a+k+1)-2a\big)^2+P(c,\vec y)^2 .$$
 </div>
 </div>
 
-<div class="resultat theoreme" id="polynome-premiers"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Un polynôme dont les valeurs positives sont les nombres premiers (Putnam, 1960)</div></div>
+<div class="resultat theoreme italique" id="polynome-premiers"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Putnam, 1960</span></div><div class="nom">Un polynôme dont les valeurs positives sont les nombres premiers</div></div>
 <div class="enonce"><p>Pour tout ensemble diophantien $E\subseteq\N$, il existe un polynôme $Q(a,y_1,\dots,y_n)$ à coefficients entiers dont l’ensemble des valeurs strictement positives, quand $a,\vec y$ parcourent $\N$, est exactement $E\setminus\{0\}$. En particulier, il existe un polynôme dont les valeurs positives sont exactement les nombres premiers.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Il existe un polynôme à plusieurs variables dont les valeurs positives, quand on remplace les variables par des entiers, sont exactement les nombres premiers.</p>
@@ -255,7 +255,7 @@ $$U(a,k,c,\vec y)=\big(2c-(a+k)(a+k+1)-2a\big)^2+P(c,\vec y)^2 .$$
 </div>
 </div>
 
-<div class="resultat theoreme" id="pas-de-borne"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Pas de borne calculable sur les solutions</div></div>
+<div class="resultat theoreme italique" id="pas-de-borne"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Pas de borne calculable sur les solutions</div></div>
 <div class="enonce"><p>Pour une équation diophantienne $D$ de code $e$, notons $m(e)$ le plus petit entier $m$ tel que $D$ a une solution dont toutes les inconnues sont au plus $m$, et $m(e)=0$ si $D$ n’a pas de solution. Aucune fonction calculable $f$ ne vérifie $m(e)\le f(e)$ pour tout $e$.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> On ne peut pas calculer, à partir d’une équation, jusqu’où il faut chercher ses solutions : elles peuvent être cachées arbitrairement loin.</p>
@@ -265,7 +265,7 @@ $$U(a,k,c,\vec y)=\big(2c-(a+k)(a+k+1)-2a\big)^2+P(c,\vec y)^2 .$$
 <div class="niveau" data-niveau="techno"><p>La fonction <code>pell</code> de <a href="assets/code/diophante.py">diophante.py</a> calcule la plus petite solution par fractions continues. Pour $d=109$ elle vaut déjà $x=158\,070\,671\,986\,249$, $y=15\,140\,424\,455\,100$ ; une recherche exhaustive sur $y$, à un milliard d’essais par seconde, demanderait environ quatre heures, quand le développement en fraction continue la donne en quelques dizaines d’opérations. Pour une équation quelconque, aucune méthode de ce genre n’existe en général.</p></div>
 </div>
 
-<div class="resultat theoreme" id="conjectures"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les conjectures de forme Π₁ sont des équations sans solution</div></div>
+<div class="resultat theoreme italique" id="conjectures"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les conjectures de forme Π₁ sont des équations sans solution</div></div>
 <div class="enonce">
 <ol>
 <li>Pour tout énoncé de la forme $\forall n\ R(n)$, avec $R$ décidable, on peut calculer une équation diophantienne qui n’a pas de solution si et seulement si l’énoncé est vrai.</li>

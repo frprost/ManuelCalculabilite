@@ -119,7 +119,7 @@ $$\mathbf2\,\mathbf3\to_\beta\lambda x.\,\mathbf3(\mathbf3\,x)\twoheadrightarrow
 </div>
 
 
-<div class="resultat theoreme" id="church-rosser"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Confluence (Church-Rosser, 1936)</div></div>
+<div class="resultat theoreme italique" id="church-rosser"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Church-Rosser, 1936</span></div><div class="nom">Confluence</div></div>
 <div class="enonce"><p>Si $M\twoheadrightarrow_\beta N_1$ et $M\twoheadrightarrow_\beta N_2$, il existe $Q$ tel que $N_1\twoheadrightarrow_\beta Q$ et $N_2\twoheadrightarrow_\beta Q$. En particulier, un terme a au plus une forme normale.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Quel que soit l’ordre dans lequel on effectue les remplacements, on ne peut pas aboutir à deux résultats finaux différents.</p>
@@ -141,7 +141,7 @@ $$\frac{}{x\Rightarrow x}\qquad\frac{M\Rightarrow M'}{\lambda x.M\Rightarrow\lam
 </div>
 </div>
 
-<div class="resultat theoreme" id="tete-faible"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Normalisation de tête faible</div></div>
+<div class="resultat theoreme italique" id="tete-faible"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Normalisation de tête faible</div></div>
 <div class="enonce">
 <p>La <strong>réduction de tête faible</strong> $\to_t$ contracte le rédex le plus à gauche lorsqu’il n’est pas sous une abstraction :</p>
 $$(\lambda y.P)\,Q\,M_1\cdots M_n\ \to_t\ P[y:=Q]\,M_1\cdots M_n\qquad(n\ge0),$$
@@ -168,7 +168,7 @@ $$(\lambda y.P)\,Q\,M_1\cdots M_n\ \to_t\ P[y:=Q]\,M_1\cdots M_n\qquad(n\ge0),$$
 </div>
 </div>
 
-<div class="resultat theoreme" id="normalisation"><div class="entete-res"><div class="type">Théorème</div><div class="nom">La stratégie normale trouve la forme normale</div></div>
+<div class="resultat theoreme italique" id="normalisation"><div class="entete-res"><div class="type">Théorème</div><div class="nom">La stratégie normale trouve la forme normale</div></div>
 <div class="enonce"><p>Si $M$ a une forme normale, la stratégie qui réduit toujours le rédex le plus à gauche et le plus externe (<em>ordre normal</em>) l’atteint.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Il existe une stratégie de calcul, toujours la même, qui trouve le résultat final chaque fois qu’il en existe un : effectuer toujours le remplacement le plus à gauche et le plus extérieur.</p>
@@ -184,7 +184,7 @@ $$(\lambda y.P)\,Q\,M_1\cdots M_n\ \to_t\ P[y:=Q]\,M_1\cdots M_n\qquad(n\ge0),$$
 <div class="lambda-widget"><pre class="src">(λx.y) ((λx.x x) (λx.x x))</pre></div></div>
 </div>
 
-<div class="resultat theoreme" id="standardisation"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Standardisation (Curry et Feys, 1958)</div></div>
+<div class="resultat theoreme italique" id="standardisation"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Curry et Feys, 1958</span></div><div class="nom">Standardisation</div></div>
 <div class="enonce"><p>Si $M\twoheadrightarrow_\beta N$, il existe une réduction <strong>standard</strong> de $M$ à $N$ : on réduit d’abord en tête faible, puis on traite les sous-termes de gauche à droite, sans jamais revenir sur un sous-terme déjà quitté. Formellement, la relation $M\twoheadrightarrow_sN$ est définie par :</p>
 <ul>
 <li>(S1) si $M\to_t^*x$ (une variable), alors $M\twoheadrightarrow_sx$ ;</li>
@@ -243,7 +243,7 @@ $$(\lambda y.P)\,Q\,M_1\cdots M_n\ \to_t\ P[y:=Q]\,M_1\cdots M_n\qquad(n\ge0),$$
 </div>
 </div>
 
-<div class="resultat theoreme" id="programmes-lambda"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Arithmétique, booléens et point fixe en λ-calcul</div></div>
+<div class="resultat theoreme italique" id="programmes-lambda"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Arithmétique, booléens et point fixe en λ-calcul</div></div>
 <div class="enonce">
 <p>Les termes suivants vérifient, pour tous entiers $m,n$ et termes $M,N,G$ :</p>
 $$\begin{aligned}
@@ -340,7 +340,7 @@ forme normale : λx0.λx1.x0 (x0 (x0 (x0 (x0 (x0 x1)))))
 <tr><td>Égalité</td><td>$\chi_=(x,y)=1$ si $x=y$, $0$ sinon</td><td><a href="fonctions-recursives.html#f-eq">définition</a></td><td><a href="machines-turing.html#f-eq">machine</a></td><td><a href="#f-eq">terme</a></td></tr>
 <tr><td>Quotient (minimisation)</td><td>$\mathrm{quot}(x,y)=\lfloor x/y\rfloor$ si $y\ge1$, indéfini si $y=0$</td><td><a href="fonctions-recursives.html#f-div">définition</a></td><td><a href="machines-turing.html#f-div">machine</a></td><td><a href="#f-div">terme</a></td></tr>
 </table>
-<div class="resultat theoreme" id="f-iteration"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Itération, récurrence et couples</div></div>
+<div class="resultat theoreme italique" id="f-iteration"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Itération, récurrence et couples</div></div>
 <div class="enonce">
 <p>Pour tous termes $F,X$ et tout entier $n$, on note $F^n\,X$ le terme $F(F(\cdots(F\,X)\cdots))$ ($n$ fois $F$).</p>
 <ol>

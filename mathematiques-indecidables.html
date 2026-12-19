@@ -43,7 +43,7 @@
 </div>
 
 
-<div class="resultat theoreme" id="collatz-generalise"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les problèmes de Collatz généralisés sont indécidables (Conway, 1972)</div></div>
+<div class="resultat theoreme italique" id="collatz-generalise"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Conway, 1972</span></div><div class="nom">Les problèmes de Collatz généralisés sont indécidables</div></div>
 <div class="enonce"><p>Une <strong>fonction de Collatz généralisée</strong> est une fonction $g:\N\to\N$ définie par un entier $M\ge1$ et des rationnels $c_0,\dots,c_{M-1}$, par $g(n)=c_r\,n$ lorsque $n\equiv r\pmod M$ (on suppose les $c_r$ choisis de sorte que $g(n)$ soit toujours entier). Il n’existe pas d’algorithme qui, étant donné $g$ et $n$, décide si la suite $n,g(n),g(g(n)),\dots$ atteint un point fixe.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Partons d’un nombre ; s’il est pair on le divise par 2, s’il est impair on le multiplie par 3 et on ajoute 1 ; et l’on recommence. Pour des règles qui ressemblent à celle-là, on ne peut pas décider en général si la suite obtenue finit par s’arrêter sur une valeur.</p>
@@ -62,7 +62,7 @@
 </div>
 
 
-<div class="resultat theoreme" id="matrices-post"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Une question indécidable sur les produits de matrices entières</div></div>
+<div class="resultat theoreme italique" id="matrices-post"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Une question indécidable sur les produits de matrices entières</div></div>
 <div class="enonce"><p>Il n’existe pas d’algorithme qui, étant donné une liste finie de matrices $3\times3$ à coefficients entiers, décide s’il existe un produit non vide de ces matrices (avec répétitions permises) dont les coefficients $(1,3)$ et $(2,3)$ sont égaux.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> On dispose d’une petite liste de tableaux de nombres entiers (des matrices) qu’on peut multiplier entre eux autant de fois qu’on veut, dans l’ordre qu’on veut. On ne peut pas décider en général si l’un de ces produits aura une propriété très simple, comme deux nombres égaux à des places fixées.</p>
@@ -87,7 +87,7 @@ $$N(u,v)=\begin{pmatrix}(k+1)^{|u|}&0&\sigma(u)\\0&(k+1)^{|v|}&\sigma(v)\\0&0&1\
 </div>
 
 
-<div class="resultat theoreme" id="pavage-origine"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Le problème du pavage avec tuile d’origine est indécidable</div></div>
+<div class="resultat theoreme italique" id="pavage-origine"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Le problème du pavage avec tuile d’origine est indécidable</div></div>
 <div class="enonce"><p>Une <strong>tuile de Wang</strong> est un carré unité dont les quatre côtés portent des couleurs. Un jeu de tuiles $T$ (fini) <strong>pave</strong> une région du plan quadrillé si l’on peut poser une copie d’une tuile de $T$ dans chaque case, sans rotation, de sorte que deux côtés communs aient la même couleur. Il n’existe pas d’algorithme qui, étant donné $T$ et une tuile $t_0\in T$, décide si $T$ pave le quart de plan $\N\times\N$ avec $t_0$ dans la case $(0,0)$.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> On a un nombre fini de sortes de carreaux carrés dont les quatre bords sont colorés. On veut carreler un sol infini en posant côte à côte des carreaux dont les bords communs ont la même couleur. On ne peut pas décider en général si c’est possible, une fois imposé le carreau du coin.</p>
@@ -114,7 +114,7 @@ $$N(u,v)=\begin{pmatrix}(k+1)^{|u|}&0&\sigma(u)\\0&(k+1)^{|v|}&\sigma(v)\\0&0&1\
 </div>
 </div>
 
-<div class="resultat theoreme" id="pavage-pi1"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Paver le plan est co-semi-décidable</div></div>
+<div class="resultat theoreme italique" id="pavage-pi1"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Paver le plan est co-semi-décidable</div></div>
 <div class="enonce"><p>L’ensemble des jeux de tuiles (avec ou sans tuile d’origine) qui <em>ne</em> pavent <em>pas</em> le quart de plan est semi-décidable. Un jeu pave le quart de plan si et seulement s’il pave tous les carrés $n\times n$ (avec la tuile d’origine en bas à gauche, s’il y en a une).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Si un jeu de carreaux ne permet pas de carreler le sol, on finit par le découvrir, en essayant des carrés de plus en plus grands jusqu’à tomber sur un carré impossible. S’il le permet, on peut ne jamais en être sûr.</p>
@@ -130,7 +130,7 @@ $$N(u,v)=\begin{pmatrix}(k+1)^{|u|}&0&\sigma(u)\\0&(k+1)^{|v|}&\sigma(v)\\0&0&1\
 </div>
 
 
-<div class="resultat theoreme" id="zeros-sinus"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Existence d’un zéro d’une fonction avec sinus</div></div>
+<div class="resultat theoreme italique" id="zeros-sinus"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Existence d’un zéro d’une fonction avec sinus</div></div>
 <div class="enonce"><p>Il n’existe pas d’algorithme qui, étant donné une expression $F(x_1,\dots,x_n)$ construite à partir des variables, des entiers, de $\pi$, de l’addition, de la multiplication et de la fonction sinus, décide si $F$ s’annule en un point de $\R^n$.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Prenons une expression construite avec des nombres, des inconnues, l’addition, la multiplication et la fonction sinus. On ne peut pas décider en général si elle vaut zéro pour certaines valeurs des inconnues.</p>

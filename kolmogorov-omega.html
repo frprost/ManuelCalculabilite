@@ -71,7 +71,7 @@ $$C_e(x)=\min\{|p|:\varphi_e(p)=x\}\qquad(\min\varnothing=\infty).$$
 <div class="niveau" data-niveau="techno"><p>Un compresseur sans perte (zip, zlib) fournit des <em>bornes supérieures</em> de la complexité : si le décompresseur est un programme fixe de longueur $d$, alors $C(x)\le|\mathrm{zip}(x)|+O(d)$. Le fichier <a href="assets/code/kolmogorov.py">kolmogorov.py</a> compresse quatre suites de 800 000 bits : une suite de zéros, le motif <code>ab</code> répété et les décimales périodiques de $1/7$ tombent à moins de 1 400 bits ; une suite d’octets tirés par le générateur aléatoire du système reste vers 800 300 bits. Aucun programme ne peut donner la borne <em>inférieure</em> correspondante, comme on le verra.</p></div>
 </div>
 
-<div class="resultat theoreme" id="invariance"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème d’invariance (Kolmogorov, Solomonoff, Chaitin)</div></div>
+<div class="resultat theoreme italique" id="invariance"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème d’invariance (Kolmogorov, Solomonoff, Chaitin)</div></div>
 <div class="enonce">
 <p>Pour tout $e$ et tout mot $x$, $C(x)\le C_e(x)+2|e|+1$. En particulier :</p>
 <ol>
@@ -88,7 +88,7 @@ $$C_e(x)=\min\{|p|:\varphi_e(p)=x\}\qquad(\min\varnothing=\infty).$$
 <div class="niveau" data-niveau="techno"><p>La constante $2|e|+1$ est le prix du codage auto-délimitant de l’interprète. Avec un codage plus économe de $e$, par exemple $\overline{\ell}\,e$ où $\ell$ est le mot de l’entier $|e|$, on obtient $|e|+2\log_2|e|+O(1)$ : seule la constante change, jamais la forme du résultat.</p></div>
 </div>
 
-<div class="resultat theoreme" id="incompressibles"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Il existe des mots incompressibles</div></div>
+<div class="resultat theoreme italique" id="incompressibles"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Il existe des mots incompressibles</div></div>
 <div class="enonce">
 <p>Pour tous $n$ et $k\le n$, plus de $2^n(1-2^{-k})$ mots de longueur $n$ vérifient $C(x)\ge n-k$. En particulier, pour tout $n$, il existe un mot de longueur $n$ tel que $C(x)\ge n$ : on dit qu’il est <strong>incompressible</strong>.</p>
 </div>
@@ -107,7 +107,7 @@ $$C_e(x)=\min\{|p|:\varphi_e(p)=x\}\qquad(\min\varnothing=\infty).$$
 </div>
 
 
-<div class="resultat theoreme" id="c-non-calculable"><div class="entete-res"><div class="type">Théorème</div><div class="nom">C n’est pas calculable (argument de Berry)</div></div>
+<div class="resultat theoreme italique" id="c-non-calculable"><div class="entete-res"><div class="type">Théorème</div><div class="nom">C n’est pas calculable (argument de Berry)</div></div>
 <div class="enonce">
 <ol>
 <li>Toute fonction calculable totale $m$ telle que $m(x)\le C(x)$ pour tout mot $x$ est bornée. En particulier, $C$ n’est pas calculable.</li>
@@ -135,7 +135,7 @@ $$C_e(x)=\min\{|p|:\varphi_e(p)=x\}\qquad(\min\varnothing=\infty).$$
 </div>
 
 
-<div class="resultat theoreme" id="chaitin"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème d’incomplétude de Chaitin (1974)</div></div>
+<div class="resultat theoreme italique" id="chaitin"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1974</span></div><div class="nom">Théorème d’incomplétude de Chaitin</div></div>
 <div class="enonce">
 <p>Soit $\mathsf T$ une théorie cohérente qui contient $\mathsf{PA}$ et dont l’ensemble des axiomes est décidable. Il existe un entier $L$ tel que, pour tout $k\ge L$ et tout mot $x$, $\mathsf T$ ne démontre pas l’énoncé « $C(x)>k$ ». Pourtant, cet énoncé est vrai pour une infinité de mots $x$.</p>
 <p>Ici « $C(x)>k$ » désigne la négation de la formule Σ qui définit, par la <a href="incompletude.html#representabilite">proposition de définissabilité</a>, l’ensemble semi-décidable $\{(x,k):C(x)\le k\}$.</p>
@@ -162,7 +162,7 @@ $$C_e(x)=\min\{|p|:\varphi_e(p)=x\}\qquad(\min\varnothing=\infty).$$
 
 <p>Pour définir une probabilité d’arrêt, il faut tirer un programme au hasard, bit après bit, sans savoir à l’avance quand s’arrêter. On se restreint pour cela à des machines dont aucun programme n’est le début d’un autre.</p>
 
-<div class="resultat theoreme" id="kraft"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Ensembles sans préfixe et inégalité de Kraft</div></div>
+<div class="resultat theoreme italique" id="kraft"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Ensembles sans préfixe et inégalité de Kraft</div></div>
 <div class="enonce">
 <p>Un ensemble $S\subseteq\{0,1\}^\ast$ est <strong>sans préfixe</strong> si aucun mot de $S$ n’est un début strict (préfixe) d’un autre mot de $S$. On a alors</p>
 $$\sum_{p\in S}2^{-|p|}\le1.$$
@@ -175,7 +175,7 @@ $$\sum_{p\in S}2^{-|p|}\le1.$$
 <div class="niveau" data-niveau="techno"><p>Les codes de longueur variable des formats de compression (codes de Huffman) sont sans préfixe pour la même raison : le décodeur doit savoir où finit chaque mot de code sans séparateur. L’inégalité de Kraft dit exactement quelles longueurs de mots de code sont possibles.</p></div>
 </div>
 
-<div class="resultat theoreme" id="universelle-prefixe"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Machine universelle sans préfixe et complexité préfixe</div></div>
+<div class="resultat theoreme italique" id="universelle-prefixe"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Machine universelle sans préfixe et complexité préfixe</div></div>
 <div class="enonce">
 <p>Une fonction partielle calculable est <strong>sans préfixe</strong> si son domaine l’est. Il existe une fonction partielle calculable $(e,p)\mapsto M_e(p)$ telle que :</p>
 <ul>
@@ -209,7 +209,7 @@ $$\sum_{p\in S}2^{-|p|}\le1.$$
 </div>
 
 
-<div class="resultat definition" id="def-omega"><div class="entete-res"><div class="type">Définition</div><div class="nom">Probabilité d’arrêt Ω (Chaitin, 1975)</div></div>
+<div class="resultat definition" id="def-omega"><div class="entete-res"><div class="type">Définition <span class="attribution">— Chaitin, 1975</span></div><div class="nom">Probabilité d’arrêt Ω</div></div>
 <div class="enonce">
 <p>On pose</p>
 $$\Omega=\sum_{p\in\mathrm{dom}\,U}2^{-|p|},\qquad \Omega_s=\sum\big\{2^{-|p|}:|p|\le s\text{ et }U(p)\text{ s’arrête en au plus }s\text{ pas}\big\}.$$
@@ -223,7 +223,7 @@ $$\Omega=\sum_{p\in\mathrm{dom}\,U}2^{-|p|},\qquad \Omega_s=\sum\big\{2^{-|p|}:|
 <div class="niveau" data-niveau="techno"><p>$\Omega$ dépend de la machine universelle choisie, comme la complexité. Toutes les propriétés démontrées ci-dessous valent pour chaque choix. Le dernier résultat du chapitre calcule les premiers chiffres d’un nombre de même nature pour une machine jouet, construite à partir des castors affairés.</p></div>
 </div>
 
-<div class="resultat theoreme" id="omega-arret"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les n premiers bits de Ω décident l’arrêt des programmes de longueur au plus n</div></div>
+<div class="resultat theoreme italique" id="omega-arret"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les n premiers bits de Ω décident l’arrêt des programmes de longueur au plus n</div></div>
 <div class="enonce">
 <p>Il existe un algorithme qui, à partir de $n$ et de $j_n$, décide, pour chaque programme $p$ de longueur au plus $n$, si $U(p)$ s’arrête. Par conséquent :</p>
 <ol>
@@ -244,7 +244,7 @@ $$\Omega=\sum_{p\in\mathrm{dom}\,U}2^{-|p|},\qquad \Omega_s=\sum\big\{2^{-|p|}:|
 <div class="niveau" data-niveau="techno"><p>L’algorithme est une version quantitative de l’argument qui relie l’arrêt aux <a href="castors-affaires.html#sigma-non-calculable">castors affairés</a> : connaître $S(n)$, c’est connaître le temps au-delà duquel une machine à $n$ états ne s’arrêtera plus ; connaître $j_n$, c’est pouvoir calculer un tel temps $s$ pour les programmes de longueur $n$. Le temps $s$ ainsi obtenu majore la durée de tous les calculs de $U$ qui s’arrêtent sur des programmes de longueur au plus $n$ ; comme pour $S$, une telle fonction de $n$ finit par dépasser toute fonction calculable.</p></div>
 </div>
 
-<div class="resultat theoreme" id="omega-aleatoire"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Ω est aléatoire (Chaitin, 1975)</div></div>
+<div class="resultat theoreme italique" id="omega-aleatoire"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Chaitin, 1975</span></div><div class="nom">Ω est aléatoire</div></div>
 <div class="enonce">
 <p>Notons $\Omega\!\restriction\!n$ le mot formé des $n$ premiers chiffres binaires de $\Omega$. Il existe une constante $c$ telle que, pour tout $n$,</p>
 $$\mathit{KP}(\Omega\!\restriction\!n)\ge n-c.$$
@@ -257,7 +257,7 @@ $$\mathit{KP}(\Omega\!\restriction\!n)\ge n-c.$$
 <div class="niveau" data-niveau="techno"><p>Comme $C\le\mathit{KP}+c$ et $\mathit{KP}(x)\le C(x)+2\log_2|x|+O(1)$ (en préfixant un plus court programme simple par sa longueur), on en déduit aussi $C(\Omega\!\restriction\!n)\ge n-2\log_2n-O(1)$. Avec la complexité simple, on ne peut pas faire mieux pour aucune suite infinie : toute suite a une infinité de préfixes compressibles de $\log n$ bits environ (Martin-Löf, résultat cité). C’est une raison du choix de la complexité préfixe pour définir le hasard des suites infinies.</p></div>
 </div>
 
-<div class="resultat theoreme" id="omega-theorie"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Une théorie ne détermine qu’un nombre fini de chiffres de Ω</div></div>
+<div class="resultat theoreme italique" id="omega-theorie"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Une théorie ne détermine qu’un nombre fini de chiffres de Ω</div></div>
 <div class="enonce">
 <p>Soit $\mathsf T$ une théorie de l’arithmétique, correcte (elle ne démontre que des énoncés vrais) et dont l’ensemble des axiomes est décidable. Il existe $N$ tel que, pour tout $n\ge N$, $\mathsf T$ ne démontre aucun énoncé de la forme « $\Omega\!\restriction\!n=w$ ».</p>
 <p>L’énoncé « $\Omega\!\restriction\!n=w$ », c’est-à-dire « $j2^{-n}<\Omega<(j+1)2^{-n}$ » où $j$ est l’entier écrit par $w$, s’écrit dans l’arithmétique comme la conjonction de « $\exists s\ \Omega_s>j2^{-n}$ » et de « $\forall s\ \Omega_s\le(j+1)2^{-n}$ » (<a href="incompletude.html#representabilite">définissabilité</a>).</p>

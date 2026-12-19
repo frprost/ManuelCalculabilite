@@ -56,7 +56,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="caracterisations-re"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Caractérisations des ensembles semi-décidables</div></div>
+<div class="resultat theoreme italique" id="caracterisations-re"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Caractérisations des ensembles semi-décidables</div></div>
 <div class="enonce">
 <p>Pour $A\subseteq\N$, les propriétés suivantes sont équivalentes :</p>
 <ol>
@@ -85,7 +85,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="post-complement"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de Post (complémentaire)</div></div>
+<div class="resultat theoreme italique" id="post-complement"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de Post (complémentaire)</div></div>
 <div class="enonce"><p>Un ensemble $A$ est décidable si et seulement si $A$ et son complémentaire $\overline A=\N\setminus A$ sont tous deux semi-décidables.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Une question est décidable exactement quand on sait confirmer le « oui » et aussi confirmer le « non ». Il suffit alors de lancer les deux recherches en même temps : l’une des deux aboutira forcément.</p>
@@ -94,7 +94,7 @@
 <div class="niveau" data-niveau="tech"><p>Si $A$ est décidable, $\overline A$ aussi, et tous deux sont semi-décidables. Réciproquement, si $A=W_a$ et $\overline A=W_b$, pour décider $x$ on exécute en parallèle $\varphi_a(x)$ et $\varphi_b(x)$, un pas chacun à tour de rôle ; exactement l’un des deux s’arrête, et l’on répond selon lequel.</p></div>
 </div>
 
-<div class="resultat theoreme" id="kbar"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">Le complémentaire de l’arrêt n’est pas semi-décidable</div></div>
+<div class="resultat theoreme italique" id="kbar"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">Le complémentaire de l’arrêt n’est pas semi-décidable</div></div>
 <div class="enonce"><p>$\overline K=\{e:\varphi_e(e)\ind\}$ n’est pas semi-décidable. Les ensembles semi-décidables ne sont donc pas clos par complémentaire (ils le sont par union et intersection).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> La question « ce programme ne s’arrêtera-t-il jamais ? » n’est même pas semi-décidable. Aucun programme ne peut confirmer à coup sûr qu’un autre programme tourne pour toujours.</p>
@@ -103,7 +103,7 @@
 <div class="niveau" data-niveau="tech"><p>$K$ est semi-décidable ; si $\overline K$ l’était, $K$ serait décidable par le théorème de Post. Pour l’union et l’intersection : exécuter les deux semi-décideurs en parallèle et s’arrêter dès que l’un (resp. les deux) s’est arrêté.</p></div>
 </div>
 
-<div class="resultat theoreme" id="k-complet"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Complétude du problème de l’arrêt</div></div>
+<div class="resultat theoreme italique" id="k-complet"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Complétude du problème de l’arrêt</div></div>
 <div class="enonce"><p>Pour tout ensemble semi-décidable $A$, on a $A\le_m K$. On dit que $K$ est <strong>$\Sigma_1$-complet</strong> (ou r.e.-complet).</p></div>
 <div class="niveau" data-niveau="tech"><p>Soit $A=W_a$. Par s-m-n, il existe $f$ récursive totale telle que $\varphi_{f(x)}(y)\simeq\varphi_a(x)$ pour tout $y$ (le programme $f(x)$ ignore son entrée et exécute $\varphi_a$ sur $x$). Alors $f(x)\in K\iff\varphi_{f(x)}(f(x))\conv\iff\varphi_a(x)\conv\iff x\in A$.</p></div>
 <div class="niveau" data-niveau="philo">
@@ -112,7 +112,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="graphe"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Graphe d’une fonction calculable</div></div>
+<div class="resultat theoreme italique" id="graphe"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Graphe d’une fonction calculable</div></div>
 <div class="enonce"><p>Une fonction partielle $f$ est calculable si et seulement si son graphe $\{\langle x,y\rangle: f(x)=y\}$ est semi-décidable. Une fonction totale est calculable si et seulement si son graphe est décidable.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Une fonction est calculable exactement quand on peut confirmer par un programme chaque affirmation du type « la fonction vaut 7 en 3 ».</p>
@@ -130,7 +130,7 @@
 
 <p>Les résultats de cette section viennent du polycopié de Ch. Boitet (partie B, chapitre III), qui suit H. Rogers (1967). Ils montrent que l’on passe <em>effectivement</em> d’une présentation d’un ensemble semi-décidable à une autre, mais pas toujours d’une présentation à une présentation plus informative.</p>
 
-<div class="resultat theoreme" id="projection"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de projection</div></div>
+<div class="resultat theoreme italique" id="projection"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de projection</div></div>
 <div class="enonce">
 <p>On dit qu’une relation $R\subseteq\N^k$ est semi-décidable si $\{\langle x_1,\dots,x_k\rangle:(x_1,\dots,x_k)\in R\}$ l’est.</p>
 <ol>
@@ -148,7 +148,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="enumerations-croissantes"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Énumérations croissantes et sous-ensembles décidables</div></div>
+<div class="resultat theoreme italique" id="enumerations-croissantes"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Énumérations croissantes et sous-ensembles décidables</div></div>
 <div class="enonce">
 <ol>
 <li>Un ensemble non vide est décidable si et seulement s’il est l’image d’une fonction totale calculable croissante au sens large ($x&lt;y\Rightarrow f(x)\le f(y)$).</li>
@@ -165,7 +165,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme sans-philo" id="domaines-images"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">Passage effectif entre domaines et images</div></div>
+<div class="resultat theoreme sans-philo italique" id="domaines-images"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">Passage effectif entre domaines et images</div></div>
 <div class="enonce">
 <ol>
 <li>Il existe des fonctions récursives primitives $f,g$ telles que, pour tout $x$, $\mathrm{Im}\,\varphi_{f(x)}=\mathrm{dom}\,\varphi_x$ et $\mathrm{dom}\,\varphi_{g(x)}=\mathrm{Im}\,\varphi_x$.</li>
@@ -177,7 +177,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="indices"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Trois sortes d’indices</div></div>
+<div class="resultat theoreme italique" id="indices"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Trois sortes d’indices</div></div>
 <div class="enonce">
 <p>Un ensemble peut être donné par trois sortes d’indices :</p>
 <ul>
@@ -197,7 +197,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="selection"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Univalence et sélection</div></div>
+<div class="resultat theoreme italique" id="selection"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Univalence et sélection</div></div>
 <div class="enonce">
 <p>Un ensemble $A\subseteq\N$ est <strong>univalent</strong> si l’ensemble des couples $\{(x,y):\langle x,y\rangle\in A\}$ est le graphe d’une fonction (partielle).</p>
 <ol>
@@ -212,7 +212,7 @@
 <div class="niveau" data-niveau="tech"><p>(1) On énumère $W_z$ sans répétition et l’on ne garde un couple $\langle x,y\rangle$ que si aucun couple $\langle x,y'\rangle$ n’a été énuméré avant lui ; l’ensemble obtenu est semi-décidable, uniformément en $z$. (2) $\{\langle z,w\rangle:w\in W_z\wedge\exists u\ u\in W_w\}$ est semi-décidable par projection ; on lui applique (1) et l’on prend pour $\psi$ la fonction dont il est le graphe.</p></div>
 </div>
 
-<div class="resultat theoreme" id="univalents-non-re"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les indices univalents ne forment pas un ensemble semi-décidable</div></div>
+<div class="resultat theoreme italique" id="univalents-non-re"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les indices univalents ne forment pas un ensemble semi-décidable</div></div>
 <div class="enonce">
 <p>L’ensemble $U=\{z : W_z \text{ est univalent}\}$ n’est pas semi-décidable. Son complémentaire, lui, est semi-décidable ; en particulier $U$ n’est pas décidable.</p>
 </div>

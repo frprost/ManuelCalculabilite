@@ -44,7 +44,7 @@
 </div>
 
 
-<div class="resultat theoreme" id="compteurs"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Universalité des machines à deux compteurs (Minsky, 1961)</div></div>
+<div class="resultat theoreme italique" id="compteurs"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Minsky, 1961</span></div><div class="nom">Universalité des machines à deux compteurs</div></div>
 <div class="enonce">
 <p>Une <strong>machine à compteurs</strong> possède un nombre fini de registres contenant des entiers naturels et un programme fait d’instructions numérotées de deux sortes : $\mathrm{INC}(r,j)$ (ajouter 1 au registre $r$, aller à l’instruction $j$) et $\mathrm{DEC}(r,j,k)$ (si $r>0$, retirer 1 et aller en $j$ ; sinon aller en $k$). Toute fonction calculable est calculable par une machine à compteurs, et même par une machine à <em>deux</em> compteurs, à condition de coder l’entrée $x$ par $2^x$ et la sortie $y$ par $2^y$.</p>
 </div>
@@ -82,7 +82,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="schroeppel"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Deux compteurs ne calculent pas 2^x (Schroeppel, 1972)</div></div>
+<div class="resultat theoreme italique" id="schroeppel"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Schroeppel, 1972</span></div><div class="nom">Deux compteurs ne calculent pas 2^x</div></div>
 <div class="enonce"><p>Soit une machine à deux compteurs qui, lancée sur $(x,0)$, s’arrête pour tout $x$, avec $f(x)$ dans son premier compteur, où $f$ est injective. Alors il existe des entiers $x_0\ge0$, $L\ge1$ et $G\ge0$ tels que $f(x_0+kL)=f(x_0)+kG$ pour tout $k\ge0$. En particulier, aucune machine à deux compteurs ne calcule $x\mapsto2^x$, ni $x\mapsto x^2$, sur l’entrée $x$ codée directement.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Avec deux compteurs, si l’on donne le nombre de départ tel quel, on ne peut pas calculer 2 multiplié par lui-même ce nombre de fois. Le codage astucieux des données est donc indispensable.</p>
@@ -103,7 +103,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="compteurs-bande"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Deux compteurs simulent directement une bande (Minsky, 1961)</div></div>
+<div class="resultat theoreme italique" id="compteurs-bande"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Minsky, 1961</span></div><div class="nom">Deux compteurs simulent directement une bande</div></div>
 <div class="enonce">
 <p>Soit $Z$ une machine de Turing dont l’alphabet a $b\ge2$ symboles, numérotés de $0$ à $b-1$, le blanc portant le numéro $0$. Si la tête est en $p$ sur la bande $\tau$, posons</p>
 $$d=\sum_{i\ge0}c\big(\tau(p+i)\big)\,b^i,\qquad g=\sum_{i\ge0}c\big(\tau(p-1-i)\big)\,b^i,$$
@@ -639,7 +639,7 @@ if __name__ == "__main__":
 </div>
 
 
-<div class="resultat theoreme" id="piles"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Une pile ne suffit pas, deux piles suffisent</div></div>
+<div class="resultat theoreme italique" id="piles"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Une pile ne suffit pas, deux piles suffisent</div></div>
 <div class="enonce"><p>Les automates à une pile (automate fini muni d’une pile) reconnaissent exactement les langages algébriques (hors contexte) ; ils ne sont pas universels : par exemple le langage $\{a^nb^nc^n:n\ge0\}$, évidemment décidable, n’est reconnu par aucun automate à pile. En revanche, un automate fini muni de <em>deux</em> piles simule une machine de Turing.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Un automate muni d’une seule pile ne peut pas tout calculer. Avec deux piles, il le peut.</p>
@@ -859,7 +859,7 @@ if __name__ == "__main__":
 </div>
 
 
-<div class="resultat theoreme" id="pcp"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Indécidabilité du problème de correspondance de Post (1946)</div></div>
+<div class="resultat theoreme italique" id="pcp"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1946</span></div><div class="nom">Indécidabilité du problème de correspondance de Post</div></div>
 <div class="enonce">
 <p>Une <strong>instance</strong> est une liste finie de dominos $\frac{u_1}{v_1},\dots,\frac{u_k}{v_k}$, où les $u_i,v_i$ sont des mots. Une <strong>solution</strong> est une suite non vide d’indices $i_1,\dots,i_m$ (avec répétitions permises) telle que $u_{i_1}\cdots u_{i_m}=v_{i_1}\cdots v_{i_m}$. Il n’existe pas d’algorithme qui décide si une instance a une solution.</p>
 </div>
@@ -876,7 +876,7 @@ bba/bb</pre></div>
 </div>
 </div>
 
-<div class="resultat theoreme" id="pcp-turing"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Des machines de Turing aux dominos de Post</div></div>
+<div class="resultat theoreme italique" id="pcp-turing"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Des machines de Turing aux dominos de Post</div></div>
 <div class="enonce">
 <p>À toute machine $Z$ (à quadruplets) et toute entrée $\vec x$, on associe effectivement une liste de dominos $\mathcal D_{Z,\vec x}$ qui a une solution si et seulement si $Z$ s’arrête sur $\vec x$. Par conséquent le problème de Post est indécidable, et même $\Sigma_1$-complet.</p>
 </div>
@@ -1302,7 +1302,7 @@ if __name__ == "__main__":
 </div>
 
 
-<div class="resultat theoreme" id="fractran"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Universalité de FRACTRAN (Conway, 1987)</div></div>
+<div class="resultat theoreme italique" id="fractran"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Conway, 1987</span></div><div class="nom">Universalité de FRACTRAN</div></div>
 <div class="enonce"><p>Un programme FRACTRAN est une liste finie de fractions $f_1,\dots,f_k$. À partir d’un entier $n$, on cherche la première fraction $f_i$ telle que $n f_i$ soit entier, on remplace $n$ par $nf_i$, et l’on recommence ; on s’arrête si aucune ne convient. Ce modèle est universel : pour toute fonction calculable $f$, il existe un programme et un nombre premier $q$ tels que, partant de $q\,2^x$, le programme s’arrête si et seulement si $f(x)$ est défini, et alors sur $3^{f(x)}$.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Un programme FRACTRAN est une simple liste de fractions. On part d’un nombre entier ; on le multiplie par la première fraction de la liste qui donne encore un résultat entier ; et l’on recommence. Ce langage étrange peut calculer tout ce qui est calculable.</p>
@@ -1344,7 +1344,7 @@ $$\begin{array}{cccccccc}111&110&101&100&011&010&001&000\\\downarrow&\downarrow&
 </div>
 </div>
 
-<div class="resultat theoreme" id="ac-simule-mt"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Un automate cellulaire simule une machine de Turing en temps réel</div></div>
+<div class="resultat theoreme italique" id="ac-simule-mt"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Un automate cellulaire simule une machine de Turing en temps réel</div></div>
 <div class="enonce"><p>Pour toute machine de Turing $Z$, il existe un automate cellulaire de rayon $1$ dont chaque pas réalise un pas de $Z$. Par conséquent, la question « partant de cette configuration finie (entourée de cellules blanches), l’automate fera-t-il apparaître tel état ? » est indécidable pour certains automates. Inversement, l’évolution d’un automate cellulaire à partir d’une configuration finie se calcule par une machine de Turing.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Un automate cellulaire peut imiter une machine de Turing, à raison d’une étape de la machine pour une étape de l’automate. Inversement, une machine de Turing peut calculer l’évolution d’un automate cellulaire.</p>
@@ -1354,7 +1354,7 @@ $$\begin{array}{cccccccc}111&110&101&100&011&010&001&000\\\downarrow&\downarrow&
 <div class="niveau" data-niveau="techno"><p>Le programme <a href="assets/code/automates.py">automates.py</a> construit cette règle locale pour une machine de Radó à 3 états, et vérifie que l’automate et la machine ont la même configuration après chacun des 20 premiers pas ; la machine s’arrête au pas 14 avec six symboles $1$, la valeur de <a href="castors-affaires.html#valeurs-bb">Σ(3)</a>.</p></div>
 </div>
 
-<div class="resultat theoreme" id="regle-110"><div class="entete-res"><div class="type">Théorème</div><div class="nom">La règle 110 est universelle (Cook, 2004)</div></div>
+<div class="resultat theoreme italique" id="regle-110"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Cook, 2004</span></div><div class="nom">La règle 110 est universelle</div></div>
 <div class="enonce"><p>L’automate élémentaire 110 est universel : pour toute machine de Turing et toute entrée, il existe une configuration de la règle 110, formée d’un motif fini placé sur un fond périodique, dont l’évolution simule le calcul de la machine. (Résultat cité pour information, conjecturé par Wolfram en 1985 et démontré par Matthew Cook, dont la démonstration a été publiée en 2004.)</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Dans la « règle 110 », chaque case est blanche ou noire et ne regarde que ses deux voisines immédiates. Cette règle minuscule peut pourtant tout calculer.</p>

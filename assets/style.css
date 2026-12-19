@@ -197,44 +197,45 @@ figcaption { font-size: 17px; font-style: italic; color: var(--texte-2); text-al
 svg { max-width: 100%; }
 hr { border: 0; border-top: 1px solid var(--trait); margin: 34px 0; }
 
-/* ---------- Blocs de résultats ---------- */
-.resultat {
-  background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; margin: 22px 0; box-shadow: var(--ombre);
-}
-.resultat > .entete-res { padding: 12px 16px 6px; }
-.resultat .type { font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 650; }
-.resultat .nom { font-family: var(--sans); font-weight: 650; font-size: 17px; }
-.resultat > .enonce { padding: 2px 16px 10px; }
-.resultat > .enonce > :last-child { margin-bottom: 4px; }
-.onglets { display: flex; gap: 4px; padding: 0 12px; border-bottom: 1px solid var(--trait); font-family: var(--sans); font-size: 13.5px; flex-wrap: wrap; }
+/* ---------- Blocs de résultats : entre deux filets ---------- */
+.resultat { margin: 36px 0; padding: 22px 0 4px; border-top: 1.5px solid var(--texte); border-bottom: 1px solid var(--trait); }
+.resultat > .entete-res { margin-bottom: 10px; }
+.resultat .type { font-variant-caps: small-caps; letter-spacing: .08em; font-size: 19px; line-height: 1.35; color: var(--accent); }
+.resultat.definition .type { color: var(--texte-2); }
+.resultat .attribution { font-variant-caps: normal; letter-spacing: 0; font-style: italic; color: var(--texte-2); }
+.resultat .nom { font-size: 24px; font-weight: 600; line-height: 1.25; }
+.resultat > .enonce > :last-child { margin-bottom: 8px; }
+/* énoncés des théorèmes en italique, selon l'usage ; les définitions restent en romain */
+.resultat.italique > .enonce { font-style: italic; }
+.resultat.italique > .enonce :is(em, table, code) { font-style: normal; }
+.onglets { display: flex; flex-wrap: wrap; gap: 0 26px; margin: 16px 0 0; border-bottom: 1px solid var(--trait); font-variant-caps: all-small-caps; letter-spacing: .06em; font-size: 18px; }
 .onglets button {
-  font: inherit; background: transparent; border: 1px solid transparent; border-bottom: 0; border-radius: 7px 7px 0 0;
-  padding: 6px 12px; cursor: pointer; color: var(--texte-2); margin-bottom: -1px;
+  font: inherit; letter-spacing: inherit; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  padding: 8px 0; cursor: pointer; color: var(--texte-2); display: flex; align-items: center; gap: 8px; line-height: 1.3;
 }
+.onglets .pastille { width: 7px; height: 7px; }
 .onglets button:hover { color: var(--texte); }
-.onglets button[aria-selected="true"] { background: var(--carte); border-color: var(--trait); color: var(--texte); font-weight: 600; }
-.onglets button[data-niveau="philo"][aria-selected="true"] { box-shadow: inset 0 3px 0 var(--philo); }
-.onglets button[data-niveau="tech"][aria-selected="true"] { box-shadow: inset 0 3px 0 var(--tech); }
-.onglets button[data-niveau="techno"][aria-selected="true"] { box-shadow: inset 0 3px 0 var(--techno); }
-.niveau { padding: 14px 16px 6px; }
-.niveau > :last-child { margin-bottom: 10px; }
-.niveau-titre { display: none; font-family: var(--sans); font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+.onglets button[data-niveau="philo"][aria-selected="true"] { color: var(--philo); border-bottom-color: var(--philo); }
+.onglets button[data-niveau="tech"][aria-selected="true"] { color: var(--tech); border-bottom-color: var(--tech); }
+.onglets button[data-niveau="techno"][aria-selected="true"] { color: var(--techno); border-bottom-color: var(--techno); }
+.niveau { padding: 14px 0; }
+.niveau > :last-child { margin-bottom: 4px; }
+.niveau-titre { display: none; font-variant-caps: all-small-caps; letter-spacing: .08em; font-size: 18px; margin-bottom: 4px; }
 .niveau[data-niveau="philo"] .niveau-titre { color: var(--philo); }
 .niveau[data-niveau="tech"] .niveau-titre { color: var(--tech); }
 .niveau[data-niveau="techno"] .niveau-titre { color: var(--techno); }
 html.js .niveau { display: none; }
 html.js .niveau.actif { display: block; }
-html.js.tout .niveau { display: block; border-top: 1px dashed var(--trait); }
+html.js.tout .niveau { display: block; padding: 12px; margin-top: 8px; }
+html.js.tout .resultat { padding-bottom: 12px; }
 html.js.tout .niveau-titre, html:not(.js) .niveau-titre { display: block; }
 html.js.tout .onglets { display: none; }
 html.js.tout .niveau[data-niveau="philo"] { background: var(--philo-fond); }
 html.js.tout .niveau[data-niveau="tech"] { background: var(--tech-fond); }
-html.js.tout .niveau[data-niveau="techno"] { background: var(--techno-fond); border-radius: 0 0 10px 10px; }
-
-.definition { border-left: 4px solid var(--texte-2); }
-.theoreme { border-left: 4px solid var(--accent); }
-.preuve::before { content: "Démonstration. "; font-style: italic; font-weight: 600; }
-.preuve::after { content: "∎"; display: block; text-align: right; color: var(--texte-2); }
+html.js.tout .niveau[data-niveau="techno"] { background: var(--techno-fond); }
+.preuve { margin-bottom: 14px; }
+.preuve::before { content: "Démonstration. "; font-style: italic; }
+.preuve::after { content: "∎"; display: block; text-align: right; color: var(--texte); }
 
 /* ---------- Passages réservés à certains niveaux ---------- */
 /* Au niveau philosophique, seul le récit écrit pour ce niveau est affiché

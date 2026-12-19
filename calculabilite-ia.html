@@ -57,7 +57,7 @@
 <div class="niveau" data-niveau="techno"><p>Dans la pratique du génie logiciel, une spécification testable correspond à un <em>oracle de test</em> : une fonction qui, pour une entrée et une sortie, dit si la sortie est correcte. Les suites de tests unitaires en sont des approximations, qui ne vérifient $\psi$ que pour quelques valeurs de $x$.</p></div>
 </div>
 
-<div class="resultat theoreme" id="verification-spec"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Vérifier qu’un programme satisfait sa spécification est indécidable</div></div>
+<div class="resultat theoreme italique" id="verification-spec"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Vérifier qu’un programme satisfait sa spécification est indécidable</div></div>
 <div class="enonce">
 <ol>
 <li>Si une spécification $\psi$ est satisfaite par au moins un programme, $\mathrm{Sat}(\psi)$ n’est pas décidable.</li>
@@ -75,7 +75,7 @@
 <div class="niveau" data-niveau="techno"><p>Les outils de vérification réels (analyseurs statiques, vérificateurs de modèles, assistants de preuve) contournent ce théorème de deux façons. Soit ils peuvent répondre « je ne sais pas » ou produire de fausses alertes. Soit ils restreignent la classe des programmes : sur des programmes dont la mémoire est bornée, par exemple, tout devient décidable, mais au prix d’une explosion combinatoire.</p></div>
 </div>
 
-<div class="resultat theoreme" id="synthese"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Pas de synthèse universelle de programmes</div></div>
+<div class="resultat theoreme italique" id="synthese"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Pas de synthèse universelle de programmes</div></div>
 <div class="enonce">
 <ol>
 <li>Si $\psi$ est testable et satisfaite par au moins un programme, le programme « chercher le premier $y$ tel que $\psi(x,y)$ » la satisfait, et son indice se calcule à partir d’un programme qui teste $\psi$.</li>
@@ -105,7 +105,7 @@ $$\psi_e(x,y)\;=\;\big(y=1\wedge\theta(e)\big)\vee\big(y=0\wedge\neg\theta(e)\bi
 </div>
 
 
-<div class="resultat theoreme" id="confinement"><div class="entete-res"><div class="type">Théorème</div><div class="nom">On ne peut pas prévoir qu’une IA agira mal (Alfonseca et al., 2021)</div></div>
+<div class="resultat theoreme italique" id="confinement"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Alfonseca et al., 2021</span></div><div class="nom">On ne peut pas prévoir qu’une IA agira mal</div></div>
 <div class="enonce">
 <p>Considérons des programmes qui disposent d’une instruction particulière $\mathsf{DANGER}$ (par exemple une sortie vers l’extérieur). Soit $D$ l’ensemble des couples $\langle p,x\rangle$ tels que le programme $p$, sur la donnée $x$, exécute un jour l’instruction $\mathsf{DANGER}$. Alors $D$ est semi-décidable, mais n’est pas décidable. Son complémentaire, l’ensemble des couples « sûrs », n’est pas semi-décidable.</p>
 </div>
@@ -125,7 +125,7 @@ $$\psi_e(x,y)\;=\;\big(y=1\wedge\theta(e)\big)\vee\big(y=0\wedge\neg\theta(e)\bi
 </div>
 
 
-<div class="resultat theoreme" id="tests"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Ce que les tests et les preuves peuvent établir</div></div>
+<div class="resultat theoreme italique" id="tests"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Ce que les tests et les preuves peuvent établir</div></div>
 <div class="enonce">
 <p>Soit $\psi$ une spécification testable, satisfaite par au moins un programme.</p>
 <ol>
@@ -142,7 +142,7 @@ $$\psi_e(x,y)\;=\;\big(y=1\wedge\theta(e)\big)\vee\big(y=0\wedge\neg\theta(e)\bi
 <div class="niveau" data-niveau="techno"><p>Les tests par propriétés (QuickCheck et ses descendants) engendrent automatiquement des milliers de données et vérifient $\psi$ sur chacune : c’est la recherche du point (1), arrêtée au bout d’un temps fixé. Une IA qui écrit du code et le teste elle-même hérite de la même limite : elle peut trouver ses erreurs de réponse, pas certifier l’absence d’erreur.</p></div>
 </div>
 
-<div class="resultat theoreme" id="proposer-verifier"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Vérifier une preuve est décidable, la trouver ne l’est pas</div></div>
+<div class="resultat theoreme italique" id="proposer-verifier"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Vérifier une preuve est décidable, la trouver ne l’est pas</div></div>
 <div class="enonce">
 <p>Soit $\mathsf T$ une théorie dont les axiomes forment un ensemble décidable. La relation « $d$ est une démonstration de $\phi$ dans $\mathsf T$ » est décidable. L’ensemble des théorèmes de $\mathsf T$ est semi-décidable ; pour $\mathsf T=\mathsf{PA}$, il n’est pas décidable.</p>
 </div>
@@ -162,7 +162,7 @@ $$\psi_e(x,y)\;=\;\big(y=1\wedge\theta(e)\big)\vee\big(y=0\wedge\neg\theta(e)\bi
 </div>
 
 
-<div class="resultat theoreme" id="predicteur"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Aucun prédicteur calculable ne réussit sur toutes les suites calculables</div></div>
+<div class="resultat theoreme italique" id="predicteur"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Aucun prédicteur calculable ne réussit sur toutes les suites calculables</div></div>
 <div class="enonce">
 <p>Un <strong>prédicteur</strong> est une fonction calculable totale $P:\{0,1\}^\ast\to\{0,1\}$, qui devine le bit suivant d’une suite à partir des bits déjà vus. Pour tout prédicteur $P$, la suite $s$ définie par $s_n=1-P(s_0\cdots s_{n-1})$ est calculable, et $P$ se trompe sur chacun de ses termes. De plus, il existe une constante $c_P$ telle que $\mathit{KP}(s_0\cdots s_{n-1})\le2\log_2(n+1)+c_P$ pour tout $n$.</p>
 </div>
@@ -175,7 +175,7 @@ $$\psi_e(x,y)\;=\;\big(y=1\wedge\theta(e)\big)\vee\big(y=0\wedge\neg\theta(e)\bi
 <div class="niveau" data-niveau="techno"><p>Dans <a href="assets/code/ia_limites.py">ia_limites.py</a>, deux prédicteurs sont confrontés à leur suite diagonale. Le prédicteur « majorité » est battu par la suite $1010\ldots$ ; un prédicteur plus malin, qui cherche le plus long motif déjà vu et prédit ce qui l’avait suivi, est battu par une suite d’allure irrégulière ($110111001010001101011000\ldots$). Les deux se trompent sur les 40 bits.</p></div>
 </div>
 
-<div class="resultat theoreme" id="gold"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Apprendre un langage à partir d’exemples (Gold, 1967)</div></div>
+<div class="resultat theoreme italique" id="gold"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Gold, 1967</span></div><div class="nom">Apprendre un langage à partir d’exemples</div></div>
 <div class="enonce">
 <p>Un <strong>apprenant</strong> reçoit, un par un, les mots d’un langage $L$, chaque mot de $L$ apparaissant au moins une fois (un <strong>texte</strong> pour $L$). Après chaque mot, il propose un langage (par exemple par une grammaire). Il <strong>identifie $L$ à la limite</strong> si, sur tout texte pour $L$, ses propositions finissent par être toujours la même, égale à $L$. Si une classe de langages contient tous les langages finis et au moins un langage infini, aucun apprenant n’identifie à la limite tous les langages de la classe. C’est le cas de la classe des langages réguliers.</p>
 </div>
@@ -195,7 +195,7 @@ $$\psi_e(x,y)\;=\;\big(y=1\wedge\theta(e)\big)\vee\big(y=0\wedge\neg\theta(e)\bi
 </div>
 
 
-<div class="resultat theoreme" id="automate-reseau"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Un réseau de précision finie à mémoire bornée est un automate fini</div></div>
+<div class="resultat theoreme italique" id="automate-reseau"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Un réseau de précision finie à mémoire bornée est un automate fini</div></div>
 <div class="enonce">
 <p>Considérons un réseau de neurones (récurrent, ou un transformeur dont le contexte a une longueur bornée) dont tous les nombres sont représentés avec une précision finie fixée, qui lit un mot lettre par lettre et répond « oui » ou « non » à la fin. L’ensemble des mots acceptés est un langage régulier. En particulier, un tel réseau ne reconnaît pas exactement le langage $\{a^nb^n:n\ge0\}$.</p>
 <p>En revanche (résultats cités) : les réseaux récurrents à poids rationnels et à précision non bornée simulent les machines de Turing (Siegelmann et Sontag, 1995) ; les transformeurs aussi, avec une précision non bornée et des sorties arbitrairement longues (Pérez, Barceló et Marinković, 2021).</p>
@@ -209,7 +209,7 @@ $$\psi_e(x,y)\;=\;\big(y=1\wedge\theta(e)\big)\vee\big(y=0\wedge\neg\theta(e)\bi
 <div class="niveau" data-niveau="techno"><p>Les grands modèles de langage calculent en virgule flottante (16 ou 32 bits) avec un contexte de longueur fixée : chacun est, au sens de la proposition, un automate fini, dont le nombre d’états est astronomique. La borne n’a pas d’effet pratique sur des entrées courtes. Elle explique pourtant que la capacité à reconnaître des parenthésages ou à compter se dégrade au-delà des longueurs vues à l’entraînement, si le modèle ne peut pas écrire de résultats intermédiaires.</p></div>
 </div>
 
-<div class="resultat theoreme" id="reluplex"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Vérifier un réseau : décidable, mais difficile</div></div>
+<div class="resultat theoreme italique" id="reluplex"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Vérifier un réseau : décidable, mais difficile</div></div>
 <div class="enonce">
 <p>Soit $f:\mathbb Q^n\to\mathbb Q$ un réseau à poids rationnels, composé de fonctions affines et de la fonction $\mathrm{ReLU}(t)=\max(t,0)$. Le problème « pour tout $x$ dans le pavé $B=\prod[a_i,b_i]$, a-t-on $f(x)\le c$ ? » est décidable. Il est NP-difficile (Katz, Barrett, Dill, Julian et Kochenderfer, 2017), et entraîner de façon optimale un réseau de trois neurones est déjà NP-complet (Blum et Rivest, 1992) : résultats cités.</p>
 </div>
@@ -228,7 +228,7 @@ $$\psi_e(x,y)\;=\;\big(y=1\wedge\theta(e)\big)\vee\big(y=0\wedge\neg\theta(e)\bi
 </div>
 
 
-<div class="resultat theoreme" id="lob"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de Löb (1955)</div></div>
+<div class="resultat theoreme italique" id="lob"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1955</span></div><div class="nom">Théorème de Löb</div></div>
 <div class="enonce">
 <p>Soit $\mathsf T$ une théorie qui contient $\mathsf{PA}$ et dont l’ensemble des axiomes est récursif primitif, et $\Box$ son prédicat de prouvabilité (<a href="incompletude.html#def-peano">définition</a>). Pour tout énoncé $\phi$ : si $\mathsf T\vdash\Box\phi\Rightarrow\phi$, alors $\mathsf T\vdash\phi$.</p>
 <p>En particulier, si $\mathsf T$ est cohérente, elle ne démontre pas le schéma « tout ce que je démontre est vrai » ($\Box\phi\Rightarrow\phi$ pour tout $\phi$) : sinon elle démontrerait tout énoncé, dont $0=1$.</p>

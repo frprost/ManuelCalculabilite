@@ -128,7 +128,7 @@ f2(x) = 1                      f2(x) = si x ≤ K alors 1 sinon 0</code></pre>
 
 <p>Certaines fonctions intuitivement calculables sont partielles : la division n’est pas définie quand le diviseur est nul. On pourrait penser contourner le problème comme le font souvent les mathématiciens, en ajoutant au codomaine une valeur spéciale « pas de résultat », et ne considérer que des programmes qui s’arrêtent toujours. Un argument très général montre que c’est impossible.</p>
 
-<div class="resultat theoreme" id="diagonale-totale"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Aucun langage où tous les programmes s’arrêtent ne capture tout le calculable</div></div>
+<div class="resultat theoreme italique" id="diagonale-totale"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Aucun langage où tous les programmes s’arrêtent ne capture tout le calculable</div></div>
 <div class="enonce">
 <p>Soit un formalisme de programmes $P_0, P_1, P_2,\dots$ énumérables effectivement, dont chacun calcule une fonction <em>totale</em> $f_n:\N\to\N$, et tel qu’on puisse exécuter $P_n$ sur une entrée donnée. Alors la fonction $g(n)=f_n(n)+1$ est intuitivement calculable et totale, mais n’est calculée par aucun $P_i$.</p>
 </div>
@@ -153,7 +153,7 @@ q0 B R q0</pre></div>
 
 <h3 id="il-existe-des-fonctions-non-calculables">Il existe des fonctions non calculables</h3>
 
-<div class="resultat theoreme" id="non-calculables"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Existence de fonctions non calculables</div></div>
+<div class="resultat theoreme italique" id="non-calculables"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Existence de fonctions non calculables</div></div>
 <div class="enonce"><p>Quel que soit le formalisme de programmes retenu (alphabet fini, programmes finis), il existe des fonctions de $\N$ dans $\N$, et même de $\N$ dans $\{0,1\}$, qui ne sont calculées par aucun programme.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Il existe des fonctions qu’aucun programme, écrit dans n’importe quel langage, ne sait calculer. La raison est simple : il y a beaucoup plus de fonctions que de programmes.</p>

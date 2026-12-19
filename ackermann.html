@@ -53,7 +53,7 @@ $$A(0,n)=n+1,\qquad A(m+1,0)=A(m,1),\qquad A(m+1,n+1)=A\big(m,\,A(m+1,n)\big).$$
 <div class="niveau" data-niveau="tech"><p>La récurrence est <em>double</em> : elle porte sur le couple $(m,n)$ ordonné lexicographiquement, et l’appel interne $A(m+1,n)$ fournit le second argument de l’appel externe, sans qu’on puisse borner à l’avance le nombre d’appels.</p></div>
 </div>
 
-<div class="resultat theoreme" id="ackermann-definie"><div class="entete-res"><div class="type">Proposition</div><div class="nom">La fonction d’Ackermann est bien définie et calculable</div></div>
+<div class="resultat theoreme italique" id="ackermann-definie"><div class="entete-res"><div class="type">Proposition</div><div class="nom">La fonction d’Ackermann est bien définie et calculable</div></div>
 <div class="enonce"><p>Les équations définissent une unique fonction totale $A:\N^2\to\N$, et cette fonction est calculable.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Ces trois règles définissent bien une fonction : pour chaque couple de nombres, elles conduisent à une seule réponse. Un programme la calcule toujours en un temps fini, même si ce temps peut être astronomique.</p>
@@ -101,7 +101,7 @@ car $\alpha(4,1,2)=\alpha(3,1,2)=2$ et $\alpha(4,2,2)=\alpha(3,2,2)=4$. La bonne
 </div>
 </div>
 
-<div class="resultat theoreme" id="ackermann-pile"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Récursivité d’Ackermann par une pile codée </div></div>
+<div class="resultat theoreme italique" id="ackermann-pile"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Récursivité d’Ackermann par une pile codée </div></div>
 <div class="enonce"><p>La fonction $A$ est récursive (et totale) : elle s’obtient à partir de fonctions récursives primitives par une seule minimisation.</p></div>
 <div class="niveau" data-niveau="tech">
 <p>On code l’état du programme itératif ci-dessus, la pile $[m_1,\dots,m_k]$ et la valeur courante $n$, par un seul entier $c=\langle\mathrm{gn}(m_1,\dots,m_k),n\rangle$, où $\mathrm{gn}$ est le <a href="fonctions-recursives.html#codages-suites">codage des suites</a> par les puissances de nombres premiers. Une étape du programme, $c\mapsto\mathrm{Etape}(c)$, est récursive primitive : elle lit le sommet de pile, teste s’il est nul et si $n$ est nul, et réécrit le code (longueur, sommet, troncature et ajout sont récursifs primitifs). Par récursion primitive, $E(t,c)=\mathrm{Etape}^t(c)$ l’est aussi. Alors
@@ -121,7 +121,7 @@ La minimisation est la seule opération non primitive ; elle termine parce que l
 </div>
 
 
-<div class="resultat theoreme" id="valeurs"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Premières lignes de la fonction d’Ackermann</div></div>
+<div class="resultat theoreme italique" id="valeurs"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Premières lignes de la fonction d’Ackermann</div></div>
 <div class="enonce">
 $$A(0,n)=n+1,\quad A(1,n)=n+2,\quad A(2,n)=2n+3,\quad A(3,n)=2^{n+3}-3,\quad A(4,n)=\underbrace{2^{2^{\cdot^{\cdot^{2}}}}}_{n+3}-3.$$
 </div>
@@ -150,7 +150,7 @@ $$A(0,n)=n+1,\quad A(1,n)=n+2,\quad A(2,n)=2n+3,\quad A(3,n)=2^{n+3}-3,\quad A(4
 </div>
 
 
-<div class="resultat theoreme" id="domination"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Toute fonction récursive primitive est dominée par une ligne d’Ackermann</div></div>
+<div class="resultat theoreme italique" id="domination"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Toute fonction récursive primitive est dominée par une ligne d’Ackermann</div></div>
 <div class="enonce"><p>Pour toute fonction récursive primitive $f:\N^k\to\N$, il existe $m$ tel que, pour tous $\vec x$, $f(\vec x)&lt;A(m,\max\vec x)$ (avec $\max\vec x=0$ si $k=0$).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Toute fonction qu’on peut écrire avec des boucles « répéter n fois » finit par être battue par une ligne de la fonction d’Ackermann.</p>
@@ -178,7 +178,7 @@ Enfin $y+|\vec x|\le 2\max(y,|\vec x|)&lt;A(2,\max(y,|\vec x|))$, d’où $f(y,\
 </div>
 </div>
 
-<div class="resultat theoreme" id="ack-non-rp"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">La fonction d’Ackermann n’est pas récursive primitive</div></div>
+<div class="resultat theoreme italique" id="ack-non-rp"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">La fonction d’Ackermann n’est pas récursive primitive</div></div>
 <div class="enonce"><p>$A$ est calculable et totale, mais n’est pas récursive primitive. Plus précisément, la fonction diagonale $d(n)=A(n,n)$ n’est pas récursive primitive.</p></div>
 <div class="niveau" data-niveau="tech"><p>Si $A$ était récursive primitive, $d=\sigma[A,A^{(1)}_1,A^{(1)}_1]$, c’est-à-dire $d(n)=A(n,n)$, le serait aussi (ici $A$ est la fonction d’Ackermann et $A^{(1)}_1$ la projection d’arité 1, l’identité) ; par le théorème, il existerait $m$ tel que $d(n)&lt;A(m,n)$ pour tout $n$. Pour $n=m$ : $A(m,m)&lt;A(m,m)$, contradiction.</p>
 </div>
@@ -188,7 +188,7 @@ Enfin $y+|\vec x|\le 2\max(y,|\vec x|)&lt;A(2,\max(y,|\vec x|))$, d’où $f(y,\
 </div>
 </div>
 
-<div class="resultat theoreme" id="alpha-non-rp"><div class="entete-res"><div class="type">Théorème</div><div class="nom">La fonction α du polycopié n’est pas récursive primitive</div></div>
+<div class="resultat theoreme italique" id="alpha-non-rp"><div class="entete-res"><div class="type">Théorème</div><div class="nom">La fonction α du polycopié n’est pas récursive primitive</div></div>
 <div class="enonce">
 <p>(1) Pour tout $z\ge1$, $\alpha(z,1,2)=2$ ; pour tout $z$, $\alpha(z,2,2)=4$ et $\alpha(z+1,3,2)=\alpha(z,4,2)$.</p>
 <p>(2) Pour tous $z,x$ : $\ \alpha(z,\,x+3,\,2)=A(z+1,\,x)+3$.</p>

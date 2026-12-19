@@ -80,7 +80,7 @@ $$\begin{aligned}
 <div class="niveau" data-niveau="techno"><p>Le fichier <a href="assets/code/complexite.py">complexite.py</a> contient deux algorithmes d’accessibilité dans un graphe : le parcours en largeur, qui retient tous les sommets déjà vus, et l’algorithme de Savitch démontré plus bas, qui n’en retient que trois par niveau de récursion.</p></div>
 </div>
 
-<div class="resultat theoreme" id="configurations"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Compter les configurations</div></div>
+<div class="resultat theoreme italique" id="configurations"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Compter les configurations</div></div>
 <div class="enonce"><p>Soit $M$ une machine (déterministe ou non) à $k$ bandes de travail, en espace $s(n)\ge\log_2n$. Il existe une constante $c_M$ telle que, pour $n\ge2$, le nombre de configurations de $M$ sur une entrée de longueur $n$ (état, position de la tête d’entrée, contenu et position des têtes des bandes de travail) est au plus $2^{c_Ms(n)}$. En particulier, une machine déterministe en espace $s(n)$ qui s’arrête le fait en au plus $2^{c_Ms(n)}$ pas.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Une machine qui utilise peu de mémoire n’a qu’un nombre limité de situations possibles. Si elle tourne plus longtemps que ce nombre, elle repasse forcément par une situation déjà vue, et elle boucle.</p>
@@ -90,7 +90,7 @@ $$\begin{aligned}
 <div class="niveau" data-niveau="techno"><p>C’est l’argument du chapitre 3 pour les <a href="machines-turing.html#restrictions">machines à bande bornée</a>, rendu quantitatif. Un ordinateur dont la mémoire fait un mégaoctet a au plus $2^{8\,388\,608}$ états : il est en principe un automate fini, mais le nombre est tel que la remarque n’a aucune portée pratique.</p></div>
 </div>
 
-<div class="resultat theoreme" id="inclusions"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Inclusions entre les classes</div></div>
+<div class="resultat theoreme italique" id="inclusions"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Inclusions entre les classes</div></div>
 <div class="enonce">
 <p>Pour $t(n)\ge n$ constructible en temps et $s(n)\ge\log_2n$ constructible en espace :</p>
 $$\mathrm{DTIME}(t)\subseteq\mathrm{NTIME}(t)\subseteq\mathrm{DSPACE}(t),\qquad \mathrm{DSPACE}(s)\subseteq\mathrm{NSPACE}(s)\subseteq\textstyle\bigcup_c\mathrm{DTIME}(2^{cs}).$$
@@ -115,7 +115,7 @@ $$\mathrm{DTIME}(t)\subseteq\mathrm{NTIME}(t)\subseteq\mathrm{DSPACE}(t),\qquad 
 </div>
 
 
-<div class="resultat theoreme" id="acceleration-lineaire"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème d’accélération linéaire (Hartmanis et Stearns, 1965)</div></div>
+<div class="resultat theoreme italique" id="acceleration-lineaire"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Hartmanis et Stearns, 1965</span></div><div class="nom">Théorème d’accélération linéaire</div></div>
 <div class="enonce">
 <p>Soit $L$ un langage décidé par une machine $M$ à $k$ bandes en temps $t(n)\ge n$. Pour tout $\varepsilon>0$, $L$ est décidé par une machine à $k+1$ bandes en temps au plus $\varepsilon\,t(n)+n+9$.</p>
 <p>De même, si $L$ est décidé en espace $s(n)$, il l’est en espace $\lceil\varepsilon\,s(n)\rceil$ pour tout $\varepsilon>0$ (<strong>compression linéaire de l’espace</strong>).</p>
@@ -141,7 +141,7 @@ $$\mathrm{DTIME}(t)\subseteq\mathrm{NTIME}(t)\subseteq\mathrm{DSPACE}(t),\qquad 
 </div>
 
 
-<div class="resultat theoreme" id="savitch"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de Savitch (1970)</div></div>
+<div class="resultat theoreme italique" id="savitch"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1970</span></div><div class="nom">Théorème de Savitch</div></div>
 <div class="enonce">
 <p>Pour toute fonction $s(n)\ge\log_2n$ constructible en espace,</p>
 $$\mathrm{NSPACE}(s)\subseteq\mathrm{DSPACE}(s^2).$$
@@ -169,7 +169,7 @@ $$\mathrm{ACC}(u,v,i)\iff\exists w\ \big[\mathrm{ACC}(u,w,i-1)\wedge\mathrm{ACC}
 </div>
 
 
-<div class="resultat theoreme" id="hierarchie-espace"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de hiérarchie en espace (Stearns, Hartmanis, Lewis, 1965)</div></div>
+<div class="resultat theoreme italique" id="hierarchie-espace"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Stearns, Hartmanis, Lewis, 1965</span></div><div class="nom">Théorème de hiérarchie en espace</div></div>
 <div class="enonce">
 <p>Soient $s_1,s_2\ge\log_2n$, avec $s_2$ constructible en espace et $s_1(n)/s_2(n)\to0$. Alors $\mathrm{DSPACE}(s_1)\subsetneq\mathrm{DSPACE}(s_2)$.</p>
 <p>En particulier $\mathsf L\subsetneq\mathsf{PSPACE}$, et, avec le théorème de Savitch, $\mathsf{NL}\subsetneq\mathsf{PSPACE}$.</p>
@@ -192,7 +192,7 @@ $$\mathrm{ACC}(u,v,i)\iff\exists w\ \big[\mathrm{ACC}(u,w,i-1)\wedge\mathrm{ACC}
 <div class="niveau" data-niveau="techno"><p>Le compteur de pas de l’étape 3 est indispensable : sans lui, $D$ pourrait boucler indéfiniment en simulant une machine qui boucle dans un espace borné, et ne déciderait rien. C’est la version quantitative du problème de l’arrêt : en espace borné, l’arrêt devient décidable, parce que le nombre de configurations est fini.</p></div>
 </div>
 
-<div class="resultat theoreme" id="hierarchie-temps"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de hiérarchie en temps (Hartmanis et Stearns, 1965)</div></div>
+<div class="resultat theoreme italique" id="hierarchie-temps"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Hartmanis et Stearns, 1965</span></div><div class="nom">Théorème de hiérarchie en temps</div></div>
 <div class="enonce">
 <p>Soient $t_1(n)\ge n$ et $t_2$ constructible en temps, avec $t_1(n)^2/t_2(n)\to0$. Alors $\mathrm{DTIME}(t_1)\subsetneq\mathrm{DTIME}(t_2)$. En particulier $\mathsf P\subsetneq\mathsf{EXP}$.</p>
 <p>(Hennie et Stearns, 1966 : l’hypothèse $t_1(n)\log t_1(n)/t_2(n)\to0$ suffit ; résultat cité.)</p>
@@ -217,7 +217,7 @@ $$\mathrm{ACC}(u,v,i)\iff\exists w\ \big[\mathrm{ACC}(u,w,i-1)\wedge\mathrm{ACC}
 </div>
 
 
-<div class="resultat theoreme" id="baker-gill-solovay"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les oracles ne tranchent pas P contre NP (Baker, Gill, Solovay, 1975)</div></div>
+<div class="resultat theoreme italique" id="baker-gill-solovay"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Baker, Gill, Solovay, 1975</span></div><div class="nom">Les oracles ne tranchent pas P contre NP</div></div>
 <div class="enonce"><p>Il existe un oracle $A$ tel que $\mathsf P^A=\mathsf{NP}^A$, et un oracle $B$ tel que $\mathsf P^B\ne\mathsf{NP}^B$. (Les classes relatives sont définies avec les <a href="machines-turing.html#def-oracle">machines à oracle</a>, chaque question coûtant un pas.)</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Les méthodes de démonstration qui ont si bien marché en calculabilité ne suffiront pas à trancher la question « P = NP ? ». Elles fonctionnent aussi bien dans des mondes imaginaires où la réponse est oui que dans d’autres où elle est non.</p>
@@ -239,7 +239,7 @@ $$\mathrm{ACC}(u,v,i)\iff\exists w\ \big[\mathrm{ACC}(u,w,i-1)\wedge\mathrm{ACC}
 <div class="niveau" data-niveau="techno"><p>Les réductions sont au cœur de la pratique : un problème d’emploi du temps, de tournées ou de placement est traduit en une instance de SAT ou de programmation linéaire en nombres entiers, que des solveurs très optimisés traitent. Ces solveurs sont exponentiels dans le pire cas, mais résolvent couramment des instances industrielles à des millions de variables.</p></div>
 </div>
 
-<div class="resultat theoreme" id="cook-levin"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de Cook et Levin (1971, 1973)</div></div>
+<div class="resultat theoreme italique" id="cook-levin"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1971, 1973</span></div><div class="nom">Théorème de Cook et Levin</div></div>
 <div class="enonce"><p>Le problème $\mathrm{SAT}$ (une formule propositionnelle donnée est-elle satisfaisable ?) est NP-complet. Il le reste quand on se limite aux formules en forme normale conjonctive (conjonctions de disjonctions de littéraux).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Le problème SAT consiste à savoir si l’on peut rendre vraie une formule logique en choisissant bien la valeur vrai ou faux de chacune de ses variables. C’est le plus difficile des problèmes de NP : une méthode rapide pour SAT en donnerait une pour tous.</p>
@@ -266,7 +266,7 @@ $$\mathrm{ACC}(u,v,i)\iff\exists w\ \big[\mathrm{ACC}(u,w,i-1)\wedge\mathrm{ACC}
 <div class="niveau" data-niveau="techno"><p>La fonction <code>formule_cook_levin</code> de <a href="assets/code/complexite.py">complexite.py</a> écrit ces clauses pour une petite machine non déterministe (qui « devine » une case contenant 1). Sur l’entrée $0010$ et 5 pas, la formule a 326 variables et 1 041 clauses. Un petit solveur SAT, joint au fichier, vérifie que la formule est satisfaisable exactement quand la machine accepte, sur les 127 mots de longueur au plus 6.</p></div>
 </div>
 
-<div class="resultat theoreme" id="autres-complets"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Problèmes complets pour les autres classes</div></div>
+<div class="resultat theoreme italique" id="autres-complets"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Problèmes complets pour les autres classes</div></div>
 <div class="enonce"><p>(Résultats cités.) L’accessibilité dans un graphe orienté est NL-complète pour les réductions en espace logarithmique. La validité des formules booléennes quantifiées ($\forall x_1\exists x_2\cdots\,\phi$) est PSPACE-complète (Stockmeyer et Meyer, 1973). La satisfaisabilité de la formule $\exists y_1\forall y_2\cdots$ à $k$ alternances est complète pour le niveau $\Sigma^p_k$ de la <a href="hierarchie-arithmetique.html#hierarchie-polynomiale">hiérarchie polynomiale</a>.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Chaque famille de problèmes a ses problèmes « les plus difficiles » : trouver un chemin dans un réseau, gagner à certains jeux, et ainsi de suite.</p>
@@ -285,7 +285,7 @@ $$\mathrm{ACC}(u,v,i)\iff\exists w\ \big[\mathrm{ACC}(u,w,i-1)\wedge\mathrm{ACC}
 
 <p>Un problème de $\mathsf{NP}$ se résout toujours par recherche exhaustive : pour une formule à $n$ variables, on essaie les $2^n$ valuations. La théorie dit que c’est « exponentiel » ; la physique dit ce que cela coûte. Les deux résultats qui suivent sont des lois physiques, citées et non démontrées ici ; les calculs, eux, sont refaits.</p>
 
-<div class="resultat theoreme" id="jeux-pspace"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Jeux et espace polynomial</div></div>
+<div class="resultat theoreme italique" id="jeux-pspace"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Jeux et espace polynomial</div></div>
 <div class="enonce"><p>Dans le jeu de <strong>géographie généralisée</strong>, on se donne un graphe orienté et un sommet de départ ; deux joueurs déplacent à tour de rôle un pion le long d’un arc vers un sommet jamais visité, et le joueur qui ne peut plus jouer a perdu. Décider si le premier joueur a une stratégie gagnante est dans $\mathsf{PSPACE}$ ; c’est même PSPACE-complet (Schaefer, 1978, résultat cité). Les jeux de plateau généralisés à $n\times n$ dont les parties peuvent être exponentiellement longues sortent de $\mathsf{PSPACE}$ : les échecs (Fraenkel et Lichtenstein, 1981) et le go avec la règle japonaise du ko (Robson, 1983) sont EXP-complets (résultats cités).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Savoir qui gagne à un jeu à deux joueurs où l’on déplace un pion de ville en ville sans repasser deux fois au même endroit demande une mémoire raisonnable, mais, semble-t-il, un temps énorme.</p>
@@ -294,7 +294,7 @@ $$\mathrm{ACC}(u,v,i)\iff\exists w\ \big[\mathrm{ACC}(u,w,i-1)\wedge\mathrm{ACC}
 <div class="niveau" data-niveau="tech"><p>Une partie dure au plus autant de coups que le graphe a de sommets, $m$. On évalue la position récursivement : le joueur qui doit jouer gagne si l’un de ses coups mène à une position perdante pour l’adversaire. La pile de récursion a une profondeur au plus $m$, et chaque niveau retient la position (le sommet courant et l’ensemble des sommets visités, $O(m)$ bits) et le coup en cours d’essai : l’espace est $O(m^2)$, polynomial. Le temps, lui, peut être exponentiel, comme pour les formules quantifiées.</p></div>
 </div>
 
-<div class="resultat theoreme" id="landauer"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Le principe de Landauer et le prix d’une énumération</div></div>
+<div class="resultat theoreme italique" id="landauer"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Le principe de Landauer et le prix d’une énumération</div></div>
 <div class="enonce">
 <p><strong>Principe de Landauer (1961).</strong> Effacer un bit d’information dans un système en contact avec un milieu à la température $T$ dissipe au moins l’énergie $k_BT\ln2$, où $k_B=1{,}380\,649\times10^{-23}$ J/K est la constante de Boltzmann. (Loi physique, vérifiée expérimentalement par Bérut et al., 2012.)</p>
 <p>À la température du fond cosmologique, $T=2{,}725$ K, la plus basse dont on dispose sans dépenser d’énergie pour refroidir, cela fait $2{,}61\times10^{-23}$ J par bit. Un calcul irréversible qui passe en revue $2^n$ candidats en effaçant au moins un bit par candidat dépense donc au moins $2^n\times2{,}61\times10^{-23}$ J :</p>
@@ -322,7 +322,7 @@ $$\mathrm{ACC}(u,v,i)\iff\exists w\ \big[\mathrm{ACC}(u,w,i-1)\wedge\mathrm{ACC}
 <div class="niveau" data-niveau="techno"><p>Un compteur binaire qui passe de $0$ à $2^n-1$ change en moyenne deux bits par incrément ($2^{n+1}-n-2$ changements en tout) ; un processeur actuel dépense de l’ordre de $10^{-10}$ J par instruction (une centaine de watts pour environ $10^{12}$ instructions par seconde), soit quelques milliers de milliards de fois la borne de Landauer. Avec une instruction par candidat, la barrière de la consommation mondiale annuelle est atteinte vers $n=102$, et non 144.</p></div>
 </div>
 
-<div class="resultat theoreme" id="solveurs-sat"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les solveurs SAT : rapides en pratique, exponentiels dans le pire cas</div></div>
+<div class="resultat theoreme italique" id="solveurs-sat"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les solveurs SAT : rapides en pratique, exponentiels dans le pire cas</div></div>
 <div class="enonce">
 <p>Mesures faites pour ce manuel avec le solveur CaDiCaL 1.5 (sur un cœur d’un processeur Xeon à 2,1 GHz ; programme <a href="assets/code/sat_experiences.py">sat_experiences.py</a>) :</p>
 <table>
@@ -372,7 +372,7 @@ $$\det X=\sum_{\sigma\in\mathfrak S_m}\varepsilon(\sigma)\prod_{i=1}^m x_{i\sigm
 </div>
 </div>
 
-<div class="resultat theoreme" id="vp-ne-vnp"><div class="entete-res"><div class="type">Résultat annoncé</div><div class="nom">VP ≠ VNP (preuves publiées par Anthropic et OpenAI le 23 novembre 2026, non encore relues)</div></div>
+<div class="resultat theoreme" id="vp-ne-vnp"><div class="entete-res"><div class="type">Résultat annoncé <span class="attribution">— preuves publiées par Anthropic et OpenAI le 23 novembre 2026, non encore relues</span></div><div class="nom">VP ≠ VNP</div></div>
 <div class="enonce">
 <p><strong>Énoncé annoncé.</strong> Sur tout corps de caractéristique différente de $2$, le permanent $m\times m$ n’a pas de circuit arithmétique de taille polynomiale ; plus précisément, il demande des circuits de taille $2^{\Omega((\log m)^{4/3})}$ (preuve d’Anthropic). En particulier $\mathsf{VP}\ne\mathsf{VNP}$.</p>
 <p><strong>Statut au 26 novembre 2026.</strong> Résultat annoncé, accompagné de démonstrations formelles en Lean, mais relu par aucun mathématicien ; aucune publication dans une revue. À lire avec ce statut : ce n’est pas encore un théorème accepté par la communauté.</p>

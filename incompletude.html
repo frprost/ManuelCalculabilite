@@ -52,7 +52,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme sans-philo" id="sigma1-clotures"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Clôture des relations Σ₁</div></div>
+<div class="resultat theoreme sans-philo italique" id="sigma1-clotures"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Clôture des relations Σ₁</div></div>
 <div class="enonce"><p>Les relations $\Sigma_1$ contiennent les relations définies par des formules bornées, et sont closes par $\wedge$, $\vee$, quantification existentielle $\exists x$, quantification universelle bornée $\forall x&lt;t$, et substitution de termes aux variables.</p></div>
 <div class="niveau" data-niveau="tech"><p>Soient $\exists y\,\theta$ et $\exists y'\,\theta'$ deux formules $\Sigma_1$ ($y,y'$ renommées pour être distinctes et neuves). On a :</p>
 <ul>
@@ -63,7 +63,7 @@
 <p>Une formule bornée $\theta$ équivaut à $\exists y\,(y=y\wedge\theta)$. La substitution d’un terme à une variable libre conserve le caractère borné (avec renommage des variables liées).</p></div>
 </div>
 
-<div class="resultat theoreme" id="beta"><div class="entete-res"><div class="type">Lemme</div><div class="nom">La fonction β de Gödel</div></div>
+<div class="resultat theoreme italique" id="beta"><div class="entete-res"><div class="type">Lemme</div><div class="nom">La fonction β de Gödel</div></div>
 <div class="enonce"><p>Soit $\beta(c,d,i)$ le reste de la division de $c$ par $1+(i+1)d$.</p>
 <ol>
 <li>La relation $\beta(c,d,i)=r$ est définie par une formule bornée.</li>
@@ -85,7 +85,7 @@
 <div class="niveau" data-niveau="techno"><p>Pour la suite $3,1,4$ : $s=5$, $d=120$, les modules sont $121$, $241$, $361$, et $c=5\,744\,236$ convient ($c\bmod121=3$, $c\bmod241=1$, $c\bmod361=4$). On voit que les nombres deviennent vite énormes ; seule compte leur existence.</p></div>
 </div>
 
-<div class="resultat theoreme" id="representabilite"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les fonctions récursives et les ensembles semi-décidables sont définissables dans l’arithmétique</div></div>
+<div class="resultat theoreme italique" id="representabilite"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les fonctions récursives et les ensembles semi-décidables sont définissables dans l’arithmétique</div></div>
 <div class="enonce"><p>Toute fonction récursive (partielle) est $\Sigma_1$. Par conséquent, pour tout ensemble semi-décidable $A$, il existe une formule $\exists y\,\theta(x,y)$, avec $\theta$ bornée, telle que $n\in A$ si et seulement si $\exists y\,\theta(\underline n,y)$ est vrai. En particulier, il existe une formule $\Sigma_1$ $\kappa(x)$ telle que $e\in K\iff\kappa(\underline e)$ est vrai, et la relation $z=x^y$ est $\Sigma_1$ : l’exponentiation est définissable avec $+$ et $\times$.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Tout ce qu’un programme calcule peut se dire par une phrase sur les nombres entiers écrite avec l’addition et la multiplication.</p>
@@ -113,7 +113,7 @@ Si cette formule est vraie, la suite $a_i=\beta(c,d,i)$ vérifie $a_0=g(\vec x)$
 </div>
 
 
-<div class="resultat theoreme" id="godel1"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Premier théorème d’incomplétude (forme calculatoire)</div></div>
+<div class="resultat theoreme italique" id="godel1"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Premier théorème d’incomplétude (forme calculatoire)</div></div>
 <div class="enonce"><p>Soit $\mathsf T$ une théorie de l’arithmétique dont les axiomes forment un ensemble décidable (on peut vérifier mécaniquement qu’un texte est une preuve) et qui est <em>correcte</em> (elle ne démontre que des énoncés vrais). Alors il existe un énoncé vrai que $\mathsf T$ ne démontre pas. On peut même le choisir de la forme « le programme $e$ ne s’arrête pas sur $e$ ».</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Pour tout système d’axiomes sur les nombres dont on peut vérifier mécaniquement les démonstrations, et qui ne démontre rien de faux, il existe des phrases vraies qu’il ne démontre pas.</p>
@@ -159,7 +159,7 @@ $$\mathrm{Prov}_{\mathsf T}(f)=\exists p\ \mathrm{Prf}_{\mathsf T}(p,f),\qquad \
 </div>
 </div>
 
-<div class="resultat theoreme" id="sigma-complet"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Σ-complétude</div></div>
+<div class="resultat theoreme italique" id="sigma-complet"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Σ-complétude</div></div>
 <div class="enonce"><p>Tout énoncé Σ vrai est démontrable dans $\mathsf{PA}$. De plus, tout énoncé borné est démontrable dans $\mathsf{PA}$ s’il est vrai, et réfutable s’il est faux.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> L’arithmétique de Peano démontre toutes les phrases vraies de la forme « il existe un nombre tel que… (vérification simple) ».</p>
@@ -174,14 +174,14 @@ $$\mathrm{Prov}_{\mathsf T}(f)=\exists p\ \mathrm{Prf}_{\mathsf T}(p,f),\qquad \
 </div>
 </div>
 
-<div class="resultat theoreme sans-philo" id="pa-rp"><div class="entete-res"><div class="type">Lemme</div><div class="nom">PA connaît les fonctions récursives primitives</div></div>
+<div class="resultat theoreme sans-philo italique" id="pa-rp"><div class="entete-res"><div class="type">Lemme</div><div class="nom">PA connaît les fonctions récursives primitives</div></div>
 <div class="enonce"><p>Pour toute fonction récursive primitive $f$, la formule $\phi_f(\vec x,y)$ construite dans la <a href="#representabilite">proposition de définissabilité</a> vérifie $\mathsf{PA}\vdash\forall\vec x\,\exists y\,\phi_f(\vec x,y)$ et $\mathsf{PA}\vdash\forall\vec x\,\forall y\,\forall y'\,\big(\phi_f(\vec x,y)\wedge\phi_f(\vec x,y')\Rightarrow y=y'\big)$, et $\mathsf{PA}$ démontre les équations qui définissent $f$. En particulier, si $f(\vec n)=m$, alors $\mathsf{PA}\vdash\forall y\,\big(\phi_f(\underline{\vec n},y)\Leftrightarrow y=\underline m\big)$.</p></div>
 <div class="niveau" data-niveau="tech">
 <p>Par induction sur la définition de $f$. Les fonctions de base et la substitution sont immédiates (la composition de relations fonctionnelles est fonctionnelle). Pour la récursion $f=\rho[g,h]$, le seul point non trivial est le <em>lemme d’extension</em>, version interne du lemme β : $\mathsf{PA}$ démontre que toute suite codée $(c,d)$ de longueur $n$ se prolonge par une valeur $a$ quelconque, c’est-à-dire $\forall c\,\forall d\,\forall n\,\forall a\,\exists c'\,\exists d'\,\big(\forall i&lt;n\ \beta(c',d',i)=\beta(c,d,i)\ \wedge\ \beta(c',d',n)=a\big)$. On le démontre dans $\mathsf{PA}$ en suivant la preuve du lemme β, chaque étape étant une récurrence : l’existence d’un multiple commun $d'$ de $1,\dots,s$ (récurrence sur $s$) remplace $s!$, la primalité relative des modules découle du lemme d’Euclide (que $\mathsf{PA}$ démontre par le principe du plus petit élément et l’identité de Bézout), et les restes chinois s’obtiennent par récurrence sur le nombre de congruences (si $c$ convient pour les $k$ premiers modules et $L$ est leur produit, premier avec $m_k$, l’un des $c+jL$, $j&lt;m_k$, convient aussi pour $m_k$). Avec ce lemme, l’existence de $y$ dans $\phi_f(n,\vec x,y)$ se démontre par récurrence sur $n$ dans $\mathsf{PA}$ ; l’unicité, en montrant par récurrence sur $i\le n$ que deux suites témoins ont les mêmes termes (fonctionnalité de $\phi_g$ et $\phi_h$) ; et les équations $f(0,\vec x)=g(\vec x)$, $f(n+1,\vec x)=h(n,f(n,\vec x),\vec x)$ en prolongeant la suite témoin d’un terme. La dernière affirmation combine l’unicité avec le lemme de Σ-complétude, qui donne $\mathsf{PA}\vdash\phi_f(\underline{\vec n},\underline m)$.</p>
 </div>
 </div>
 
-<div class="resultat theoreme" id="diagonal"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Lemme diagonal</div></div>
+<div class="resultat theoreme italique" id="diagonal"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Lemme diagonal</div></div>
 <div class="enonce"><p>Pour toute formule $\psi(x)$ à une variable libre, il existe un énoncé $G$ tel que $\mathsf{PA}\vdash G\Leftrightarrow\psi(\underline{\ulcorner G\urcorner})$.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Pour toute propriété des phrases, on peut écrire une phrase qui affirme d’elle-même qu’elle a cette propriété.</p>
@@ -190,7 +190,7 @@ $$\mathrm{Prov}_{\mathsf T}(f)=\exists p\ \mathrm{Prf}_{\mathsf T}(p,f),\qquad \
 <div class="niveau" data-niveau="tech"><p>Soit $\mathrm{sb}(m,n)$ le code de la formule obtenue en remplaçant, dans la formule de code $m$, la variable $x$ par $\underline n$ ; $\mathrm{sb}$ est récursive primitive. Posons $\delta(x)=\exists y\,\big(\phi_{\mathrm{sb}}(x,x,y)\wedge\psi(y)\big)$, $m=\ulcorner\delta\urcorner$ et $G=\delta(\underline m)$. Alors $\mathrm{sb}(m,m)=\ulcorner G\urcorner=g$, et, par le <a href="#pa-rp">lemme précédent</a>, $\mathsf{PA}\vdash\forall y\,\big(\phi_{\mathrm{sb}}(\underline m,\underline m,y)\Leftrightarrow y=\underline g\big)$. Donc $\mathsf{PA}\vdash G\Leftrightarrow\exists y\,(y=\underline g\wedge\psi(y))\Leftrightarrow\psi(\underline g)$.</p></div>
 </div>
 
-<div class="resultat theoreme" id="derivabilite"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Conditions de dérivabilité (Hilbert, Bernays, Löb)</div></div>
+<div class="resultat theoreme italique" id="derivabilite"><div class="entete-res"><div class="type">Lemme</div><div class="nom">Conditions de dérivabilité (Hilbert, Bernays, Löb)</div></div>
 <div class="enonce"><p>Pour toute théorie $\mathsf T$ comme ci-dessus et tous énoncés $\phi,\psi$ :</p>
 <ol>
 <li>si $\mathsf T\vdash\phi$, alors $\mathsf{PA}\vdash\Box\phi$ ;</li>
@@ -224,7 +224,7 @@ $$\mathrm{Prov}_{\mathsf T}(f)=\exists p\ \mathrm{Prf}_{\mathsf T}(p,f),\qquad \
 </div>
 </div>
 
-<div class="resultat theoreme" id="godel2"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Second théorème d’incomplétude (Gödel, 1931)</div></div>
+<div class="resultat theoreme italique" id="godel2"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Gödel, 1931</span></div><div class="nom">Second théorème d’incomplétude</div></div>
 <div class="enonce"><p>Soit $\mathsf T$ une théorie qui contient $\mathsf{PA}$ et dont l’ensemble des axiomes est récursif primitif. Si $\mathsf T$ est cohérente, alors $\mathsf T$ ne démontre pas l’énoncé $\mathrm{Coh}(\mathsf T)$ qui exprime sa propre cohérence.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Un système d’axiomes raisonnable qui contient l’arithmétique ne peut pas démontrer qu’il ne mène jamais à une contradiction, à moins justement d’être contradictoire.</p>
@@ -245,7 +245,7 @@ $$\mathrm{Prov}_{\mathsf T}(f)=\exists p\ \mathrm{Prf}_{\mathsf T}(p,f),\qquad \
 </div>
 </div>
 
-<div class="resultat theoreme" id="rosser"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Gödel sous ω-cohérence et Rosser sous cohérence</div></div>
+<div class="resultat theoreme italique" id="rosser"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Gödel sous ω-cohérence et Rosser sous cohérence</div></div>
 <div class="enonce"><p>Soit $\mathsf T$ une théorie qui contient $\mathsf{PA}$, à ensemble d’axiomes récursif primitif.</p>
 <ol>
 <li>(Gödel, 1931) Si $\mathsf T$ est <em>ω-cohérente</em>, c’est-à-dire s’il n’existe pas de formule $\phi(x)$ telle que $\mathsf T\vdash\exists x\,\phi(x)$ et $\mathsf T\vdash\neg\phi(\underline n)$ pour tout $n$, alors l’énoncé $G$ du second théorème n’est ni démontrable ni réfutable dans $\mathsf T$.</li>
@@ -277,7 +277,7 @@ où $\mathrm{neg}(\underline{\ulcorner R\urcorner})$ s’écrit à l’aide de l
 
 <p>On considère ici le calcul des prédicats <em>sans égalité</em>, sur un langage dénombrable quelconque : des constantes, des symboles de fonction et des symboles de relation. Un énoncé est <strong>valide</strong> s’il est vrai dans toute structure (tout domaine non vide, toute interprétation des symboles). Tout énoncé s’écrit, de façon effective, sous <em>forme normale négative</em> : sans $\Rightarrow$, la négation ne portant que sur des formules atomiques (on pousse les négations vers l’intérieur avec les lois de De Morgan et $\neg\forall=\exists\neg$). Un énoncé $\phi$ est valide si et seulement si la forme normale négative de $\neg\phi$ n’a pas de modèle.</p>
 
-<div class="resultat theoreme" id="completude"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Complétude des tableaux (Gödel, 1929, sous la forme de Beth et Smullyan)</div></div>
+<div class="resultat theoreme italique" id="completude"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Gödel, 1929, sous la forme de Beth et Smullyan</span></div><div class="nom">Complétude des tableaux</div></div>
 <div class="enonce">
 <p>Un <strong>tableau</strong> pour un ensemble fini $\Gamma$ d’énoncés en forme normale négative est un arbre dont chaque nœud porte un énoncé, construit à partir d’une branche formée des éléments de $\Gamma$ en appliquant, à un énoncé déjà présent sur une branche, l’une des règles suivantes en bout de cette branche :</p>
 <ul>
@@ -311,7 +311,7 @@ où $\mathrm{neg}(\underline{\ulcorner R\urcorner})$ s’écrit à l’aide de l
 <div class="niveau" data-niveau="techno"><p>Exemple : $\phi=\exists x\,\forall y\,P(x,y)\Rightarrow\forall y\,\exists x\,P(x,y)$. La forme normale négative de $\neg\phi$ est $\exists x\,\forall y\,P(x,y)\wedge\exists y\,\forall x\,\neg P(x,y)$. Le tableau : (α) donne les deux conjoints ; (δ) donne $\forall y\,P(c_0,y)$ et $\forall x\,\neg P(x,c_1)$ ; (γ) donne $P(c_0,c_1)$ et $\neg P(c_0,c_1)$ : la branche est fermée, donc $\phi$ est valide. La réciproque $\forall y\,\exists x\,P\Rightarrow\exists x\,\forall y\,P$ donne au contraire un tableau infini, dont la branche ouverte décrit un contre-modèle.</p></div>
 </div>
 
-<div class="resultat theoreme" id="entscheidung"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de Church et Turing (1936)</div></div>
+<div class="resultat theoreme italique" id="entscheidung"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1936</span></div><div class="nom">Théorème de Church et Turing</div></div>
 <div class="enonce"><p>Il n’existe pas d’algorithme qui décide si un énoncé du calcul des prédicats du premier ordre est universellement valide (vrai dans toutes les interprétations), et cela même sans égalité. L’<em>Entscheidungsproblem</em> de Hilbert et Ackermann a une réponse négative. L’ensemble des énoncés valides est semi-décidable, mais non décidable.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Il n’existe pas de méthode mécanique qui dise, pour tout énoncé logique, s’il est vrai dans toutes les situations.</p>

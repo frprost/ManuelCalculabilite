@@ -55,7 +55,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="arithmetique-indecidable"><div class="entete-res"><div class="type">Théorème</div><div class="nom">L’arithmétique vraie est indécidable</div></div>
+<div class="resultat theoreme italique" id="arithmetique-indecidable"><div class="entete-res"><div class="type">Théorème</div><div class="nom">L’arithmétique vraie est indécidable</div></div>
 <div class="enonce"><p>$\mathrm{Th}(\N,+,\times)$ n’est pas décidable ; elle n’est même pas semi-décidable.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Aucun programme ne peut dire, de toute phrase sur les nombres entiers écrite avec l’addition et la multiplication, si elle est vraie. Aucun programme ne peut même écrire la liste de toutes les phrases vraies.</p>
@@ -64,7 +64,7 @@
 <div class="niveau" data-niveau="tech"><p>Par le <a href="equations-diophantiennes.html#mrdp">théorème MRDP</a>, il existe un polynôme $P$ tel que $e\in K\iff\exists\vec y\ P(e,\vec y)=0$. L’énoncé $\exists\vec y\ (P^+(\underline e,\vec y)=P^-(\underline e,\vec y))$, où $P^+$ et $P^-$ regroupent les monômes de coefficients positifs et négatifs, se calcule à partir de $e$ et est vrai dans $\N$ si et seulement si $e\in K$. Une procédure de décision de $\mathrm{Th}(\N,+,\times)$ déciderait donc $K$. De même pour le complémentaire de $K$, avec la négation de cet énoncé : $\mathrm{Th}(\N,+,\times)$ n’est pas semi-décidable, car $\overline K$ ne l’est pas.</p></div>
 </div>
 
-<div class="resultat theoreme" id="elimination"><div class="entete-res"><div class="type">Proposition</div><div class="nom">La méthode d’élimination des quantificateurs</div></div>
+<div class="resultat theoreme italique" id="elimination"><div class="entete-res"><div class="type">Proposition</div><div class="nom">La méthode d’élimination des quantificateurs</div></div>
 <div class="enonce"><p>Une théorie $\mathsf T$ <strong>élimine les quantificateurs</strong> si toute formule est équivalente, dans $\mathsf T$, à une formule sans quantificateur ayant les mêmes variables libres. Si cette formule se calcule à partir de la première, et si l’on sait décider les énoncés sans quantificateur de $\mathsf T$, alors $\mathsf T$ est décidable. Pour éliminer les quantificateurs, il suffit d’éliminer $\exists x$ devant une conjonction de formules atomiques et de négations de formules atomiques.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Si l’on sait remplacer chaque phrase par une phrase équivalente sans « il existe » ni « pour tout », la théorie devient décidable : il ne reste qu’une vérification simple, un calcul.</p>
@@ -73,7 +73,7 @@
 <div class="niveau" data-niveau="tech"><p>On élimine les quantificateurs de l’intérieur vers l’extérieur, en remplaçant $\forall x$ par $\neg\exists x\neg$. Devant une formule sans quantificateur, on met celle-ci sous forme normale disjonctive $\bigvee_i C_i$ (chaque $C_i$ conjonction de littéraux), on utilise $\exists x\bigvee_iC_i\equiv\bigvee_i\exists x\,C_i$, et l’on élimine $\exists x$ devant chaque $C_i$, en sortant d’abord les littéraux où $x$ ne figure pas. Pour un énoncé, on obtient un énoncé sans quantificateur, donc sans variable, que l’on décide par hypothèse.</p></div>
 </div>
 
-<div class="resultat theoreme" id="ordres-denses"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les ordres denses sans extrémités</div></div>
+<div class="resultat theoreme italique" id="ordres-denses"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les ordres denses sans extrémités</div></div>
 <div class="enonce"><p>La théorie $\mathsf{DLO}$ des ordres totaux denses sans plus petit ni plus grand élément élimine les quantificateurs ; elle est complète et décidable. En particulier, $(\mathbb Q,<)$ et $(\R,<)$ satisfont les mêmes énoncés.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Les questions sur l’ordre des fractions (« entre deux fractions, il y en a toujours une autre », « il n’y a pas de plus grande fraction ») se décident toutes par un programme.</p>
@@ -89,7 +89,7 @@
 </div>
 
 
-<div class="resultat theoreme" id="presburger"><div class="entete-res"><div class="type">Théorème</div><div class="nom">L’addition des entiers est décidable (Presburger, 1929)</div></div>
+<div class="resultat theoreme italique" id="presburger"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Presburger, 1929</span></div><div class="nom">L’addition des entiers est décidable</div></div>
 <div class="enonce"><p>La théorie $\mathrm{Th}(\N,0,1,+,<)$ est décidable.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Toute phrase sur les nombres entiers qui n’utilise que l’addition et la comparaison peut être déclarée vraie ou fausse par un programme.</p>
@@ -106,7 +106,7 @@
 <div class="niveau" data-niveau="techno"><p>Le programme <a href="assets/code/presburger.py">presburger.py</a> réalise cette démonstration en moins de 170 lignes. Il vérifie d’abord ses automates contre un calcul direct, puis décide les énoncés : « tout entier est pair ou impair » (vrai), « tout $n\ge8$ s’écrit $3a+5b$ » (vrai), la même chose pour $n\ge7$ (faux, à cause de $7$), « il existe $x$ avec $2x=5$ » (faux). La procédure est très coûteuse dans le pire cas : chaque alternance de quantificateurs peut faire exploser le nombre d’états. Résultat cité pour information : c’est inévitable, car toute procédure de décision de l’arithmétique de Presburger demande, pour certains énoncés de longueur $n$, au moins $2^{2^{cn}}$ étapes (Fischer et Rabin, 1974). Elle est pourtant utilisée tous les jours : les solveurs SMT (comme Z3) décident les formules d’arithmétique linéaire entière qui apparaissent dans la vérification de programmes et la compilation (indices de tableaux, bornes de boucles).</p></div>
 </div>
 
-<div class="resultat theoreme" id="multiplication-non-definissable"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">La multiplication n’est pas définissable avec l’addition</div></div>
+<div class="resultat theoreme italique" id="multiplication-non-definissable"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">La multiplication n’est pas définissable avec l’addition</div></div>
 <div class="enonce"><p>Il n’existe pas de formule $\mu(x,y,z)$ du langage $\{0,1,+,<\}$ telle que, pour tous $x,y,z\in\N$, $(\N,+)\models\mu(x,y,z)\iff z=xy$.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Avec la seule addition, on ne peut pas définir la multiplication. Sinon, la théorie de l’addition serait aussi indécidable que celle de la multiplication, ce qui n’est pas le cas.</p>
@@ -122,7 +122,7 @@
 </div>
 
 
-<div class="resultat theoreme" id="tarski"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les nombres réels sont décidables (Tarski, 1948)</div></div>
+<div class="resultat theoreme italique" id="tarski"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Tarski, 1948</span></div><div class="nom">Les nombres réels sont décidables</div></div>
 <div class="enonce"><p>La théorie $\mathrm{Th}(\R,0,1,+,\times,<)$ élimine les quantificateurs et elle est décidable. (Résultat cité pour information, la démonstration générale étant longue ; on en démontre ci-dessous un cas et une conséquence.)</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Toute phrase sur les nombres réels écrite avec l’addition, la multiplication et la comparaison peut être déclarée vraie ou fausse par un programme. La géométrie de l’école (points, droites, cercles) est donc décidable elle aussi.</p>

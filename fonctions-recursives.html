@@ -92,7 +92,7 @@ renvoyer res</code></pre>
 <p>Le simulateur de la page <a href="equivalence.html#compilateur">Équivalence</a> compile n’importe quel terme construit avec $m^{(k)}$, $S$, $A^{(k)}_i$, $\sigma$, $\rho$ (et $\mu$, ci-dessous) en une machine de Turing complète. Ses termes sont écrits exactement dans la syntaxe de cette définition, par exemple $\mathrm{add}=\rho[A^{(1)}_1,\sigma[S,A^{(3)}_2]]$.</p>
 </div>
 </div>
-<div class="resultat theoreme" id="existence-unicite"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Le schéma de récursion définit bien une fonction ; substitution générale</div></div>
+<div class="resultat theoreme italique" id="existence-unicite"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Le schéma de récursion définit bien une fonction ; substitution générale</div></div>
 <div class="enonce">
 <ol>
 <li>Si $g$ et $h$ sont totales, il existe une et une seule fonction $f=\rho[g,h]$ qui vérifie les équations de récursion primitive.</li>
@@ -171,7 +171,7 @@ t&=\rho\big[1^{(1)},\ \sigma[\mathrm{mult},A^{(3)}_3,A^{(3)}_2]\big],\qquad \mat
 <tr><td>Exposant $(x)_k$</td><td>exposant de $p_k$ dans $x$ : $\mu e\le x\,[\,\neg(p_k^{e+1}\mid x)\,]$</td></tr>
 </table>
 
-<div class="resultat theoreme" id="mu-borne"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Minimisation bornée, quotient, reste et nombres premiers</div></div>
+<div class="resultat theoreme italique" id="mu-borne"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Minimisation bornée, quotient, reste et nombres premiers</div></div>
 <div class="enonce"><p>Si $P$ est un prédicat récursif primitif, $\mu z&lt;y\,[P(z,\vec x)]$ est récursive primitive. Par conséquent le quotient, le reste, la primalité, la suite $(p_k)$ des nombres premiers et les exposants $(x)_k$ sont récursifs primitifs.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Chercher le premier nombre qui convient, <em>quand on sait jusqu’où chercher</em>, est une opération sûre : elle s’arrête toujours. On en déduit la division, le reste, le test de primalité, la liste des nombres premiers.</p>
@@ -182,7 +182,7 @@ t&=\rho\big[1^{(1)},\ \sigma[\mathrm{mult},A^{(3)}_3,A^{(3)}_2]\big],\qquad \mat
 </div>
 <div class="niveau" data-niveau="techno"><p>Le <a href="equivalence.html#compilateur">compilateur</a> contient la différence propre et le quotient (ce dernier défini par minimisation non bornée, pour illustrer la partialité en $y=0$).</p></div>
 </div>
-<div class="resultat theoreme" id="bibliotheque-boitet"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Autres fonctions, prédicats et constructions récursifs primitifs</div></div>
+<div class="resultat theoreme italique" id="bibliotheque-boitet"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Autres fonctions, prédicats et constructions récursifs primitifs</div></div>
 <div class="enonce">
 <p>Sont récursifs primitifs (ces exemples viennent du polycopié de Ch. Boitet ; les formules ont été vérifiées par programme) :</p>
 <ul>
@@ -204,7 +204,7 @@ t&=\rho\big[1^{(1)},\ \sigma[\mathrm{mult},A^{(3)}_3,A^{(3)}_2]\big],\qquad \mat
 </div>
 </div>
 
-<div class="resultat theoreme" id="robinson"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorèmes de Robinson</div></div>
+<div class="resultat theoreme italique" id="robinson"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorèmes de Robinson</div></div>
 <div class="enonce">
 <p>Soit $S(x)=x+1$ et $Q(x)=x\monus\lfloor\sqrt x\rfloor^2$ (l’excès de $x$ sur le plus grand carré qui lui est inférieur).</p>
 <ol>
@@ -298,7 +298,7 @@ racine = lambda n: D(tau(n), n)</code></pre>
 
 <p>Les codages permettent de ramener des objets structurés (couples, suites, mots, programmes) à des entiers, par des fonctions récursives primitives dans les deux sens.</p>
 
-<div class="resultat theoreme" id="cantor-couple"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Codage de Cantor des couples</div></div>
+<div class="resultat theoreme italique" id="cantor-couple"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Codage de Cantor des couples</div></div>
 <div class="enonce">
 <p>La fonction $\langle x,y\rangle=\dfrac{(x+y)(x+y+1)}{2}+x$ est une bijection récursive primitive de $\N^2$ sur $\N$, dont les inverses $\pi_1,\pi_2$ (avec $\pi_1(\langle x,y\rangle)=x$, $\pi_2(\langle x,y\rangle)=y$) sont récursives primitives. En itérant, $\langle x_1,\dots,x_n\rangle=\langle x_1,\langle x_2,\dots,x_n\rangle\rangle$ code bijectivement $\N^n$.</p>
 </div>
@@ -337,7 +337,7 @@ racine = lambda n: D(tau(n), n)</code></pre>
 <p>Les codes de suites deviennent vite gigantesques : la suite formée du seul mot $11B$ a pour code $2^{1080}$, un nombre de 326 chiffres. On ne calcule jamais ces nombres en pratique ; seule compte l’existence de fonctions récursives primitives qui les manipulent.</p>
 </div>
 </div>
-<div class="resultat theoreme" id="codages-suites"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Autres codages des couples et des suites</div></div>
+<div class="resultat theoreme italique" id="codages-suites"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Autres codages des couples et des suites</div></div>
 <div class="enonce">
 <ul>
 <li>Le <strong>codage binaire</strong> $P(x,y)=2^x(2y+1)\monus1$ est une bijection récursive primitive de $\N^2$ sur $\N$, d’inverses $Q(z)$ = exposant de 2 dans $z+1$ et $R(z)=\big((z+1)/2^{Q(z)}\monus1\big)/2$.</li>
@@ -351,7 +351,7 @@ racine = lambda n: D(tau(n), n)</code></pre>
 <div class="niveau" data-niveau="tech"><p>Tout entier $z+1\ge1$ s’écrit de façon unique $2^x\cdot m$ avec $m$ impair, $m=2y+1$, ce qui prouve la bijectivité. $Q(z)=\exp(1,z+1)$ où $\exp(n,x)$, l’exposant de $\mathrm{Pr}(n)$ dans $x$, vaut $\mu y\le x\,[\neg\,\mathrm{Pr}(n)^{y+1}\mid x]$, récursive primitive. Les formules ont été vérifiées par programme sur tous les $z<500$, ainsi que les formules explicites d’inversion du codage de Cantor données plus haut.</p></div>
 </div>
 
-<div class="resultat theoreme" id="rp-non-enumerable"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les fonctions récursives primitives ne s’énumèrent pas de façon récursive primitive</div></div>
+<div class="resultat theoreme italique" id="rp-non-enumerable"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les fonctions récursives primitives ne s’énumèrent pas de façon récursive primitive</div></div>
 <div class="enonce"><p>Il n’existe pas de fonction récursive primitive $g(n,x)$ telle que toute fonction récursive primitive $f$ d’une variable s’écrive $f=g(n,\cdot)$ pour un $n$. (Il existe bien une telle $g$ <em>récursive totale</em>, mais elle n’est pas récursive primitive.)</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> On ne peut pas écrire, avec les seules boucles « répéter $n$ fois », un programme capable d’exécuter tous les programmes écrits avec ces mêmes boucles.</p>
@@ -450,7 +450,7 @@ print(f)        # sigma[add, A(2,2), sigma[mult, A(2,1), A(2,1)]]</code></pre>
 </div>
 <div class="niveau" data-niveau="tech"><p>« Récursif », « décidable » et « calculable » sont synonymes pour les ensembles : un ensemble est décidable si un programme qui s’arrête toujours répond à la question « $x\in A$ ? ».</p></div>
 </div>
-<div class="resultat theoreme" id="relative"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Récursivité relative ; la récursion primitive est superflue</div></div>
+<div class="resultat theoreme italique" id="relative"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Récursivité relative ; la récursion primitive est superflue</div></div>
 <div class="enonce">
 <p>Soit $A\subseteq\N$ et $\chi_A$ sa fonction caractéristique.</p>
 <ol>

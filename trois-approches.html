@@ -58,7 +58,7 @@
 
 <p>Cette approche a un intérêt majeur : elle est proche de ce qui se passe dans une machine réelle. La notion de temps de calcul y est réaliste, et c’est sur elle que reposent les classes de complexité. Elle a aussi un coût : on raisonne sur une traduction de la fonction plutôt que sur la fonction, ce qui rend les preuves de correction difficiles.</p>
 
-<div class="resultat theoreme" id="cout-simulation"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Coût de la simulation entre modèles actionnels</div></div>
+<div class="resultat theoreme italique" id="cout-simulation"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Coût de la simulation entre modèles actionnels</div></div>
 <div class="enonce">
 <p>(1) Une machine de Turing à $k$ bandes qui s’arrête en $t$ pas sur une entrée de longueur $n$ est simulée par une machine à une bande en $O\big((n+t)^2\big)$ pas, soit $O(t^2)$ si $t\ge n$.</p>
 <p>(2) Une machine à accès direct (modèle RAM, défini ci-dessous) qui exécute $t$ instructions sur une entrée de $n$ chiffres binaires est simulée par une machine de Turing à plusieurs bandes en $O\big(t\,(n+t)^2\big)$ pas, soit $O(t^3)$ si $t\ge n$.</p>

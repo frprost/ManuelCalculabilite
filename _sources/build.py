@@ -76,6 +76,8 @@ if not ERRATA:
         print("errata.html absent de _sources/pages : version annotée produite sans page des corrections.")
 
 TYPES_DEF = {"Définition", "Notation", "Convention", "Exemple"}
+# énoncés composés en italique, selon l'usage
+TYPES_ITALIQUE = {"Théorème", "Proposition", "Lemme", "Corollaire"}
 
 
 def slug(s):
@@ -152,8 +154,16 @@ def transformer(corps, page, index_res):
         cls = "definition" if typ in TYPES_DEF else "theoreme"
         if attr(a, "sansphilo"):
             cls += " sans-philo"
-        return ('<div class="resultat %s" id="%s"><div class="entete-res"><div class="type">%s</div>'
-                '<div class="nom">%s</div></div>' % (cls, ident, typ, nom))
+        if typ in TYPES_ITALIQUE:
+            cls += " italique"
+        # une attribution datée en fin de nom, « (Turing, 1936) », passe sur la ligne du type
+        attribution = ""
+        m2 = re.match(r"(.+?)\s*\(([^()]{0,70}\b\d{4}\b[^()]{0,40})\)$", nom)
+        if m2:
+            nom = m2.group(1)
+            attribution = ' <span class="attribution">— %s</span>' % m2.group(2)
+        return ('<div class="resultat %s" id="%s"><div class="entete-res"><div class="type">%s%s</div>'
+                '<div class="nom">%s</div></div>' % (cls, ident, typ, attribution, nom))
     corps = re.sub(r"<res\b([^>]*)>(.*?)</res>",
                    lambda m: "<res%s>%s</res>" % (m.group(1) if "<philo>" in m.group(2) else m.group(1) + ' sansphilo="1"', m.group(2)),
                    corps, flags=re.S)

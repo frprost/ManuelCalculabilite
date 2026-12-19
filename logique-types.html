@@ -44,7 +44,7 @@
 </div>
 
 
-<div class="resultat theoreme" id="propositionnel"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Le calcul propositionnel est décidable</div></div>
+<div class="resultat theoreme italique" id="propositionnel"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Le calcul propositionnel est décidable</div></div>
 <div class="enonce"><p>On peut décider si une formule propositionnelle (construite à partir de variables par $\neg,\wedge,\vee,\Rightarrow$) est une tautologie. Le problème est $\mathrm{co}\mathsf{NP}$-complet, et la satisfaisabilité est $\mathsf{NP}$-complète.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Prenons une formule faite de « et », « ou », « non », « implique » et de quelques affirmations élémentaires (« il pleut », « je sors »). Pour savoir si elle est toujours vraie, il suffit d’essayer toutes les façons de rendre ces affirmations vraies ou fausses.</p>
@@ -53,7 +53,7 @@
 <div class="niveau" data-niveau="tech"><p>Une formule à $n$ variables a $2^n$ valuations ; on évalue la formule sur chacune (table de vérité), en temps $O(2^n\cdot|\phi|)$. Une formule est une tautologie si et seulement si sa négation n’est pas satisfaisable ; la satisfaisabilité est $\mathsf{NP}$-complète (<a href="complexite.html#cook-levin">Cook et Levin</a>), donc les tautologies forment un problème $\mathrm{co}\mathsf{NP}$-complet (passage au complémentaire, avec la réduction $\phi\mapsto\neg\phi$).</p></div>
 </div>
 
-<div class="resultat theoreme" id="monadique"><div class="entete-res"><div class="type">Théorème</div><div class="nom">La logique monadique est décidable (Löwenheim, 1915)</div></div>
+<div class="resultat theoreme italique" id="monadique"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Löwenheim, 1915</span></div><div class="nom">La logique monadique est décidable</div></div>
 <div class="enonce"><p>Considérons les énoncés du calcul des prédicats sans égalité dont les seuls symboles sont des relations <em>unaires</em> $P_1,\dots,P_k$ (pas de fonction, pas de constante, pas de relation à deux places). Si un tel énoncé a un modèle, il a un modèle d’au plus $2^k$ éléments. Par conséquent, la validité de ces énoncés est décidable.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Une logique qui ne parle que de propriétés d’objets isolés (« être rouge », « être mortel »), sans jamais relier deux objets entre eux, est décidable.</p>
@@ -67,7 +67,7 @@
 <div class="niveau" data-niveau="techno"><p>Le programme <a href="assets/code/logique.py">logique.py</a> applique cette procédure. Il confirme que le syllogisme ci-dessus est valide, et il trouve un contre-modèle à deux éléments pour l’énoncé faux « s’il existe un $P$ et un $Q$, il existe un objet à la fois $P$ et $Q$ ». La procédure est doublement exponentielle ; on fait beaucoup mieux en pratique, mais le problème reste au moins aussi difficile que SAT, qui en est un cas particulier.</p></div>
 </div>
 
-<div class="resultat theoreme" id="binaire"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Une relation binaire suffit à rendre la logique indécidable</div></div>
+<div class="resultat theoreme italique" id="binaire"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Une relation binaire suffit à rendre la logique indécidable</div></div>
 <div class="enonce"><p>La validité des énoncés du calcul des prédicats est indécidable dès que le langage contient des relations à deux places. Plus précisément, le <a href="incompletude.html#entscheidung">théorème de Church et Turing</a> associe à toute machine $Z$ et toute entrée $x$ un énoncé, valide si et seulement si $Z$ s’arrête sur $x$, qui n’emploie que des relations binaires, une constante et deux fonctions unaires. Résultat cité pour information : une seule relation binaire, sans aucun autre symbole, suffit déjà (Kalmár, 1936).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Dès qu’une logique peut parler d’une relation entre deux objets (« est à côté de », « vient après »), aucune machine ne peut décider en général si un énoncé est toujours vrai. Une seule relation de ce genre suffit à décrire le fonctionnement d’une machine de Turing.</p>
@@ -80,7 +80,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="floyd"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Du problème de Post à la logique : une relation et une fonction binaires suffisent (Floyd)</div></div>
+<div class="resultat theoreme italique" id="floyd"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Du problème de Post à la logique : une relation et une fonction binaires suffisent (Floyd)</div></div>
 <div class="enonce">
 <p>Soit $\mathcal D=\big(\frac{u_1}{v_1},\dots,\frac{u_k}{v_k}\big)$ une liste de dominos sur un alphabet $\Lambda$. Le langage $\mathcal L$ a une constante $e$, une constante $\underline a$ pour chaque lettre $a\in\Lambda$, un symbole de fonction <em>binaire</em> $c$ et un symbole de relation <em>binaire</em> $P$. Pour un terme $x$ et un mot $w=a_1\cdots a_n$, notons $x\cdot w$ le terme $c(\cdots c(c(x,\underline{a_1}),\underline{a_2})\cdots,\underline{a_n})$. Posons</p>
 $$\varphi_{\mathcal D}\;=\;\Big[\bigwedge_{i=1}^kP(e\cdot u_i,\,e\cdot v_i)\ \wedge\ \forall x\,\forall y\,\Big(P(x,y)\Rightarrow\bigwedge_{i=1}^kP(x\cdot u_i,\,y\cdot v_i)\Big)\Big]\ \Rightarrow\ \exists z\,P(z,z).$$
@@ -318,7 +318,7 @@ $$\frac{}{\Gamma,x:A\vdash x:A}\qquad\frac{\Gamma,x:A\vdash M:B}{\Gamma\vdash\la
 <div class="niveau" data-niveau="tech"><p>$\lambda x.\,x\,x$ n’est pas typable : la règle d’application imposerait au type $A$ de $x$ d’être de la forme $A\to B$, impossible puisqu’un type est un arbre fini, strictement plus grand que ses sous-types. En revanche, $\lambda x.x:A\to A$ pour tout $A$, $\mathsf K=\lambda x.\lambda y.\,x:A\to B\to A$, et les entiers de Church $\mathbf n=\lambda f.\lambda x.\,f^n\,x$ ont tous le type $(o\to o)\to o\to o$. Le typage est préservé par la β-réduction (<em>réduction du sujet</em>) : si $\Gamma\vdash M:A$ et $M\to_\beta M'$, alors $\Gamma\vdash M':A$. Cela se démontre par un lemme de substitution : si $\Gamma,x:A\vdash M:B$ et $\Gamma\vdash N:A$, alors $\Gamma\vdash M[x:=N]:B$ (récurrence sur $M$).</p></div>
 </div>
 
-<div class="resultat theoreme" id="normalisation-typee"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Normalisation du λ-calcul simplement typé (Turing, Tait)</div></div>
+<div class="resultat theoreme italique" id="normalisation-typee"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Normalisation du λ-calcul simplement typé (Turing, Tait)</div></div>
 <div class="enonce"><p>Tout terme typable a une forme normale. (Mieux, résultat de Tait, 1967, cité ici pour information : toute suite de β-réductions issue d’un terme typable est finie.)</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Dans le λ-calcul typé, tout calcul s’arrête. Les types empêchent les fonctions de s’appliquer à elles-mêmes, ce qui supprime les boucles infinies.</p>
@@ -330,7 +330,7 @@ $$\frac{}{\Gamma,x:A\vdash x:A}\qquad\frac{\Gamma,x:A\vdash M:B}{\Gamma\vdash\la
 </div>
 </div>
 
-<div class="resultat definition" id="systeme-t"><div class="entete-res"><div class="type">Définition</div><div class="nom">Le Système T de Gödel (1958)</div></div>
+<div class="resultat definition" id="systeme-t"><div class="entete-res"><div class="type">Définition <span class="attribution">— 1958</span></div><div class="nom">Le Système T de Gödel</div></div>
 <div class="enonce">
 <p>On ajoute aux types simples un type $\mathbf N$ des entiers, et aux termes les constantes $0:\mathbf N$, $\mathsf S:\mathbf N\to\mathbf N$, et pour chaque type $A$ un <strong>récurseur</strong> $\mathsf R_A:A\to(\mathbf N\to A\to A)\to\mathbf N\to A$, avec les règles de calcul</p>
 $$\mathsf R\,a\,g\,0\to a,\qquad \mathsf R\,a\,g\,(\mathsf S\,n)\to g\,n\,(\mathsf R\,a\,g\,n).$$
@@ -348,7 +348,7 @@ $$\mathsf{ack}=\lambda m.\ \mathsf R_{\mathbf N\to\mathbf N}\ \mathsf S\ \big(\l
 <div class="niveau" data-niveau="techno"><p>Le programme <a href="assets/code/logique.py">logique.py</a> traduit littéralement ce terme en Python (le récurseur devient une boucle) et vérifie qu’il coïncide avec la définition de Péter pour $m<4$, $n<5$ ; par exemple $\mathsf{ack}\,3\,3=61$. Les assistants de preuve Coq (Rocq), Lean et Agda reposent sur des langages totaux de ce genre, beaucoup plus riches ; ils refusent une définition récursive s’ils ne peuvent pas vérifier qu’elle termine.</p></div>
 </div>
 
-<div class="resultat theoreme" id="pas-interpreteur"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Un langage total ne contient pas son interpréteur</div></div>
+<div class="resultat theoreme italique" id="pas-interpreteur"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Un langage total ne contient pas son interpréteur</div></div>
 <div class="enonce"><p>Soit $\mathcal L$ un langage de programmes, chacun définissant une fonction totale $\N\to\N$, avec un codage $p\mapsto\ulcorner p\urcorner$ des programmes par des entiers, et tel que les fonctions définissables dans $\mathcal L$ soient closes par composition avec le successeur et par diagonalisation ($n\mapsto f(n,n)$). Alors la fonction d’évaluation $(\ulcorner p\urcorner,n)\mapsto p(n)$ n’est pas définissable dans $\mathcal L$. C’est le cas pour les fonctions récursives primitives, le λ-calcul simplement typé, le Système T, et tous les langages totaux de la <a href="#au-dela">section suivante</a> (Système F, calcul des constructions).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Un langage où tout programme s’arrête ne peut pas contenir un programme capable d’exécuter tous ses programmes, ce qu’on appelle un <em>interpréteur</em>.</p>
@@ -364,7 +364,7 @@ $$\mathsf{ack}=\lambda m.\ \mathsf R_{\mathbf N\to\mathbf N}\ \mathsf S\ \big(\l
 </div>
 
 
-<div class="resultat theoreme" id="curry-howard-thm"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les types sont des énoncés, les programmes sont des preuves</div></div>
+<div class="resultat theoreme italique" id="curry-howard-thm"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les types sont des énoncés, les programmes sont des preuves</div></div>
 <div class="enonce">
 <p>Lisons le type $A\to B$ comme l’implication « $A$ entraîne $B$ », les types atomiques $o,p,q,\dots$ comme des propositions atomiques. Alors un type $A$ est le type d’un terme clos si et seulement si $A$ est démontrable en <strong>logique minimale implicative</strong>, c’est-à-dire en déduction naturelle avec les seules règles</p>
 $$\frac{}{\Gamma,A\vdash A}\ (\text{hyp})\qquad\frac{\Gamma,A\vdash B}{\Gamma\vdash A\Rightarrow B}\ ({\Rightarrow}\text{I})\qquad\frac{\Gamma\vdash A\Rightarrow B\quad\Gamma\vdash A}{\Gamma\vdash B}\ ({\Rightarrow}\text{E}).$$
@@ -392,7 +392,7 @@ $$\frac{}{\Gamma,A\vdash A}\ (\text{hyp})\qquad\frac{\Gamma,A\vdash B}{\Gamma\vd
 </div>
 </div>
 
-<div class="resultat theoreme" id="coherence-normalisation"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">La normalisation entraîne la cohérence</div></div>
+<div class="resultat theoreme italique" id="coherence-normalisation"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">La normalisation entraîne la cohérence</div></div>
 <div class="enonce"><p>Aucun terme clos n’a un type atomique, comme $o$. Autrement dit, la logique minimale implicative ne démontre pas une proposition atomique sans hypothèse : elle est cohérente. Plus généralement, une formule démontrable a une démonstration sans détour.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Puisque tout calcul s’arrête dans le λ-calcul typé, on ne peut pas y démontrer une affirmation fausse. L’arrêt des programmes garantit que la logique ne se contredit pas.</p>
@@ -411,7 +411,7 @@ $$\frac{}{\Gamma,A\vdash A}\ (\text{hyp})\qquad\frac{\Gamma,A\vdash B}{\Gamma\vd
 
 <p>Le λ-calcul simplement typé est total, mais pauvre : ses fonctions sur les entiers de Church sont des polynômes à peine étendus. On peut l’enrichir sans perdre la terminaison, en autorisant les types à varier. Chaque enrichissement donne un langage total plus expressif et, par Curry-Howard, une logique plus forte. Le sommet de cette construction, le calcul des constructions, est le noyau théorique des assistants de preuve actuels.</p>
 
-<div class="resultat definition" id="systeme-f"><div class="entete-res"><div class="type">Définition</div><div class="nom">Le Système F (Girard, 1972 ; Reynolds, 1974)</div></div>
+<div class="resultat definition" id="systeme-f"><div class="entete-res"><div class="type">Définition <span class="attribution">— Girard, 1972 ; Reynolds, 1974</span></div><div class="nom">Le Système F</div></div>
 <div class="enonce">
 <p>Les types du <strong>Système F</strong> ajoutent aux types simples des variables de type $\alpha,\beta,\dots$ et une quantification sur les types : $A,B::=\alpha\mid A\to B\mid\forall\alpha.A$. Les termes ajoutent l’abstraction de type $\Lambda\alpha.M$ et l’application à un type $M\,B$, avec deux règles :</p>
 $$\frac{\Gamma\vdash M:A\quad(\alpha\text{ non libre dans }\Gamma)}{\Gamma\vdash\Lambda\alpha.M:\forall\alpha.A}\qquad\frac{\Gamma\vdash M:\forall\alpha.A}{\Gamma\vdash M\,B:A[\alpha:=B]}$$
@@ -432,7 +432,7 @@ $$H=\lambda f{:}\mathrm{Nat}\to\mathrm{Nat}.\,\lambda n{:}\mathrm{Nat}.\ (\maths
 <div class="niveau" data-niveau="techno"><p>Le programme <a href="assets/code/logique.py">logique.py</a> écrit ces termes en Python, en effaçant les types (Python n’en vérifie pas), et vérifie que $\mathsf{ack}\,\mathbf m\,\mathbf n$ coïncide avec la définition de Péter pour $m,n<4$ ; par exemple $\mathsf{ack}\,\mathbf 3\,\mathbf 3=\mathbf{61}$. Résultat cité pour information : retrouver les types effacés, c’est-à-dire décider si un λ-terme pur est typable dans F, est indécidable (Wells, 1994). C’est pourquoi les langages fondés sur le polymorphisme, comme OCaml et Haskell, se limitent à des fragments où l’inférence de types est décidable (le système de Hindley et Milner), ou demandent des annotations.</p></div>
 </div>
 
-<div class="resultat definition" id="lambda-cube"><div class="entete-res"><div class="type">Définition</div><div class="nom">Le λ-cube de Barendregt (1991)</div></div>
+<div class="resultat definition" id="lambda-cube"><div class="entete-res"><div class="type">Définition <span class="attribution">— 1991</span></div><div class="nom">Le λ-cube de Barendregt</div></div>
 <div class="enonce">
 <p>Dans le λ-calcul simplement typé, les termes dépendent de termes : $\lambda x{:}A.\,M$. On peut ajouter trois autres sortes de dépendance, indépendamment les unes des autres :</p>
 <ul>

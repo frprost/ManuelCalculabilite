@@ -68,7 +68,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="langage-re"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Le langage d’un système combinatoire est semi-décidable</div></div>
+<div class="resultat theoreme italique" id="langage-re"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Le langage d’un système combinatoire est semi-décidable</div></div>
 <div class="enonce"><p>Pour tout système combinatoire $\Gamma$, le langage $L(\Gamma)$ est semi-décidable (récursivement énumérable).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Un programme peut toujours faire la liste des mots qu’un système de réécriture produit : il suffit d’appliquer les règles de toutes les manières possibles, en commençant par les suites de règles les plus courtes.</p>
@@ -81,7 +81,7 @@ $$x\in\mathrm{gn}(L(\Gamma))\iff\exists y\ \Big[\mathrm{GN}(y)\wedge (y)_1=s\wed
 </div>
 </div>
 
-<div class="resultat theoreme" id="semi-thue-universel"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Universalité des systèmes semi-thuéens (Post, 1947)</div></div>
+<div class="resultat theoreme italique" id="semi-thue-universel"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Post, 1947</span></div><div class="nom">Universalité des systèmes semi-thuéens</div></div>
 <div class="enonce"><p>Pour tout ensemble semi-décidable $W\subseteq\N$, il existe un système semi-thuéen $\sigma$, sur un alphabet contenant $1$, tel que $m\in W$ si et seulement si le mot $hq_0\overline m h$ appartient au langage de $\sigma$. Plus généralement, tout langage semi-décidable $R\subseteq A^*$ est de la forme $L(\Gamma)\cap A^*$ pour un système semi-thuéen $\Gamma$ sur un alphabet plus grand : c’est le théorème selon lequel les grammaires de type 0 engendrent exactement les langages récursivement énumérables.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Inversement, tout ce qu’un programme sait lister, un système de réécriture sait le produire. Remplacer des morceaux de mots suffit à tout calculer.</p>
@@ -111,7 +111,7 @@ $$x\in\mathrm{gn}(L(\Gamma))\iff\exists y\ \Big[\mathrm{GN}(y)\wedge (y)_1=s\wed
 </div>
 </div>
 
-<div class="resultat theoreme" id="probleme-du-mot"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Problème du mot indécidable (Post, Markov, 1947)</div></div>
+<div class="resultat theoreme italique" id="probleme-du-mot"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Post, Markov, 1947</span></div><div class="nom">Problème du mot indécidable</div></div>
 <div class="enonce">
 <ol>
 <li>Il existe un système semi-thuéen, et même un système thuéen, dont le problème du mot (« $Y\in L(\Gamma)$ ? ») est indécidable.</li>
@@ -129,7 +129,7 @@ $$x\in\mathrm{gn}(L(\Gamma))\iff\exists y\ \Big[\mathrm{GN}(y)\wedge (y)_1=s\wed
 </div>
 </div>
 
-<div class="resultat theoreme" id="systemes-normaux"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Systèmes normaux et alphabet à deux lettres</div></div>
+<div class="resultat theoreme italique" id="systemes-normaux"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Systèmes normaux et alphabet à deux lettres</div></div>
 <div class="enonce"><p>Tout ensemble semi-décidable $R\subseteq A^*$ est de la forme $L(\Gamma)\cap A^*$ pour un système normal $\Gamma$ sur un alphabet plus grand. On peut même choisir $\Gamma$ sur un alphabet de deux symboles, à un codage récursif primitif des lettres près.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Même avec des règles très pauvres et un alphabet de deux lettres seulement, la réécriture permet de tout calculer.</p>
@@ -158,7 +158,7 @@ $$a\theta\to\theta a'\ \ \text{(rotation)},\qquad \alpha_i\theta\to\theta\beta'_
 </div>
 
 
-<div class="resultat theoreme" id="post-langages"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Indécidabilité du problème de Post (1946)</div></div>
+<div class="resultat theoreme italique" id="post-langages"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1946</span></div><div class="nom">Indécidabilité du problème de Post</div></div>
 <div class="enonce">
 <p>Étant données deux listes de mots non vides $(x)=(x_1,\dots,x_n)$ et $(y)=(y_1,\dots,y_n)$ sur un alphabet $V$ à deux lettres, on ne peut pas décider en général s’il existe une suite d’indices $i_1,\dots,i_r$ ($r\ge1$) telle que</p>
 $$x_{i_1}x_{i_2}\cdots x_{i_r}=y_{i_1}y_{i_2}\cdots y_{i_r}.$$
@@ -207,7 +207,7 @@ aba/bab</pre></div>
 </div>
 </div>
 
-<div class="resultat theoreme" id="post-decidable"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Deux cas décidables du problème de Post</div></div>
+<div class="resultat theoreme italique" id="post-decidable"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Deux cas décidables du problème de Post</div></div>
 <div class="enonce"><p>Le problème de Post est décidable pour les instances à un seul couple, et pour les instances sur un alphabet à une seule lettre.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Avec une seule sorte de domino, ou avec des mots écrits avec une seule lettre, le jeu de Post devient facile à trancher.</p>
@@ -246,7 +246,7 @@ aba/bab</pre></div>
 </div>
 </div>
 
-<div class="resultat theoreme" id="automates-finis"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Automates finis et langages réguliers (Kleene, 1956)</div></div>
+<div class="resultat theoreme italique" id="automates-finis"><div class="entete-res"><div class="type">Proposition <span class="attribution">— Kleene, 1956</span></div><div class="nom">Automates finis et langages réguliers</div></div>
 <div class="enonce">
 <p>Un <strong>automate fini</strong> $\mathcal A=(E,A,\delta,e_0,F)$ a un ensemble fini d’états $E$, un état initial $e_0$, des états acceptants $F\subseteq E$ et des transitions $\delta\subseteq E\times(A\cup\{\varepsilon\})\times E$ ; il accepte $w$ s’il existe un chemin de $e_0$ à un état de $F$ dont les étiquettes forment $w$. Il est <em>déterministe</em> si $\delta$ est une fonction $E\times A\to E$.</p>
 <ol>
@@ -266,7 +266,7 @@ aba/bab</pre></div>
 </div>
 </div>
 
-<div class="resultat theoreme" id="classes-chomsky"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Inclusions entre les classes</div></div>
+<div class="resultat theoreme italique" id="classes-chomsky"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Inclusions entre les classes</div></div>
 <div class="enonce"><p>Tout langage régulier est hors-contexte. Tout langage hors-contexte est engendré par une grammaire hors-contexte qui est aussi sous-contexte, construite effectivement. Tout langage sous-contexte est de type 0.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Les familles de langages, des plus simples aux plus générales, sont emboîtées les unes dans les autres, comme des poupées russes.</p>
@@ -279,7 +279,7 @@ aba/bab</pre></div>
 </div>
 </div>
 
-<div class="resultat theoreme" id="lemme-etoile"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Lemme de l’étoile pour les langages hors-contexte (Bar-Hillel, Perles, Shamir, 1961)</div></div>
+<div class="resultat theoreme italique" id="lemme-etoile"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Bar-Hillel, Perles, Shamir, 1961</span></div><div class="nom">Lemme de l’étoile pour les langages hors-contexte</div></div>
 <div class="enonce"><p>Pour toute grammaire hors-contexte $G$, il existe un entier $p$, calculable à partir de $G$, tel que tout mot $w\in L(G)$ de longueur $|w|\ge p$ s’écrit $w=uvxyz$ avec $|vxy|\le p$, $vy\ne\varepsilon$, et $uv^kxy^kz\in L(G)$ pour tout $k\ge0$. En particulier $\{a^nb^nc^n:n\ge0\}$ n’est pas hors-contexte.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Dans un langage décrit par une grammaire hors-contexte, tout mot assez long contient des morceaux qu’on peut répéter autant de fois qu’on veut sans sortir du langage. Cela permet de montrer que certains langages ne sont pas hors-contexte.</p>
@@ -292,7 +292,7 @@ aba/bab</pre></div>
 </div>
 </div>
 
-<div class="resultat theoreme" id="decidables-grammaires"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Problèmes décidables pour les grammaires</div></div>
+<div class="resultat theoreme italique" id="decidables-grammaires"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Problèmes décidables pour les grammaires</div></div>
 <div class="enonce"><p>L’appartenance $w\in L(G)$ est décidable pour les grammaires sous-contexte, donc pour les grammaires hors-contexte. Pour les grammaires hors-contexte, les questions « $L(G)=\emptyset$ ? » et « $L(G)$ est-il fini ? » sont décidables.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Pour les grammaires usuelles, on sait décider si une phrase donnée est correcte, et si la grammaire produit au moins une phrase, ou une infinité.</p>
@@ -305,7 +305,7 @@ aba/bab</pre></div>
 </div>
 </div>
 
-<div class="resultat theoreme" id="automates-pile"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Automates à pile et grammaires hors-contexte</div></div>
+<div class="resultat theoreme italique" id="automates-pile"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Automates à pile et grammaires hors-contexte</div></div>
 <div class="enonce">
 <p>Un <strong>automate à pile</strong> a un ensemble fini d’états $E$, un état initial $e_0$, un alphabet de pile $\Delta$ avec un symbole initial $Z_0$, et des transitions $(e,a,Z)\to(e',\gamma)$ où $a\in A\cup\{\varepsilon\}$, $Z\in\Delta$, $\gamma\in\Delta^*$ : dans l’état $e$, avec $Z$ au sommet de la pile, il lit $a$, remplace $Z$ par $\gamma$ (le premier symbole de $\gamma$ au sommet) et passe dans l’état $e'$. Il accepte $w$ si, partant de $e_0$ avec la pile $Z_0$, il peut lire tout $w$ et vider sa pile. Un langage est hors-contexte si et seulement s’il est accepté par un automate à pile.</p>
 </div>
@@ -321,7 +321,7 @@ aba/bab</pre></div>
 
 <h3 id="reductions-depuis-le-probleme-de-post">Réductions depuis le problème de Post</h3>
 
-<div class="resultat theoreme" id="langages-qx"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les langages Q(x) d’une instance de Post</div></div>
+<div class="resultat theoreme italique" id="langages-qx"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les langages Q(x) d’une instance de Post</div></div>
 <div class="enonce">
 <p>Soit $(x)=(x_1,\dots,x_n)$ une liste de mots non vides sur $A$, et $A'=\{b_1,\dots,b_n\}$ un alphabet de $n$ lettres nouvelles. On pose</p>
 $$Q(x)=\{\,b_{i_r}\cdots b_{i_2}b_{i_1}\,x_{i_1}x_{i_2}\cdots x_{i_r}\ :\ r\ge1,\ 1\le i_j\le n\,\}.$$
@@ -334,7 +334,7 @@ $$Q(x)=\{\,b_{i_r}\cdots b_{i_2}b_{i_1}\,x_{i_1}x_{i_2}\cdots x_{i_r}\ :\ r\ge1,
 <div class="niveau" data-niveau="tech"><p>Si $x_{i_1}\cdots x_{i_r}=y_{i_1}\cdots y_{i_r}$, le mot $b_{i_r}\cdots b_{i_1}x_{i_1}\cdots x_{i_r}$ est dans les deux langages. Réciproquement, un mot commun s’écrit $b_{i_r}\cdots b_{i_1}x_{i_1}\cdots x_{i_r}=b_{j_s}\cdots b_{j_1}y_{j_1}\cdots y_{j_s}$ ; comme les $b$ ne sont pas dans $A$, les préfixes sur $A'$ coïncident, d’où $r=s$ et $i_k=j_k$, puis $x_{i_1}\cdots x_{i_r}=y_{i_1}\cdots y_{i_r}$.</p></div>
 </div>
 
-<div class="resultat theoreme" id="indecidables-1"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Premier groupe de problèmes indécidables</div></div>
+<div class="resultat theoreme italique" id="indecidables-1"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Premier groupe de problèmes indécidables</div></div>
 <div class="enonce">
 <p>Les problèmes suivants sont indécidables :</p>
 <ol>
@@ -360,7 +360,7 @@ $$Q(x)=\{\,b_{i_r}\cdots b_{i_2}b_{i_1}\,x_{i_1}x_{i_2}\cdots x_{i_r}\ :\ r\ge1,
 </div>
 </div>
 
-<div class="resultat theoreme" id="langages-r"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les langages Q(x,y), Q′ et R(x,y)</div></div>
+<div class="resultat theoreme italique" id="langages-r"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Les langages Q(x,y), Q′ et R(x,y)</div></div>
 <div class="enonce">
 <p>Soit $c$ une lettre nouvelle, $V=A\cup A'$, et $\tilde w$ le miroir du mot $w$. On pose</p>
 $$Q(x,y)=\{u\,c\,\tilde v: u\in Q(x),\ v\in Q(y)\},\qquad Q'=\{w\,c\,\tilde w: w\in V^*\},\qquad R(x,y)=\overline{Q'}\cup\overline{Q(x,y)}.$$
@@ -382,7 +382,7 @@ $$Q(x,y)=\{u\,c\,\tilde v: u\in Q(x),\ v\in Q(y)\},\qquad Q'=\{w\,c\,\tilde w: w
 </div>
 </div>
 
-<div class="resultat theoreme" id="indecidables-2"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Second groupe de problèmes indécidables</div></div>
+<div class="resultat theoreme italique" id="indecidables-2"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Second groupe de problèmes indécidables</div></div>
 <div class="enonce">
 <p>Pour des grammaires hors-contexte $G,G_1,G_2$ et un langage régulier $E$, les problèmes suivants sont indécidables :</p>
 <ol>

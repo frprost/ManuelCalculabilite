@@ -492,7 +492,7 @@ d1 B B z</pre></div><p>La machine compilée depuis la définition récursive :</
 </div>
 
 
-<div class="resultat theoreme" id="quatre-presentations"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Quatre façons équivalentes de parler du calculable</div></div>
+<div class="resultat theoreme italique" id="quatre-presentations"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Quatre façons équivalentes de parler du calculable</div></div>
 <div class="enonce">
 <p>On peut présenter la calculabilité par des <em>fonctions</em> (de $\N^n$ dans $\N$), par des <em>ensembles</em> (un ensemble $A\subseteq\N$ est décidable si sa fonction caractéristique $\chi_A$ est Turing-calculable), par des <em>prédicats</em> (une propriété $p$ des entiers est décidable si la fonction qui vaut $1$ quand $p(x)$ est vrai et $0$ sinon est calculable) ou par des <em>langages</em> (un langage $L\subseteq\Sigma^*$ est décidable si une machine qui lit un mot $w$ répond en un temps fini si $w\in L$). Ces quatre présentations sont équivalentes, au sens où chacune se traduit dans les autres par des codages calculables.</p>
 </div>
@@ -531,7 +531,7 @@ $$\alpha\vdash_{Z^A}\gamma\,q_k\,S_j\,\delta \text{ si } \langle\alpha\rangle\in
 </div>
 </div>
 
-<div class="resultat theoreme" id="a-calculable"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Tout ensemble est calculable relativement à lui-même</div></div>
+<div class="resultat theoreme italique" id="a-calculable"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Tout ensemble est calculable relativement à lui-même</div></div>
 <div class="enonce">
 <p>Pour tout $A\subseteq\N$, la fonction caractéristique $\chi_A$ est $A$-calculable : $\chi_A\in\mathcal T^A$.</p>
 </div>
@@ -581,7 +581,7 @@ def psi(x, A):
 
 <p>On peut donner plus de capacités à la machine : écrire <em>et</em> se déplacer en un seul pas (quintuplets, c’est le modèle des <a href="castors-affaires.html">castors affairés</a>), plusieurs bandes, plusieurs têtes sur une même bande, un programme non déterministe, ou une combinaison de tout cela. On peut aussi lui en retirer : bande infinie d’un seul côté, alphabet réduit à $\{B,1\}$, nombre d’états borné une fois pour toutes (il suffit d’une <a href="universalite.html#universelle">machine universelle</a>). Pour chacun de ces modèles on reprend le même schéma (descriptions instantanées, pas de calcul, résultante, fonction calculée), et l’on obtient exactement la classe $\mathcal T$ des fonctions Turing-calculables. Les simulations changent le temps de calcul d’un facteur au plus polynomial (voir <a href="trois-approches.html#cout-simulation">Coût de la simulation</a>), mais jamais l’ensemble des fonctions calculables. Voici le cas le plus simple traité en détail.</p>
 
-<div class="resultat theoreme" id="quintuplets"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les machines à quintuplets calculent les mêmes fonctions</div></div>
+<div class="resultat theoreme italique" id="quintuplets"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Les machines à quintuplets calculent les mêmes fonctions</div></div>
 <div class="enonce">
 <p>Une <strong>machine à quintuplets</strong> (ou « mobile ») est un ensemble fini consistant de quintuplets $q_i\,S_j\,S_k\,X\,q_l$ avec $X\in\{L,R,I\}$ : en lisant $S_j$ dans l’état $q_i$, elle écrit $S_k$, se déplace à gauche, à droite ou reste immobile ($I$), et passe dans l’état $q_l$. En définissant de la même manière descriptions instantanées, calculs et fonctions calculées $\Psi^{(n)}$, on obtient une classe $\mathcal T_m$ de fonctions, et $\mathcal T_m=\mathcal T$.</p>
 </div>
@@ -616,7 +616,7 @@ B 1 1 r4     r4 1 R h      # B 1 1 R h</code></pre>
 </div>
 
 
-<div class="resultat theoreme" id="restrictions"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Ce qui fait perdre l’universalité</div></div>
+<div class="resultat theoreme italique" id="restrictions"><div class="entete-res"><div class="type">Proposition</div><div class="nom">Ce qui fait perdre l’universalité</div></div>
 <div class="enonce">
 <p>Certaines restrictions, en revanche, font perdre des fonctions calculables :</p>
 <ul>

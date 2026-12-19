@@ -59,7 +59,7 @@
 <div class="niveau" data-niveau="tech"><p>Pour $\mathsf{RP}$ : si $x\notin L$, aucun essai n’accepte ; si $x\in L$, les $k$ essais refusent tous avec probabilité au plus $(1/2)^k$. On accepte dès qu’un essai accepte. Le temps est multiplié par $k$.</p></div>
 </div>
 
-<div class="resultat theoreme" id="hasard-calculable"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Le hasard ne calcule rien de plus (de Leeuw, Moore, Shannon, Shapiro, 1956)</div></div>
+<div class="resultat theoreme italique" id="hasard-calculable"><div class="entete-res"><div class="type">Théorème <span class="attribution">— de Leeuw, Moore, Shannon, Shapiro, 1956</span></div><div class="nom">Le hasard ne calcule rien de plus</div></div>
 <div class="enonce"><p>Soit $M$ une machine probabiliste, sans borne de temps, et $f:\N\to\N$ une fonction telle que, pour tout $x$, $M$ s’arrête sur $x$ avec la sortie $f(x)$ avec une probabilité strictement supérieure à $1/2$. Alors $f$ est calculable (par une machine déterministe).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Une machine qui tire à pile ou face ne calcule rien de plus qu’une machine ordinaire. Il suffit d’imaginer tous les tirages possibles, de faire tous les calculs correspondants et de compter les résultats.</p>
@@ -68,7 +68,7 @@
 <div class="niveau" data-niveau="tech"><p>Fixons $x$. Pour $k\ge1$ et pour toute sortie $y$, soit $p_k(y)$ la proportion des mots $\rho\in\{0,1\}^k$ tels que $M$, avec $\rho$ au début de sa bande aléatoire, s’arrête en au plus $k$ pas avec la sortie $y$ (en $k$ pas, elle ne lit pas plus de $k$ bits aléatoires, donc la suite de la bande n’importe pas). Si $\rho$ est compté au rang $k$, ses deux prolongements $\rho0$ et $\rho1$ le sont au rang $k+1$ : la suite $p_k(y)$ est croissante, et elle tend vers la probabilité que $M$ s’arrête avec la sortie $y$. Par hypothèse, cette limite dépasse $1/2$ pour $y=f(x)$, donc $p_k(f(x))>1/2$ pour $k$ assez grand. Comme $\sum_yp_k(y)\le1$, aucune autre sortie ne peut dépasser $1/2$. L’algorithme déterministe calcule $p_1,p_2,\dots$ (pour chaque $k$, il simule $M$ pendant $k$ pas sur les $2^k$ mots $\rho$) et s’arrête dès qu’une sortie $y$ vérifie $p_k(y)>1/2$ : il s’arrête toujours, et renvoie $f(x)$.</p></div>
 </div>
 
-<div class="resultat theoreme" id="inclusions-probabilistes"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Inclusions entre classes probabilistes</div></div>
+<div class="resultat theoreme italique" id="inclusions-probabilistes"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Inclusions entre classes probabilistes</div></div>
 <div class="enonce"><p>$\mathsf P\subseteq\mathsf{RP}\subseteq\mathsf{BPP}\subseteq\mathsf{PSPACE}$, et $\mathsf{RP}\subseteq\mathsf{NP}$. Résultats cités pour information : $\mathsf{BPP}$ est contenu dans le deuxième niveau de la <a href="hierarchie-arithmetique.html#hierarchie-polynomiale">hiérarchie polynomiale</a> (Sipser, Gács, Lautemann, 1983), et $\mathsf P=\mathsf{BPP}$ si certains problèmes de temps exponentiel demandent des circuits de taille exponentielle (Impagliazzo et Wigderson, 1997).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Les problèmes que le hasard permet de résoudre rapidement se résolvent aussi avec une mémoire raisonnable. On pense même que le hasard ne fait jamais gagner beaucoup de temps.</p>
@@ -77,7 +77,7 @@
 <div class="niveau" data-niveau="tech"><p>$\mathsf P\subseteq\mathsf{RP}$ : une machine déterministe est une machine probabiliste qui ignore ses bits aléatoires. $\mathsf{RP}\subseteq\mathsf{BPP}$ : on fait deux essais et l’on accepte si l’un accepte, ce qui ramène l’erreur à $1/4\le1/3$. $\mathsf{RP}\subseteq\mathsf{NP}$ : un mot aléatoire qui fait accepter est un certificat. $\mathsf{BPP}\subseteq\mathsf{PSPACE}$ : en temps $t(n)$, la machine lit au plus $t(n)$ bits aléatoires ; on énumère les $2^{t(n)}$ mots possibles en réutilisant le même espace, on simule la machine sur chacun et l’on compte les acceptations, avec un compteur de $t(n)+1$ bits. On accepte si plus de la moitié des mots font accepter.</p></div>
 </div>
 
-<div class="resultat theoreme" id="miller-rabin"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Le test de primalité de Miller et Rabin (1976, 1980)</div></div>
+<div class="resultat theoreme italique" id="miller-rabin"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1976, 1980</span></div><div class="nom">Le test de primalité de Miller et Rabin</div></div>
 <div class="enonce"><p>Soit $n>2$ impair, et $n-1=2^sd$ avec $d$ impair. Si $n$ est premier, alors tout entier $a$ avec $1\le a\le n-1$ vérifie : $a^d\equiv1\pmod n$, ou $a^{2^rd}\equiv-1\pmod n$ pour un $r&lt;s$. Si $n$ est composé, au plus un quart des $a$ vérifient cette condition (Rabin, 1980 ; Monier, 1980 ; résultat cité). Tester des $a$ au hasard donne un algorithme de $\mathrm{co}\mathsf{RP}$ pour la primalité. Résultat cité pour information : la primalité est dans $\mathsf P$ (Agrawal, Kayal, Saxena, 2002).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Pour savoir si un très grand nombre est premier, on peut faire quelques tests au hasard. Si le nombre n’est pas premier, chaque test a au moins trois chances sur quatre de le démasquer.</p>
@@ -87,7 +87,7 @@
 <div class="niveau" data-niveau="techno"><p>Le programme <a href="assets/code/hasard_quantique.py">hasard_quantique.py</a> compte, pour chaque nombre composé impair $n<5000$, la proportion des $a$ qui ne sont pas des témoins : la pire est $0{,}237$ (pour $n=1891=31\cdot61$), sous la borne de $1/4$. Avec vingt tirages, le test ne se trompe sur aucun $n<20\,000$.</p></div>
 </div>
 
-<div class="resultat theoreme" id="schwartz-zippel"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Lemme de Schwartz et Zippel (1979–1980)</div></div>
+<div class="resultat theoreme italique" id="schwartz-zippel"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1979–1980</span></div><div class="nom">Lemme de Schwartz et Zippel</div></div>
 <div class="enonce"><p>Soit $P$ un polynôme non nul à $n$ variables, de degré total $d$, à coefficients dans un corps, et $S$ une partie finie de ce corps. Si $r_1,\dots,r_n$ sont tirés uniformément et indépendamment dans $S$, alors la probabilité que $P(r_1,\dots,r_n)=0$ est au plus $d/|S|$.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Pour savoir si une expression algébrique compliquée est toujours nulle, il suffit le plus souvent de la calculer en quelques valeurs choisies au hasard.</p>
@@ -104,7 +104,7 @@
 </div>
 
 
-<div class="resultat theoreme" id="approximation-thm"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Approcher ou non un problème NP-difficile</div></div>
+<div class="resultat theoreme italique" id="approximation-thm"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Approcher ou non un problème NP-difficile</div></div>
 <div class="enonce">
 <p>Pour un problème de minimisation, un algorithme est une <strong>$c$-approximation</strong> s’il fournit toujours une solution de coût au plus $c$ fois l’optimum.</p>
 <ol>
@@ -144,7 +144,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="quantique-calculable"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Le calcul quantique ne dépasse pas Turing ; BPP ⊆ BQP ⊆ PSPACE</div></div>
+<div class="resultat theoreme italique" id="quantique-calculable"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Le calcul quantique ne dépasse pas Turing ; BPP ⊆ BQP ⊆ PSPACE</div></div>
 <div class="enonce"><p>Avec des portes dont les coefficients sont calculables (par exemple $H$ et Toffoli), toute fonction calculée par une famille uniforme de circuits quantiques, avec une probabilité de succès supérieure à $1/2$, est calculable par une machine de Turing. De plus, $\mathsf{BPP}\subseteq\mathsf{BQP}\subseteq\mathsf{PSPACE}$ (Bernstein et Vazirani, 1993).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Un ordinateur quantique ne calcule rien qu’un ordinateur ordinaire ne sache calculer : on peut l’imiter sur un ordinateur ordinaire, très lentement.</p>
@@ -157,7 +157,7 @@
 </div>
 </div>
 
-<div class="resultat theoreme" id="deutsch"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Un premier avantage : l’algorithme de Deutsch (1985)</div></div>
+<div class="resultat theoreme italique" id="deutsch"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1985</span></div><div class="nom">Un premier avantage : l’algorithme de Deutsch</div></div>
 <div class="enonce"><p>Soit $f:\{0,1\}\to\{0,1\}$, accessible seulement par une « boîte noire » réversible $U_f:|x,y\rangle\mapsto|x,y\oplus f(x)\rangle$. Un circuit quantique décide si $f$ est constante ($f(0)=f(1)$) ou non en un seul appel à $U_f$, avec certitude. Tout algorithme classique déterministe ou probabiliste qui ne se trompe jamais a besoin de deux appels.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> On a une boîte noire qui transforme 0 et 1 en 0 ou 1. On veut savoir si elle donne deux fois la même réponse ou deux réponses différentes. Un ordinateur ordinaire doit l’interroger deux fois ; un ordinateur quantique tranche en une seule fois. C’est le premier exemple d’avantage quantique.</p>
@@ -167,7 +167,7 @@
 <div class="niveau" data-niveau="techno"><p>Dans l’article de Deutsch (1985), l’algorithme ne répondait qu’une fois sur deux ; la version ci-dessus, qui répond toujours en un seul appel, est due à Cleve, Ekert, Macchiavello et Mosca (1998). Le programme <a href="assets/code/hasard_quantique.py">hasard_quantique.py</a> simule ce circuit sur le vecteur des quatre amplitudes et classe correctement les quatre fonctions de $\{0,1\}$ dans $\{0,1\}$.</p></div>
 </div>
 
-<div class="resultat theoreme" id="grover"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Recherche dans une boîte noire : Grover (1996)</div></div>
+<div class="resultat theoreme italique" id="grover"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1996</span></div><div class="nom">Recherche dans une boîte noire : Grover</div></div>
 <div class="enonce"><p>Parmi $N$ éléments, dont un seul est marqué et que l’on ne peut tester qu’en appelant une boîte noire, un algorithme quantique trouve l’élément marqué avec probabilité au moins $1-1/N$ en environ $\frac\pi4\sqrt N$ appels. Un algorithme classique en demande de l’ordre de $N$. Résultat cité pour information : on ne peut pas faire mieux que $\sqrt N$ appels, à une constante près (Bennett, Bernstein, Brassard, Vazirani, 1997).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Pour trouver un objet caché parmi un million sans aucun indice, un ordinateur ordinaire doit essayer de l’ordre d’un million de fois. Un ordinateur quantique y arrive en environ mille essais : la racine carrée.</p>
@@ -177,7 +177,7 @@
 <div class="niveau" data-niveau="techno"><p>La simulation de <a href="assets/code/hasard_quantique.py">hasard_quantique.py</a> donne une probabilité de succès de $0{,}961$ pour $N=16$ (3 appels), et de $0{,}9999$ pour $N=256$ (12 appels) et $N=4096$ (50 appels), au lieu de plusieurs milliers d’appels classiques dans le dernier cas.</p></div>
 </div>
 
-<div class="resultat theoreme" id="shor"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Factoriser en temps polynomial : Shor (1994)</div></div>
+<div class="resultat theoreme italique" id="shor"><div class="entete-res"><div class="type">Théorème <span class="attribution">— 1994</span></div><div class="nom">Factoriser en temps polynomial : Shor</div></div>
 <div class="enonce"><p>La factorisation des entiers et le logarithme discret sont dans $\mathsf{BQP}$. On ne sait pas s’ils sont dans $\mathsf{BPP}$ ; le meilleur algorithme classique connu pour factoriser un entier de $n$ chiffres a un temps de l’ordre de $e^{c\,n^{1/3}(\log n)^{2/3}}$ (crible algébrique, résultat cité).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Un ordinateur quantique pourrait décomposer rapidement un très grand nombre en produit de nombres premiers. Cela casserait la plupart des systèmes de chiffrement utilisés aujourd’hui sur Internet.</p>

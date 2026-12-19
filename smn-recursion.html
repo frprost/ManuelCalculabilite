@@ -42,7 +42,7 @@
 </div>
 
 
-<div class="resultat theoreme" id="smn"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème s-m-n (Kleene)</div></div>
+<div class="resultat theoreme italique" id="smn"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème s-m-n (Kleene)</div></div>
 <div class="enonce">
 <p>Pour tous $m,n\ge1$ il existe une fonction récursive primitive $s^m_n:\N^{m+1}\to\N$ telle que, pour tous $e,y_1,\dots,y_m,z_1,\dots,z_n$ :</p>
 $$\varphi^{(m+n)}_e(y_1,\dots,y_m,z_1,\dots,z_n)\simeq\varphi^{(n)}_{s^m_n(e,y_1,\dots,y_m)}(z_1,\dots,z_n).$$
@@ -98,7 +98,7 @@ r3 1 B r4</pre></div>
 </div>
 
 
-<div class="resultat theoreme" id="composee"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">Indice d’une composée</div></div>
+<div class="resultat theoreme italique" id="composee"><div class="entete-res"><div class="type">Corollaire</div><div class="nom">Indice d’une composée</div></div>
 <div class="enonce"><p>Il existe une fonction récursive primitive $c$ telle que $\varphi_{c(x,y)}=\varphi_x\circ\varphi_y$ pour tous $x,y$.</p></div>
 <div class="niveau" data-niveau="tech"><p>La fonction $\theta(x,y,z)\simeq\varphi_x(\varphi_y(z))\simeq u(x,u(y,z))$, où $u$ est la fonction universelle, est calculable ; soit $k$ un de ses indices. Par s-m-n, $\theta(x,y,z)\simeq\varphi^{(3)}_k(x,y,z)\simeq\varphi_{s^2_1(k,x,y)}(z)$. On pose $c(x,y)=s^2_1(k,x,y)$.</p>
 </div>
@@ -115,7 +115,7 @@ r3 1 B r4</pre></div>
 </div>
 
 
-<div class="resultat theoreme" id="kleene"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de récursion de Kleene (forme du point fixe)</div></div>
+<div class="resultat theoreme italique" id="kleene"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Théorème de récursion de Kleene (forme du point fixe)</div></div>
 <div class="enonce"><p>Pour toute fonction calculable totale $f:\N\to\N$, il existe un indice $n$ tel que $\varphi_{f(n)}=\varphi_n$.</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> Quelle que soit la façon (calculable) dont on transforme les programmes, il existe un programme que cette transformation ne change pas : il calcule la même chose avant et après.</p>
@@ -160,7 +160,7 @@ $ python3 quine.py | diff - quine.py     # aucune différence</code></pre>
 </div>
 
 
-<div class="resultat theoreme" id="kleene-parametres"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Récursion avec paramètres et forme uniforme</div></div>
+<div class="resultat theoreme italique" id="kleene-parametres"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Récursion avec paramètres et forme uniforme</div></div>
 <div class="enonce">
 <p>(1) Pour toute fonction calculable $\psi(e,x)$, il existe $n$ tel que $\varphi_n(x)\simeq\psi(n,x)$ pour tout $x$.<br>
 (2) Il existe une fonction récursive primitive $h$ telle que, pour tout $z$ tel que $\varphi_z$ soit totale, $\varphi_{h(z)}=\varphi_{\varphi_z(h(z))}$.</p>
@@ -175,7 +175,7 @@ $ python3 quine.py | diff - quine.py     # aucune différence</code></pre>
 </div>
 </div>
 
-<div class="resultat theoreme" id="kleene-uniforme"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Troisième forme : point fixe uniforme en des paramètres</div></div>
+<div class="resultat theoreme italique" id="kleene-uniforme"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Troisième forme : point fixe uniforme en des paramètres</div></div>
 <div class="enonce"><p>Pour toute fonction calculable totale $f:\N^{k+1}\to\N$, il existe une fonction récursive primitive $n_f:\N^k\to\N$ telle que, pour tout $\vec x\in\N^k$,
 $$\varphi_{n_f(\vec x)}=\varphi_{f(n_f(\vec x),\,\vec x)}.$$</p></div>
 <div class="niveau" data-niveau="philo">
@@ -205,7 +205,7 @@ print(s % (x, s))</code></pre>
 </div>
 </div>
 
-<div class="resultat theoreme" id="double-recursion"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Double récursion (Smullyan)</div></div>
+<div class="resultat theoreme italique" id="double-recursion"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Double récursion (Smullyan)</div></div>
 <div class="enonce"><p>Pour toutes fonctions calculables totales $f,g:\N^2\to\N$, il existe $a,b$ tels que $\varphi_a=\varphi_{f(a,b)}$ et $\varphi_b=\varphi_{g(a,b)}$.</p></div>
 <div class="niveau" data-niveau="tech"><p>Par la <a href="#kleene-uniforme">troisième forme</a> (avec un paramètre), on trouve d’abord, pour tout $b$, un point fixe $a(b)$ de $x\mapsto f(x,b)$, avec $a$ récursive primitive : $\varphi_{a(b)}=\varphi_{f(a(b),b)}$. On applique ensuite le théorème de Kleene à $y\mapsto g(a(y),y)$ : il existe $b$ avec $\varphi_b=\varphi_{g(a(b),b)}$, et l’on pose $a=a(b)$. </p></div>
 <div class="niveau" data-niveau="philo">
