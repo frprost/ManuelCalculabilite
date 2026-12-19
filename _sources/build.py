@@ -60,6 +60,7 @@ PAGES = [
     ("autres-modeles.html", "Études de cas"),
     ("parcours.html", "Annexes"),
     ("cantor.html", "Annexes"),
+    ("notations.html", "Annexes"),
     ("bases.html", "Annexes"),
     ("leibniz.html", "Annexes"),
     ("programmes.html", "Annexes"),

@@ -13,7 +13,7 @@ Ouvrir `index.html` dans un navigateur. Aucun serveur ni connexion n’est néce
 ## Contenu
 
 - 25 chapitres, de la machine de Turing à la complexité, au hasard et au calcul quantique, puis des études de cas (fonction d’Ackermann, castors affairés, calculabilité et IA, autres modèles de calcul) ;
-- des annexes : parcours de lecture, argument de Cantor, notions de base, Leibniz, bibliographie ;
+- des annexes : parcours de lecture, argument de Cantor, notations, notions de base, Leibniz, bibliographie ;
 - des exercices corrigés à la fin de chaque chapitre ;
 - les programmes du niveau technologique, dans `assets/programmes/` : simulateur de machines de Turing, fonctions récursives, compilateur des fonctions récursives vers les machines de Turing, traduction inverse (forme normale de Kleene), λ-calcul, fonction et machine universelles, s-m-n et point fixe, argument diagonal ; `python3 tests.py` vérifie l’ensemble ;
 - les programmes de vérification des autres chapitres, dans `assets/code/` ; chacun s’exécute avec `python3 fichier.py` (ou se compile avec `cc` pour les fichiers en C) et vérifie ce qu’il affirme, sauf `sat_experiences.py`, qui demande la bibliothèque `python-sat`, et `castors_far.py`, qui lit la sortie de `castors.c` (commande en tête du fichier).
