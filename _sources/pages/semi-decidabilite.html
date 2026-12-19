@@ -48,7 +48,7 @@ prerequis: indecidabilite.html|Problème de l’arrêt
 <p>L’image du témoin est tout aussi utile. Un nombre est dans l’ensemble s’il existe quelque chose qui le prouve et que l’on sait vérifier : une démonstration pour un théorème, une solution pour une équation, une trace de calcul pour un programme qui s’arrête. Chercher le témoin parmi toutes les possibilités, c’est exactement attendre que la liste l’imprime.</p>
 </philo>
 <tech>
-<p>(1)⇒(4) : $x\in W_e\iff\exists y\ T_1(e,x,y)$ (forme normale). (4)⇒(1) : $x\mapsto\mu y\,R(x,y)$ est calculable de domaine $A$. (4)⇒(3) : si $A\ne\emptyset$, fixons $a\in A$ et posons $g(\langle x,y\rangle)=x$ si $R(x,y)$, $a$ sinon : $g$ est totale d’image $A$. (3)⇒(2) est immédiat. (2)⇒(4) : si $A$ est l’image de $\varphi_e$, alors $x\in A\iff\exists\langle z,y\rangle\ \big(T_1(e,z,y)\wedge U(y)=x\big)$, et l’on contracte les deux quantificateurs en un seul grâce au codage des couples.</p>
+<p>(1)⇒(4) : $x\in W_e\iff\exists y\ T_1(\eta(e),x,y)$ (forme normale). (4)⇒(1) : $x\mapsto\mu y\,R(x,y)$ est calculable de domaine $A$. (4)⇒(3) : si $A\ne\emptyset$, fixons $a\in A$ et posons $g(\langle x,y\rangle)=x$ si $R(x,y)$, $a$ sinon : $g$ est totale d’image $A$. (3)⇒(2) est immédiat. (2)⇒(4) : si $A$ est l’image de $\varphi_e$, alors $x\in A\iff\exists\langle z,y\rangle\ \big(T_1(\eta(e),z,y)\wedge U(y)=x\big)$, et l’on contracte les deux quantificateurs en un seul grâce au codage des couples.</p>
 </tech>
 <techno>
 <p>L’implication (2)⇒(3) repose sur une technique fondamentale, la <strong>queue d’aronde</strong> (<em>dovetailing</em>) : on ne peut pas exécuter $\varphi_e(0)$ jusqu’au bout puis $\varphi_e(1)$, car le premier calcul peut ne jamais finir. On entrelace donc les calculs :</p>
@@ -144,7 +144,7 @@ prerequis: indecidabilite.html|Problème de l’arrêt
 <res type="Corollaire" nom="Passage effectif entre domaines et images" id="domaines-images">
 <enonce>
 <ol>
-<li>Il existe des fonctions récursives primitives $f,g$ telles que, pour tout $x$, $\mathrm{Im}\,\varphi_{f(x)}=\mathrm{Dom}\,\varphi_x$ et $\mathrm{Dom}\,\varphi_{g(x)}=\mathrm{Im}\,\varphi_x$.</li>
+<li>Il existe des fonctions récursives primitives $f,g$ telles que, pour tout $x$, $\mathrm{Im}\,\varphi_{f(x)}=\mathrm{dom}\,\varphi_x$ et $\mathrm{dom}\,\varphi_{g(x)}=\mathrm{Im}\,\varphi_x$.</li>
 <li>On peut de plus exiger que $\varphi_{f(x)}$ soit injective et que son domaine soit un segment initial de $\N$ (vide, un intervalle $[0,n]$, ou $\N$ tout entier) : tout ensemble semi-décidable s’énumère <em>sans répétition</em>, uniformément en son indice.</li>
 <li>L’image réciproque d’un ensemble semi-décidable par une fonction partielle calculable est semi-décidable : si $A=W_m$, alors $\psi^{-1}(A)$ est le domaine de $\varphi_m\circ\psi$.</li>
 </ol>
@@ -157,7 +157,7 @@ prerequis: indecidabilite.html|Problème de l’arrêt
 <enonce>
 <p>Un ensemble peut être donné par trois sortes d’indices :</p>
 <ul>
-<li>un <strong>indice r.e.</strong> $x$ d’un ensemble semi-décidable $A$ : $A=W_x=\mathrm{Dom}\,\varphi_x$ ;</li>
+<li>un <strong>indice r.e.</strong> $x$ d’un ensemble semi-décidable $A$ : $A=W_x=\mathrm{dom}\,\varphi_x$ ;</li>
 <li>un <strong>indice caractéristique</strong> $x$ d’un ensemble décidable $A$ : $\varphi_x$ est la fonction caractéristique de $A$, et l’on note $A=C_x$ ;</li>
 <li>un <strong>indice canonique</strong> $x$ d’un ensemble fini $A$ : $x=\sum_{i\in A}2^i$, et l’on note $A=D_x$ (l’écriture binaire de $x$ donne la liste des éléments).</li>
 </ul>
@@ -198,13 +198,13 @@ prerequis: indecidabilite.html|Problème de l’arrêt
 </philo>
 <tech>
 <p><em>Le complémentaire est semi-décidable.</em> $z\notin U$ si et seulement si $\exists x\,\exists y\,\exists y'\ (y\ne y'\wedge \langle x,y\rangle\in W_z\wedge\langle x,y'\rangle\in W_z)$ : c’est la projection d’un ensemble semi-décidable, donc un ensemble semi-décidable (<a href="#projection">théorème de projection</a>).</p>
-<p><em>$U$ n’est pas semi-décidable.</em> On réduit à $U$ le complémentaire $\overline K$ du problème de l’arrêt. La fonction partielle $\theta(x,t)=0$ si $t=\langle 0,0\rangle$, $\theta(x,t)=\Phi_x(x)\cdot 0$ si $t=\langle 0,1\rangle$, et $\theta(x,t)$ indéfini sinon, est calculable. Par le <a href="smn-recursion.html#smn">théorème s-m-n</a>, il existe $g$ totale calculable avec $\Phi_{g(x)}(t)\simeq\theta(x,t)$, d’où</p>
+<p><em>$U$ n’est pas semi-décidable.</em> On réduit à $U$ le complémentaire $\overline K$ du problème de l’arrêt. La fonction partielle $\theta(x,t)=0$ si $t=\langle 0,0\rangle$, $\theta(x,t)=\varphi_x(x)\cdot 0$ si $t=\langle 0,1\rangle$, et $\theta(x,t)$ indéfini sinon, est calculable. Par le <a href="smn-recursion.html#smn">théorème s-m-n</a>, il existe $g$ totale calculable avec $\varphi_{g(x)}(t)\simeq\theta(x,t)$, d’où</p>
 $$W_{g(x)}=\begin{cases}\{\langle 0,0\rangle\} & \text{si } x\notin K,\\ \{\langle 0,0\rangle,\langle 0,1\rangle\} & \text{si } x\in K.\end{cases}$$
 <p>Le premier ensemble est univalent, le second ne l’est pas (deux valeurs en $0$). Donc $x\in\overline K\iff g(x)\in U$. Si $U$ était semi-décidable, $\overline K=g^{-1}(U)$ le serait aussi (on semi-décide $g(x)\in U$), ce qui contredit le <a href="#kbar">corollaire</a> : $\overline K$ n’est pas semi-décidable.</p>
 <p>Enfin $U$ n’est pas décidable, sinon il serait semi-décidable. On peut aussi conclure par le <a href="indecidabilite.html#rice-theoreme">théorème de Rice</a> pour la seule indécidabilité, puisque « être univalent » est une propriété non triviale de $W_z$ ; la réduction ci-dessus donne davantage, la non-semi-décidabilité.</p>
 </tech>
 <techno>
-<p>La réduction est uniforme et entièrement explicite : la machine d’indice $g(x)$ lit $t$, s’arrête tout de suite si $t=\langle 0,0\rangle=0$ (avec le codage de Cantor, $\langle 0,1\rangle=1$), simule $\Phi_x(x)$ puis s’arrête si $t=1$, et boucle dans tous les autres cas. En pseudo-code :</p>
+<p>La réduction est uniforme et entièrement explicite : la machine d’indice $g(x)$ lit $t$, s’arrête tout de suite si $t=\langle 0,0\rangle=0$ (avec le codage de Cantor, $\langle 0,1\rangle=1$), simule $\varphi_x(x)$ puis s’arrête si $t=1$, et boucle dans tous les autres cas. En pseudo-code :</p>
 <pre><code>def phi_g(x):            # la machine d’indice g(x), comme fonction de t
     def m(t):
         if t == 0: return 0                     # &lt;0,0&gt;

@@ -308,7 +308,7 @@ forme normale : λx0.λx1.x0 (x0 (x0 (x0 (x0 (x0 x1)))))
 <tr><td>Projections</td><td>$A^{(k)}_i(x_1,\dots,x_k)=x_i$</td><td><a href="fonctions-recursives.html#f-proj">définition</a></td><td><a href="machines-turing.html#f-proj">machine</a></td><td><a href="#f-proj">terme</a></td></tr>
 <tr><td>Addition</td><td>$\mathrm{add}(x,y)=x+y$</td><td><a href="fonctions-recursives.html#f-add">définition</a></td><td><a href="machines-turing.html#f-add">machine</a></td><td><a href="#f-add">terme</a></td></tr>
 <tr><td>Prédécesseur</td><td>$\mathrm{pred}(x)=x\monus1$</td><td><a href="fonctions-recursives.html#f-pred">définition</a></td><td><a href="machines-turing.html#f-pred">machine</a></td><td><a href="#f-pred">terme</a></td></tr>
-<tr><td>Soustraction propre</td><td>$x\monus y=\max(x-y,0)$</td><td><a href="fonctions-recursives.html#f-monus">définition</a></td><td><a href="machines-turing.html#f-monus">machine</a></td><td><a href="#f-monus">terme</a></td></tr>
+<tr><td>Différence propre</td><td>$x\monus y=\max(x-y,0)$</td><td><a href="fonctions-recursives.html#f-monus">définition</a></td><td><a href="machines-turing.html#f-monus">machine</a></td><td><a href="#f-monus">terme</a></td></tr>
 <tr><td>Multiplication</td><td>$\mathrm{mult}(x,y)=x\times y$</td><td><a href="fonctions-recursives.html#f-mult">définition</a></td><td><a href="machines-turing.html#f-mult">machine</a></td><td><a href="#f-mult">terme</a></td></tr>
 <tr><td>Puissance</td><td>$\mathrm{puiss}(x,y)=x^y$</td><td><a href="fonctions-recursives.html#f-pow">définition</a></td><td><a href="machines-turing.html#f-pow">machine</a></td><td><a href="#f-pow">terme</a></td></tr>
 <tr><td>Factorielle</td><td>$\mathrm{fact}(y)=y!$</td><td><a href="fonctions-recursives.html#f-fact">définition</a></td><td><a href="machines-turing.html#f-fact">machine</a></td><td><a href="#f-fact">terme</a></td></tr>
@@ -372,7 +372,7 @@ snd = λp.p ff
 pred' = λn.fst (n (λp.pair (snd p) (S (snd p))) (pair 0 0))
 pred' 4</pre></div></techno>
 </res>
-<res type="Exemple" nom="Soustraction propre" id="f-monus">
+<res type="Exemple" nom="Différence propre" id="f-monus">
 <enonce><p>Spécification : $x\monus y=\max(x-y,0)$.</p><p>$\mathsf{moins}=\lambda m.\lambda n.\,n\,\mathsf{pred}\,m$ : itérer $n$ fois le prédécesseur à partir de $m$.</p><p class="trois-vues">Les trois versions : <a href="fonctions-recursives.html#f-monus">récursive</a> · <a href="machines-turing.html#f-monus">Turing</a> · <strong>λ-calcul</strong>.</p></enonce>
 <tech><p>$\mathsf{moins}\,\mathbf m\,\mathbf n\twoheadrightarrow\mathbf n\,\mathsf{pred}\,\mathbf m\twoheadrightarrow\mathsf{pred}^n\,\mathbf m$, et par récurrence sur $n$ (correction de $\mathsf{pred}$) $\mathsf{pred}^n\,\mathbf m\twoheadrightarrow\mathbf{m\monus n}$. C’est la définition récursive, mot pour mot.</p></tech>
 <techno><div class="lambda-widget"><pre class="src">pred = λn f x.n (λg h.h (g f)) (λu.x) (λu.u)

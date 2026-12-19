@@ -200,7 +200,7 @@ print(s % (x, s))</code></pre>
 <exo niveau="3" titre="Deux programmes qui s’affichent l’un l’autre" id="ex-smn-mutuels">
 <p>Montrer qu’il existe deux indices <em>distincts</em> $a\ne b$ tels que $\varphi_a$ est la fonction constante égale à $b$, et $\varphi_b$ la fonction constante égale à $a$.</p>
 <corrige>
-<p>Soit $i\ge1$ un indice de $(n,x)\mapsto n$ (il en existe une infinité, donc un non nul : <a href="universalite.html#ex-un-indices">exercice</a>), et $k(n)=s^1_1(i,n)$ : $\varphi_{k(n)}$ est la constante $n$. Par le <a href="hierarchie-arithmetique.html#smn-injectif">lemme de bourrage</a>, on peut choisir $s^1_1$ strictement croissante en $\langle i,n\rangle$ ; une fonction strictement croissante $h$ vérifie $h(m)\ge m$, d’où $k(n)\ge\langle i,n\rangle=\frac{(i+n)(i+n+1)}2+i>n$ puisque $i\ge1$.</p>
+<p>Soit $i\ge1$ un indice de $(n,x)\mapsto n$ (il en existe une infinité, donc un non nul : <a href="universalite.html#ex-un-indices">exercice</a>), et $k(n)=s^1_1(i,n)$ : $\varphi_{k(n)}$ est la constante $n$. D’après le <a href="hierarchie-arithmetique.html#smn-injectif">s-m-n injectif (rembourrage)</a>, on peut choisir $s^1_1$ strictement croissante en $\langle i,n\rangle$ ; une fonction strictement croissante $h$ vérifie $h(m)\ge m$, d’où $k(n)\ge\langle i,n\rangle=\frac{(i+n)(i+n+1)}2+i>n$ puisque $i\ge1$.</p>
 <p>On applique alors le théorème de récursion à $\psi(e,x)=k(e)$ : il existe $a$ tel que $\varphi_a(x)=k(a)$ pour tout $x$. Posons $b=k(a)$. Alors $\varphi_a$ est la constante $b$, $\varphi_b=\varphi_{k(a)}$ est la constante $a$, et $b>a$. La <a href="#double-recursion">double récursion de Smullyan</a> donne une autre preuve, plus symétrique.</p>
 </corrige>
 </exo>
