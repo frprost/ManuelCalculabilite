@@ -16,5 +16,8 @@ Ce dépôt est distribué sous deux licences.
 3. KaTeX (assets/katex/) est un logiciel tiers, distribué sous sa propre
    licence MIT : voir assets/katex/LICENSE.
 
+4. La police EB Garamond (assets/fonts/) est un travail tiers, distribué sous
+   la licence SIL Open Font License 1.1 : voir assets/fonts/OFL.txt.
+
 Pour réutiliser le texte, citer : « Frédéric Prost et Claude, Calculabilité —
 manuel à trois niveaux de lecture, CC BY-SA 4.0 ».

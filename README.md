@@ -47,5 +47,6 @@ Pour produire une copie dans un autre dossier : `python3 _sources/build.py --dif
 - Texte, figures et exercices : [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) (Creative Commons Attribution - Partage dans les mêmes conditions 4.0 International).
 - Code (`assets/code/`, `assets/*.js`, `assets/style.css`, `_sources/build.py`) : licence MIT, voir [`LICENSE-CODE`](LICENSE-CODE).
 - KaTeX (`assets/katex/`) garde sa propre licence MIT, voir `assets/katex/LICENSE`.
+- La police EB Garamond (`assets/fonts/`) est distribuée sous licence SIL Open Font License 1.1, voir `assets/fonts/OFL.txt`.
 
 Le détail est dans [`LICENSE`](LICENSE).
