@@ -100,7 +100,7 @@ Candidat « simule 1000 lignes et conclut »
 </philo>
 <tech>
 <p>(1) À partir de $P$ (sans entrée), choisir une variable $v$ absente de $P$ et former $P'=P;\ v:=v+1$. Alors $P'$ utilise $v$ si et seulement si $P$ s’arrête. L’application $P\mapsto(P',v)$ est calculable : c’est une réduction de l’arrêt sur entrée vide (indécidable, par une réduction immédiate depuis $H$) au problème (1). (2) est analogue : l’instruction $v:=v+1$ est atteinte si et seulement si $P$ s’arrête.</p>
-<p>(3) À partir d’un programme $Q$ et d’une donnée $w$, former le programme $P_{Q,w}$ qui, sur toute entrée $x$, exécute $Q$ sur $w$ puis renvoie 7. Alors $P_{Q,w}(12)=7$ si et seulement si $Q$ s’arrête sur $w$, et $(Q,w)\mapsto P_{Q,w}$ est calculable (s-m-n). (4) Avec le même $P_{Q,w}$ : il est total si et seulement si $Q$ s’arrête sur $w$. (5) Si l’équivalence était décidable, la totalité aussi (comparer $P_{Q,w}$ au programme constant 7).</p>
+<p>(3) À partir d’un programme $Q$ et d’une donnée $w$, former le programme $P_{Q,w}$ qui, sur toute entrée $x$, exécute $Q$ sur $w$ puis renvoie 7. Alors $P_{Q,w}(12)=7$ si et seulement si $Q$ s’arrête sur $w$, et $(Q,w)\mapsto P_{Q,w}$ est calculable (s-m-n). (4) Avec le même $P_{Q,w}$ : il est total si et seulement si $Q$ s’arrête sur $w$. (5) Si l’équivalence était décidable, l’arrêt le serait aussi (comparer $P_{Q,w}$ au programme constant 7 : ils sont équivalents si et seulement si $Q$ s’arrête sur $w$).</p>
 </tech>
 <techno>
 <p>Le programme de la réduction (3), en pseudo-code. Il est obtenu à partir de $Q$ et $w$ par simple manipulation de texte, sans exécuter $Q$ :</p>

@@ -52,8 +52,8 @@ prerequis: bases.html#mots|Mots et langages ; semi-decidabilite.html|Semi-décid
 </philo>
 <tech>
 <p>À chaque production $R_i$ on associe le prédicat numérique $r_i(x,y)$ : « $x$ et $y$ sont les nombres de Gödel de deux mots $X,Y$ avec $X\vdash Y$ par $R_i$ ». Il est récursif primitif : il suffit de chercher, par des quantificateurs bornés par $x$ et $y$, les nombres de Gödel de $\varphi$ et $\psi$, et de vérifier $x=\varphi*\alpha*\psi$, $y=\varphi*\beta*\psi$ où $*$ est la concaténation des codes. Alors, si $s=\mathrm{gn}(S)$,</p>
-$$x\in\mathrm{gn}(L(\Gamma))\iff\exists y\ \Big[\mathrm{GN}(y)\wedge \mathrm{Id}(1,y)=s\wedge \bigwedge_{n<|y|} r\big(\mathrm{Id}(n,y),\mathrm{Id}(n+1,y)\big)\wedge \mathrm{Id}(|y|,y)=x\Big],$$
-<p>où $y$ code la preuve et $r=r_1\vee\cdots\vee r_p$. C’est la projection d’un prédicat récursif, donc un ensemble semi-décidable (<a href="semi-decidabilite.html#projection">théorème de projection</a>).</p>
+$$x\in\mathrm{gn}(L(\Gamma))\iff\exists y\ \Big[\mathrm{GN}(y)\wedge (y)_1=s\wedge \forall n\ \big(1\le n<\ell(y)\Rightarrow r((y)_n,(y)_{n+1})\big)\wedge (y)_{\ell(y)}=x\Big],$$
+<p>où $y$ code la preuve, $(y)_n$ est l’exposant de $p_n$ dans $y$ (le code de la $n$-ième ligne), $\ell(y)$ le nombre de lignes, $\mathrm{GN}(y)$ dit que $y$ est un code de suite (<a href="equivalence.html#forme-normale">forme normale</a>), et $r=r_1\vee\cdots\vee r_p$. C’est la projection d’un prédicat récursif, donc un ensemble semi-décidable (<a href="semi-decidabilite.html#projection">théorème de projection</a>).</p>
 </tech>
 </res>
 
@@ -147,7 +147,7 @@ $$x_{i_1}x_{i_2}\cdots x_{i_r}=y_{i_1}y_{i_2}\cdots y_{i_r}.$$
 </philo>
 <tech>
 <p><strong>Semi-décidabilité.</strong> On essaie toutes les suites d’indices par longueur croissante. S’il existe une solution, il en existe une infinité (on peut la répéter), mais on ne sait jamais quand s’arrêter s’il n’y en a pas.</p>
-<p><strong>Une seule lettre.</strong> Si $x_i=a^{m_i}$ et $y_i=a^{n_i}$, une suite d’indices est une solution si et seulement si $\sum_k(m_{i_k}-n_{i_k})=0$ : l’ordre ne compte pas. Il existe donc une solution si et seulement si l’on a $m_i=n_i$ pour un $i$, ou bien $m_i>n_i$ et $m_j<n_j$ pour deux indices $i,j$ : dans ce dernier cas, $n_j-m_j$ copies de $i$ et $m_i-n_i$ copies de $j$ conviennent ; et si toutes les différences $m_i-n_i$ sont non nulles et de même signe, aucune somme non vide n’est nulle. Ce critère se vérifie directement.</p>
+<p><strong>Une seule lettre.</strong> L’ordre des dominos ne compte plus, et il suffit de comparer des longueurs : c’est la <a href="#post-decidable">proposition ci-dessous</a>.</p>
 <p><strong>Réduction.</strong> On réduit le problème du mot d’un système semi-thuéen au problème de Post, en deux étapes. Le <em>problème de Post modifié</em> est le même problème, avec une liste de dominos $(x_1,y_1),\dots,(x_n,y_n)$ dont on impose que la solution commence par le premier.</p>
 <p><em>Étape 1 : du problème du mot au problème modifié.</em> Soit $\Gamma=(A,S,P)$ un système semi-thuéen dont le problème du mot est indécidable (<a href="#probleme-du-mot">théorème précédent</a>), de productions $\alpha_i\to\beta_i$ (mots non vides). Pour un mot $Y\in A^+$, on prend deux lettres nouvelles $\#$ et $\natural$ et les dominos (en haut / en bas) :</p>
 <ul>
@@ -328,7 +328,7 @@ $$Q(x)=\{\,b_{i_r}\cdots b_{i_2}b_{i_1}\,x_{i_1}x_{i_2}\cdots x_{i_r}\ :\ r\ge1,
 <p>(2) et (3). On réduit l’arrêt. À une machine $Z$ (au format de quadruplets) et un entier $x$, on associe la grammaire monotone $G_{Z,x}$ dont le seul terminal est une lettre $t$, et dont les non-terminaux sont $S$, le marqueur $h$, les états et les symboles de $Z$. Ses règles sont :</p>
 <ul>
 <li>$S\to h\,q_0\,1^{x+1}\,h$ (la configuration initiale) ;</li>
-<li>les productions de la <a href="#semi-thue-universel">traduction des quadruplets</a> (tableau du théorème de Post), qui sont toutes monotones ;</li>
+<li>les productions de la <a href="#semi-thue-universel">traduction des quadruplets</a> (les trois premières lignes du tableau du théorème de Post), qui sont toutes monotones ; on ne garde pas les productions de nettoyage, qui raccourcissent les mots ;</li>
 <li>le <em>rembourrage</em> $hY\to hS_0Y$ et $Yh\to YS_0h$ pour tout symbole $Y\ne h$ (on ajoute une case blanche à une extrémité de la partie écrite, ce qui ne change pas la configuration représentée) ;</li>
 <li>pour chaque couple $(q_i,S_j)$ sans quadruplet, $q_iS_j\to tt$ ; puis $tY\to tt$ et $Yt\to tt$ pour tout non-terminal $Y\ne S$.</li>
 </ul>

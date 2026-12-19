@@ -141,7 +141,7 @@ print(s % s)</code></pre>
 </div>
 
 <div class="seulement techno atelier"><div class="atelier-titre">Atelier technologique — un point fixe en Python : programmes qui connaissent leur texte</div>
-<p>La fonction <code>point_fixe(corps)</code> de <code>recursion.py</code> réalise la construction de la preuve pour des programmes Python. Elle part d’un gabarit $T$ qui contient une marque <code>@@</code> à l’endroit où devra figurer sa propre description ; le programme final est $T$ dans lequel la marque est remplacée par <code>repr(T)</code>, l’écriture de $T$ comme chaîne de caractères. C’est l’application « d’un programme à sa propre description », le $s(e,e)$ de la démonstration.</p>
+<p>La fonction <code>point_fixe(corps)</code> de <code>recursion.py</code> réalise la construction de la preuve pour des programmes Python. Elle part d’un gabarit $T$ qui contient une marque <code>@@</code> à l’endroit où devra figurer sa propre description ; le programme final est $T$ dans lequel la marque est remplacée par <code>repr(T)</code>, l’écriture de $T$ comme chaîne de caractères. C’est l’application « d’un programme à sa propre description », celle qui, dans la démonstration, applique $\varphi_u$ à son propre indice $u$.</p>
 <details class="source" open><summary>Le point fixe (9 lignes) · <a href="assets/programmes/recursion.py" download>télécharger le fichier</a></summary><pre><code>def point_fixe(corps):
     """Texte P d'un programme Python qui, exécuté, place son propre texte dans MOI puis exécute corps.
 

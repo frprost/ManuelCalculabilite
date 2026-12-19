@@ -67,8 +67,12 @@ PAGES = [
     ("bibliographie.html", "Annexes"),
 ]
 
-if DIFFUSION:
+# La page des corrections n'existe que dans la version annotée, et seulement si sa source est présente.
+ERRATA = not DIFFUSION and os.path.exists(os.path.join(ICI, "pages", "errata.html"))
+if not ERRATA:
     PAGES = [p for p in PAGES if p[0] != "errata.html"]
+    if not DIFFUSION:
+        print("errata.html absent de _sources/pages : version annotée produite sans page des corrections.")
 
 TYPES_DEF = {"Définition", "Notation", "Convention", "Exemple"}
 
@@ -371,7 +375,7 @@ def construire():
         return h + "</ol>"
     index_res = []
     rendus = {}
-    if not DIFFUSION:
+    if ERRATA:
       sources["errata.html"] = sources["errata.html"].replace("<!--ERRATA-->", collecter_errata(sources, metas))
     for nom, _ in PAGES:
         corps, toc = transformer(sources[nom], nom, index_res)

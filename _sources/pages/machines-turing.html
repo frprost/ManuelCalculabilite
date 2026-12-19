@@ -526,7 +526,7 @@ q_4\,1\,B\,q_7 & q_7\,B\,R\,q_4 & &
 <p>La même machine, pour un autre oracle $B$, calcule $\chi_B$ : c’est une seule machine, « uniforme en l’oracle ».</p>
 </tech>
 <techno>
-<p>Vérification par simulation de la machine ci-dessus pour les 63 ensembles $A\subseteq\{0,\dots,5\}$ de taille au plus 6 et $x\le 7$ : le résultat est toujours $\chi_A(x)$.</p>
+<p>Vérification par simulation de la machine ci-dessus pour les 64 ensembles $A\subseteq\{0,\dots,5\}$ et $x\le 7$ : le résultat est toujours $\chi_A(x)$.</p>
 <pre><code>Q = {('q0','1'):('B','q1'), ('q1','B'):('R','q2'),
      ('q3','1'):('B','q5'), ('q5','B'):('R','q3'), ('q3','B'):('1','q6'),
      ('q4','1'):('B','q7'), ('q7','B'):('R','q4')}
@@ -575,7 +575,7 @@ def psi(x, A):
 A 1 1 r2     r2 1 L B      # A 1 1 L B
 B B 1 r3     r3 1 L A      # B B 1 L A
 B 1 1 r4     r4 1 R h      # B 1 1 R h</code></pre>
-<p>Ici les intermédiaires $r_1,r_2$ ont le même état d’arrivée $B$ et lisent le même symbole $1$ : avec un seul état « $B^w$ », on aurait eu à la fois $B^w\,1\,R\,B$ et $B^w\,1\,L\,B$. C’est exactement l’écueil signalé ci-dessus.</p>
+<p>Ici les intermédiaires $r_1,r_2$ ont le même état d’arrivée $B$ et lisent le même symbole $1$ : avec un seul état « $B^w$ », on aurait eu à la fois $B^w\,1\,R\,B$ et $B^w\,1\,L\,B$. La machine ne serait plus consistante : il faut bien un état intermédiaire par quintuplet.</p>
 </techno>
 </res>
 

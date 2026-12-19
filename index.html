@@ -61,7 +61,7 @@
 <p>Le sélecteur en haut de chaque page choisit le niveau affiché partout ; l’onglet d’un cadre change seulement ce cadre. Le choix « Tout » affiche les trois niveaux l’un sous l’autre (c’est aussi ce qui s’imprime). Le choix est mémorisé par le navigateur.</p>
 
 <div class="encadre">
-<p><strong>Les simulateurs.</strong> Quatre outils sont intégrés au manuel et fonctionnent hors ligne : un simulateur de machines de Turing (au format de quadruplets du <a href="machines-turing.html">chapitre 3</a>), un <a href="equivalence.html#compilateur">compilateur</a> qui transforme une fonction récursive en une machine de Turing complète (souvent plusieurs milliers d’instructions) puis l’exécute, un <a href="castors-affaires.html">simulateur rapide de castors affairés</a> et un <a href="lambda-calcul.html">réducteur de λ-termes</a>.</p>
+<p><strong>Les simulateurs.</strong> Plusieurs outils sont intégrés au manuel et fonctionnent hors ligne : un simulateur de machines de Turing (au format de quadruplets du <a href="machines-turing.html">chapitre 3</a>), un <a href="equivalence.html#compilateur">compilateur</a> qui transforme une fonction récursive en une machine de Turing complète (souvent plusieurs milliers d’instructions) puis l’exécute, un <a href="castors-affaires.html">simulateur rapide de castors affairés</a>, un <a href="lambda-calcul.html">réducteur de λ-termes</a>, un <a href="autres-modeles.html#pcp">jeu de dominos de Post</a> et un <a href="autres-modeles.html#automates-cellulaires">simulateur d’automates cellulaires</a>.</p>
 
 
 </div>
@@ -141,7 +141,7 @@
 <h3 id="reductions-degres-hierarchie">Réductions, degrés, hiérarchie</h3>
 <ul>
   <li>$A\le_mB$ (<a href="indecidabilite.html#reduction">many-one</a>), $A\le_1B$ (<a href="hierarchie-arithmetique.html#un-complet">one-one</a>), $A\le_TB$ (<a href="hierarchie-arithmetique.html#def-turing">Turing</a>) ; $\equiv_m$, $\equiv_1$, $\equiv_T$ les équivalences associées, $\deg_T(A)$ le degré de Turing.</li>
-  <li>$A'=\{e:\varphi^A_e(e)\conv\}$ est le saut de $A$, $A^{(n)}$ le $n$-ième saut ; $\emptyset'$, le saut de l’ensemble vide, est $K$ lui-même (les machines à oracle $\emptyset$ calculent comme les machines sans oracle) (<a href="hierarchie-arithmetique.html#saut-complet">proposition</a>).</li>
+  <li>$A'=\{e:\varphi^A_e(e)\conv\}$ est le saut de $A$, $A^{(n)}$ le $n$-ième saut ; $\emptyset'$, le saut de l’ensemble vide, est identifié à $K$ (les deux ensembles sont équivalents pour $\le_1$) (<a href="hierarchie-arithmetique.html#saut-complet">proposition</a>).</li>
   <li>$\Sigma_n$, $\Pi_n$, $\Delta_n$ : classes de la hiérarchie arithmétique (<a href="hierarchie-arithmetique.html#def-hierarchie">définition</a>) ; $\Delta^1_1$ : ensembles hyperarithmétiques. Ne pas confondre avec $\Sigma$ (un alphabet) ni avec $\Sigma(n)$ (castor affairé).</li>
 </ul>
 
