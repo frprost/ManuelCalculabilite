@@ -60,6 +60,7 @@ PAGES = [
     ("autres-modeles.html", "Études de cas"),
     ("parcours.html", "Annexes"),
     ("cantor.html", "Annexes"),
+    ("notations.html", "Annexes"),
     ("bases.html", "Annexes"),
     ("leibniz.html", "Annexes"),
     ("programmes.html", "Annexes"),
@@ -67,10 +68,16 @@ PAGES = [
     ("bibliographie.html", "Annexes"),
 ]
 
-if DIFFUSION:
+# La page des corrections n'existe que dans la version annotée, et seulement si sa source est présente.
+ERRATA = not DIFFUSION and os.path.exists(os.path.join(ICI, "pages", "errata.html"))
+if not ERRATA:
     PAGES = [p for p in PAGES if p[0] != "errata.html"]
+    if not DIFFUSION:
+        print("errata.html absent de _sources/pages : version annotée produite sans page des corrections.")
 
 TYPES_DEF = {"Définition", "Notation", "Convention", "Exemple"}
+# énoncés composés en italique, selon l'usage
+TYPES_ITALIQUE = {"Théorème", "Proposition", "Lemme", "Corollaire"}
 
 
 def slug(s):
@@ -147,8 +154,16 @@ def transformer(corps, page, index_res):
         cls = "definition" if typ in TYPES_DEF else "theoreme"
         if attr(a, "sansphilo"):
             cls += " sans-philo"
-        return ('<div class="resultat %s" id="%s"><div class="entete-res"><div class="type">%s</div>'
-                '<div class="nom">%s</div></div>' % (cls, ident, typ, nom))
+        if typ in TYPES_ITALIQUE:
+            cls += " italique"
+        # une attribution datée en fin de nom, « (Turing, 1936) », passe sur la ligne du type
+        attribution = ""
+        m2 = re.match(r"(.+?)\s*\(([^()]{0,70}\b\d{4}\b[^()]{0,40})\)$", nom)
+        if m2:
+            nom = m2.group(1)
+            attribution = ' <span class="attribution">— %s</span>' % m2.group(2)
+        return ('<div class="resultat %s" id="%s"><div class="entete-res"><div class="type">%s%s</div>'
+                '<div class="nom">%s</div></div>' % (cls, ident, typ, attribution, nom))
     corps = re.sub(r"<res\b([^>]*)>(.*?)</res>",
                    lambda m: "<res%s>%s</res>" % (m.group(1) if "<philo>" in m.group(2) else m.group(1) + ' sansphilo="1"', m.group(2)),
                    corps, flags=re.S)
@@ -204,7 +219,26 @@ def transformer(corps, page, index_res):
     return corps, toc
 
 
-def gabarit(meta, corps, toc, nom, precedent, suivant, sommaire):
+ICONE_LUNE = ('<svg class="ic-lune" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+              'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>')
+ICONE_SOLEIL = ('<svg class="ic-soleil" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                'stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4'
+                'M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg>')
+
+
+def espaces_insecables(h):
+    """Espaces insécables devant : ; ? ! » et après «, hors balises, formules et code (typographie française)."""
+    morceaux = re.split(r"(<(pre|code|script|style|textarea|svg)\b.*?</\2>|<[^>]*>|\$\$.*?\$\$|\$[^$\n]+?\$)", h, flags=re.S)
+    sortie = []
+    for i in range(0, len(morceaux), 3):
+        sortie.append(re.sub(r"« ", "«\u00a0", re.sub(r" (?=[:;?!»](?:[\s)»,.]|$))", "\u00a0", morceaux[i])))
+        if i + 1 < len(morceaux):
+            sortie.append(morceaux[i + 1])
+    return "".join(sortie)
+
+
+def gabarit(meta, corps, toc, nom, precedent, suivant, sommaire, groupe=None, num=None, total=0):
+    """precedent et suivant : (page, titre, numéro de chapitre ou None) ; num : numéro du chapitre, None hors chapitres."""
     titre = meta.get("titre", "")
     tete_titre = "Calculabilité" if nom == "index.html" else titre + " · Calculabilité"
     prereq = ""
@@ -221,14 +255,26 @@ def gabarit(meta, corps, toc, nom, precedent, suivant, sommaire):
     if len(toc) >= 3 and nom != "index.html":
         toc_html = '<nav class="toc-locale" aria-label="Dans ce chapitre"><strong>Dans ce chapitre</strong><ol>%s</ol></nav>' % "".join(
             '<li><a href="#%s">%s</a></li>' % (i, t) for i, t in toc)
-    nav = '<nav class="nav-chap">'
-    if precedent:
-        nav += '<a href="%s"><small>← Précédent</small>%s</a>' % precedent
-    else:
-        nav += "<span></span>"
-    if suivant:
-        nav += '<a href="%s" style="text-align:right"><small>Suivant →</small>%s</a>' % suivant
-    nav += "</nav>"
+    def voisin(v, classe, modele):
+        if not v:
+            return "<span></span>"
+        page, titre_v, n = v
+        return '<a class="%s" href="%s"><small>%s</small>%s</a>' % (classe, page, modele % (" · chap. %d" % n if n else ""), titre_v)
+    nav = '<nav class="nav-chap" aria-label="Chapitres voisins">%s%s</nav>' % (
+        voisin(precedent, "precedent", "← précédent%s"), voisin(suivant, "suivant", "suivant%s →"))
+    philo_tout = bool(meta.get("philo_tout"))
+    surtitre = progression = position = ""
+    if num:
+        surtitre = '<p class="surtitre">%s · chapitre %d</p>' % (groupe, num)
+        position = '<p class="position">chapitre %d sur %d</p>' % (num, total)
+        progression = '<div class="progression" aria-hidden="true"><div style="width:%.4g%%"></div></div>' % (100 * num / total)
+    elif groupe == "Annexes":
+        surtitre = '<p class="surtitre">Annexe</p>'
+    marge = ""
+    if prereq or toc_html or position:
+        marge = '<aside class="marge%s" aria-label="Repères du chapitre">%s%s%s</aside>' % (
+            " philo-tout" if philo_tout else "", prereq, toc_html, position)
+    classe_main = (" philo-tout" if philo_tout else "") + (" numerote" if num else "")
     chapo = '<p class="chapo%s">%s</p>' % (" pas-philo" if meta.get("chapo_clair") else "", meta["chapo"]) if meta.get("chapo") else ""
     if meta.get("chapo_clair"):
         chapo += '<p class="chapo seulement philo">%s</p>' % meta["chapo_clair"]
@@ -245,24 +291,29 @@ def gabarit(meta, corps, toc, nom, precedent, suivant, sommaire):
 </head>
 <body>
 <header class="entete"><div class="entete-int">
-  <button type="button" class="btn-menu" aria-label="Sommaire">☰ Sommaire</button>
-  <a class="titre-site" href="index.html">Calculabilité <span>·</span> un manuel à trois niveaux <span class="version">version 2</span></a>
-  <span class="selecteur-legende">Niveau de lecture :</span>
-  <div class="selecteur" role="group" aria-label="Niveau de lecture">
-    <button type="button" data-niveau="philo" title="Sens et implications">Philosophique</button>
-    <button type="button" data-niveau="tech" title="Preuves mathématiques">Technique</button>
-    <button type="button" data-niveau="techno" title="Constructions complètes, machines de Turing">Technologique</button>
-    <button type="button" data-niveau="tout" title="Afficher les trois niveaux">Tout</button>
+  <button type="button" class="btn-menu">sommaire</button>
+  <a class="titre-site" href="index.html">calculabilité <span class="version">v2</span></a>
+  <div class="recherche" role="search">
+    <label for="champ-recherche">Chercher un résultat ou un chapitre</label>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="champ-recherche" placeholder="Chercher un théorème, une définition…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="liste-recherche">
+    <div class="resultats-recherche" hidden><ul id="liste-recherche" role="listbox" aria-label="Résultats de la recherche"></ul><p class="bilan-recherche" role="status"></p></div>
   </div>
-  <button type="button" class="btn-theme" aria-label="Changer de thème" title="Clair / sombre">◐</button>
-</div></header>
+  <div class="selecteur" role="group" aria-label="Niveau de lecture">
+    <button type="button" data-niveau="philo" title="Sens et implications"><span class="pastille philo" aria-hidden="true"></span>philosophique</button>
+    <button type="button" data-niveau="tech" title="Preuves mathématiques"><span class="pastille tech" aria-hidden="true"></span>technique</button>
+    <button type="button" data-niveau="techno" title="Constructions complètes, machines de Turing"><span class="pastille techno" aria-hidden="true"></span>technologique</button>
+    <button type="button" data-niveau="tout" title="Afficher les trois niveaux">tout</button>
+  </div>
+  <button type="button" class="btn-theme" aria-label="Changer de thème" title="Clair / sombre">{icones}</button>
+</div>{progression}</header>
 <div class="page">
 <nav class="sommaire" aria-label="Sommaire">{sommaire}</nav>
+{marge}
 <main class="contenu{classe_main}">
+{surtitre}
 <h1>{titre}</h1>
 {chapo}
-{prereq}
-{toc}
 {corps}
 {nav}
 <footer class="pied">Calculabilité — manuel à trois niveaux de lecture. {credit} Texte sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">CC BY-SA 4.0</a>, code sous licence MIT. Les mathématiques sont rendues par KaTeX (licence MIT), embarqué localement : le site se lit sans connexion.</footer>
@@ -276,10 +327,12 @@ def gabarit(meta, corps, toc, nom, precedent, suivant, sommaire):
 <script src="assets/automates.js"></script>
 <script src="assets/niveaux.js"></script>
 <script src="assets/widgets.js"></script>
+<script src="assets/index-resultats.js"></script>
+<script src="assets/recherche.js"></script>
 </body>
 </html>
-""".format(tete_titre=html.escape(tete_titre), titre=titre, chapo=chapo, prereq=prereq, toc=toc_html,
-           corps=corps, nav=nav, sommaire=sommaire, classe_main=" philo-tout" if meta.get("philo_tout") else "",
+""".format(tete_titre=html.escape(tete_titre), titre=titre, chapo=chapo, marge=marge, surtitre=surtitre, progression=progression, icones=ICONE_LUNE + ICONE_SOLEIL,
+           corps=corps, nav=nav, sommaire=sommaire, classe_main=classe_main,
            credit="Auteurs : Frédéric Prost et Claude." if DIFFUSION else "Auteurs : Frédéric Prost et Claude. Première version HTML d’après l’ébauche de Frédéric Prost (2020), les notes de cours (2021) et le polycopié de Ch. Boitet, complétée et vérifiée.")
 
 
@@ -345,6 +398,19 @@ def archiver_programmes():
         z.write(os.path.join(os.path.dirname(ICI), "LICENSE-CODE"), "programmes/LICENSE-CODE")
 
 
+def ecrire_index_recherche(index_res, metas):
+    """assets/index-resultats.js : les chapitres, les annexes et tous les résultats, pour assets/recherche.js.
+    C'est un script et non un JSON chargé à la demande, pour que la recherche marche aussi en file://."""
+    import json
+    # n : nom, t : type, p : page, a : ancre, c : libellé du chapitre (pour les pages)
+    entrees = [{"n": metas[nom]["titre"], "t": "annexe" if g == "Annexes" else "chapitre", "p": nom, "a": "",
+                "c": metas[nom].get("court") or metas[nom]["titre"]} for nom, g in PAGES if g]
+    entrees += [{"n": re.sub(r"<[^>]+>", "", n), "t": t.lower(), "p": p, "a": i} for n, t, p, i in index_res]
+    with open(os.path.join(SITE, "assets", "index-resultats.js"), "w", encoding="utf-8") as f:
+        f.write("/* Produit par _sources/build.py : ne pas modifier à la main. */\nwindow.INDEX_RESULTATS = [\n"
+                + ",\n".join(json.dumps(e, ensure_ascii=False) for e in entrees) + "\n];\n")
+
+
 def construire():
     archiver_programmes()
     metas = {}
@@ -371,11 +437,12 @@ def construire():
         return h + "</ol>"
     index_res = []
     rendus = {}
-    if not DIFFUSION:
+    if ERRATA:
       sources["errata.html"] = sources["errata.html"].replace("<!--ERRATA-->", collecter_errata(sources, metas))
     for nom, _ in PAGES:
         corps, toc = transformer(sources[nom], nom, index_res)
         rendus[nom] = (corps, toc)
+    ecrire_index_recherche(index_res, metas)
     # index alphabétique des résultats, injecté dans l'accueil
     def cle(t):
         return unicodedata.normalize("NFKD", re.sub(r"<[^>]+>|\$", "", t[0])).encode("ascii", "ignore").decode().lower()
@@ -395,11 +462,16 @@ def construire():
     themes += "</ul></div>"
     corps = corps.replace("<!--THEMES-->", '<div class="cartes">%s</div>' % themes)
     rendus["index.html"] = (corps, toc)
-    for k, (nom, _) in enumerate(PAGES):
-        prec = (PAGES[k - 1][0], metas[PAGES[k - 1][0]]["titre"]) if k > 0 else None
-        suiv = (PAGES[k + 1][0], metas[PAGES[k + 1][0]]["titre"]) if k + 1 < len(PAGES) else None
+    chapitres = [nom for nom, g in PAGES if g not in (None, "Annexes")]
+    numero = {nom: i for i, nom in enumerate(chapitres, 1)}
+    def voisin(k):
+        if not 0 <= k < len(PAGES):
+            return None
+        nom = PAGES[k][0]
+        return nom, metas[nom]["titre"], numero.get(nom)
+    for k, (nom, g) in enumerate(PAGES):
         corps, toc = rendus[nom]
-        sortie = gabarit(metas[nom], corps, toc, nom, prec, suiv, sommaire(nom))
+        sortie = gabarit(metas[nom], espaces_insecables(corps), toc, nom, voisin(k - 1), voisin(k + 1), sommaire(nom), g, numero.get(nom), len(chapitres))
         with open(os.path.join(SITE, nom), "w", encoding="utf-8") as f:
             f.write(sortie)
     print("%d pages, %d résultats indexés" % (len(PAGES), len(index_res)))

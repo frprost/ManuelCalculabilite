@@ -19,7 +19,7 @@ chapo: Toutes les constructions du niveau technologique existent sous forme de p
 <li><strong>Ouvrir un terminal dans ce dossier</strong> (sous Windows : clic droit dans le dossier, « Ouvrir dans le terminal » ; sous macOS : clic droit, « Nouveau terminal au dossier »).</li>
 <li><strong>Lancer la vérification</strong> : <code>python3 tests.py</code> (sous Windows : <code>py tests.py</code>). Au bout d’une dizaine de secondes, le programme affiche « Tout est conforme. »</li>
 </ol>
-<p class="philo-aussi">Chaque fichier lancé sans argument (<code>python3 compilateur.py</code>) affiche son mode d’emploi.</p>
+<p class="philo-aussi">Lancés sans argument, <code>machines.py</code>, <code>recursives.py</code>, <code>compilateur.py</code>, <code>turing_vers_recursif.py</code> et <code>lambda_calcul.py</code> affichent leur mode d’emploi ; les autres font une démonstration.</p>
 
 <h2 id="fichiers">Les fichiers</h2>
 
@@ -64,7 +64,7 @@ python3 logique_post.py</code></pre>
 
 <h2 id="autres">Les autres programmes du manuel</h2>
 
-<p class="philo-aussi">Les programmes de vérification des chapitres plus avancés (castors affairés, complexité, Presburger, Kolmogorov, hasard quantique…) sont dans le dossier <code>assets/code/</code> du site ; chacun se lance avec <code>python3 fichier.py</code> (ou se compile avec <code>cc</code> pour les fichiers en C) et vérifie ce qu’il affirme.</p>
+<p class="philo-aussi">Les programmes de vérification des chapitres plus avancés (castors affairés, complexité, Presburger, Kolmogorov, hasard quantique…) sont dans le dossier <code>assets/code/</code> du site ; chacun se lance avec <code>python3 fichier.py</code> (ou se compile avec <code>cc</code> pour les fichiers en C) et vérifie ce qu’il affirme. Deux exceptions : <code>sat_experiences.py</code> demande la bibliothèque <code>python-sat</code>, et <code>castors_far.py</code> lit les machines laissées indécises par <code>castors.c</code> (la commande est en tête du fichier).</p>
 
 <h2 id="licence">Licence</h2>
 <p class="philo-aussi">Les programmes sont sous licence MIT : on peut les copier, les modifier et les redistribuer librement, en conservant la mention des auteurs (Frédéric Prost et Claude).</p>

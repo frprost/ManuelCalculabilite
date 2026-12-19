@@ -11,61 +11,66 @@
 </head>
 <body>
 <header class="entete"><div class="entete-int">
-  <button type="button" class="btn-menu" aria-label="Sommaire">☰ Sommaire</button>
-  <a class="titre-site" href="index.html">Calculabilité <span>·</span> un manuel à trois niveaux <span class="version">version 2</span></a>
-  <span class="selecteur-legende">Niveau de lecture :</span>
-  <div class="selecteur" role="group" aria-label="Niveau de lecture">
-    <button type="button" data-niveau="philo" title="Sens et implications">Philosophique</button>
-    <button type="button" data-niveau="tech" title="Preuves mathématiques">Technique</button>
-    <button type="button" data-niveau="techno" title="Constructions complètes, machines de Turing">Technologique</button>
-    <button type="button" data-niveau="tout" title="Afficher les trois niveaux">Tout</button>
+  <button type="button" class="btn-menu">sommaire</button>
+  <a class="titre-site" href="index.html">calculabilité <span class="version">v2</span></a>
+  <div class="recherche" role="search">
+    <label for="champ-recherche">Chercher un résultat ou un chapitre</label>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input type="search" id="champ-recherche" placeholder="Chercher un théorème, une définition…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="liste-recherche">
+    <div class="resultats-recherche" hidden><ul id="liste-recherche" role="listbox" aria-label="Résultats de la recherche"></ul><p class="bilan-recherche" role="status"></p></div>
   </div>
-  <button type="button" class="btn-theme" aria-label="Changer de thème" title="Clair / sombre">◐</button>
+  <div class="selecteur" role="group" aria-label="Niveau de lecture">
+    <button type="button" data-niveau="philo" title="Sens et implications"><span class="pastille philo" aria-hidden="true"></span>philosophique</button>
+    <button type="button" data-niveau="tech" title="Preuves mathématiques"><span class="pastille tech" aria-hidden="true"></span>technique</button>
+    <button type="button" data-niveau="techno" title="Constructions complètes, machines de Turing"><span class="pastille techno" aria-hidden="true"></span>technologique</button>
+    <button type="button" data-niveau="tout" title="Afficher les trois niveaux">tout</button>
+  </div>
+  <button type="button" class="btn-theme" aria-label="Changer de thème" title="Clair / sombre"><svg class="ic-lune" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ic-soleil" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7"/></svg></button>
 </div></header>
 <div class="page">
-<nav class="sommaire" aria-label="Sommaire"><ul><li><a href="index.html">Accueil et mode d’emploi</a></li></ul><h2>Entrer dans le sujet</h2><ol><li><a href="motivations.html"><span class="num">1</span>Motivations</a></li><li><a href="trois-approches.html"><span class="num">2</span>Trois approches du calcul</a></li></ol><h2>Modèles de calcul</h2><ol><li><a href="machines-turing.html"><span class="num">3</span>Machines de Turing</a></li><li><a href="fonctions-recursives.html"><span class="num">4</span>Fonctions récursives</a></li><li><a href="lambda-calcul.html"><span class="num">5</span>λ-calcul</a></li><li><a href="equivalence.html"><span class="num">6</span>Équivalence des modèles</a></li><li><a href="these-church.html"><span class="num">7</span>Thèse de Church-Turing</a></li></ol><h2>Théorèmes fondamentaux</h2><ol><li><a href="universalite.html"><span class="num">8</span>Universalité</a></li><li><a href="smn-recursion.html"><span class="num">9</span>s-m-n et récursion</a></li></ol><h2>Limites du calcul</h2><ol><li><a href="indecidabilite.html"><span class="num">10</span>Indécidabilité</a></li><li><a href="semi-decidabilite.html"><span class="num">11</span>Semi-décidabilité</a></li><li><a href="hierarchie-arithmetique.html"><span class="num">12</span>Hiérarchie arithmétique</a></li><li><a href="incompletude.html"><span class="num">13</span>Incomplétude</a></li><li><a href="equations-diophantiennes.html"><span class="num">14</span>Équations diophantiennes</a></li><li><a href="logique-types.html"><span class="num">15</span>Logique et types</a></li><li><a href="theories-decidables.html"><span class="num">16</span>Théories décidables</a></li><li><a href="mathematiques-indecidables.html"><span class="num">17</span>Mathématiques ordinaires</a></li><li><a href="kolmogorov-omega.html"><span class="num">18</span>Kolmogorov et Ω</a></li><li><a href="langages.html"><span class="num">19</span>Langages et grammaires</a></li></ol><h2>Complexité</h2><ol><li><a href="complexite.html"><span class="num">20</span>Complexité</a></li><li><a href="hasard-quantique.html"><span class="num">21</span>Hasard et quantique</a></li></ol><h2>Études de cas</h2><ol><li><a href="ackermann.html"><span class="num">22</span>Fonction d’Ackermann</a></li><li><a href="castors-affaires.html"><span class="num">23</span>Castors affairés</a></li><li><a href="calculabilite-ia.html"><span class="num">24</span>Calculabilité et IA</a></li><li><a href="autres-modeles.html"><span class="num">25</span>Autres modèles</a></li></ol><h2>Annexes</h2><ol><li><a href="parcours.html">Parcours de lecture</a></li><li><a href="cantor.html" aria-current="page">Diagonale de Cantor</a></li><li><a href="bases.html">Notions de base</a></li><li><a href="leibniz.html">Leibniz et le binaire</a></li><li><a href="programmes.html">Programmes Python</a></li><li><a href="bibliographie.html">Bibliographie</a></li></ol></nav>
+<nav class="sommaire" aria-label="Sommaire"><ul><li><a href="index.html">Accueil et mode d’emploi</a></li></ul><h2>Entrer dans le sujet</h2><ol><li><a href="motivations.html"><span class="num">1</span>Motivations</a></li><li><a href="trois-approches.html"><span class="num">2</span>Trois approches du calcul</a></li></ol><h2>Modèles de calcul</h2><ol><li><a href="machines-turing.html"><span class="num">3</span>Machines de Turing</a></li><li><a href="fonctions-recursives.html"><span class="num">4</span>Fonctions récursives</a></li><li><a href="lambda-calcul.html"><span class="num">5</span>λ-calcul</a></li><li><a href="equivalence.html"><span class="num">6</span>Équivalence des modèles</a></li><li><a href="these-church.html"><span class="num">7</span>Thèse de Church-Turing</a></li></ol><h2>Théorèmes fondamentaux</h2><ol><li><a href="universalite.html"><span class="num">8</span>Universalité</a></li><li><a href="smn-recursion.html"><span class="num">9</span>s-m-n et récursion</a></li></ol><h2>Limites du calcul</h2><ol><li><a href="indecidabilite.html"><span class="num">10</span>Indécidabilité</a></li><li><a href="semi-decidabilite.html"><span class="num">11</span>Semi-décidabilité</a></li><li><a href="hierarchie-arithmetique.html"><span class="num">12</span>Hiérarchie arithmétique</a></li><li><a href="incompletude.html"><span class="num">13</span>Incomplétude</a></li><li><a href="equations-diophantiennes.html"><span class="num">14</span>Équations diophantiennes</a></li><li><a href="logique-types.html"><span class="num">15</span>Logique et types</a></li><li><a href="theories-decidables.html"><span class="num">16</span>Théories décidables</a></li><li><a href="mathematiques-indecidables.html"><span class="num">17</span>Mathématiques ordinaires</a></li><li><a href="kolmogorov-omega.html"><span class="num">18</span>Kolmogorov et Ω</a></li><li><a href="langages.html"><span class="num">19</span>Langages et grammaires</a></li></ol><h2>Complexité</h2><ol><li><a href="complexite.html"><span class="num">20</span>Complexité</a></li><li><a href="hasard-quantique.html"><span class="num">21</span>Hasard et quantique</a></li></ol><h2>Études de cas</h2><ol><li><a href="ackermann.html"><span class="num">22</span>Fonction d’Ackermann</a></li><li><a href="castors-affaires.html"><span class="num">23</span>Castors affairés</a></li><li><a href="calculabilite-ia.html"><span class="num">24</span>Calculabilité et IA</a></li><li><a href="autres-modeles.html"><span class="num">25</span>Autres modèles</a></li></ol><h2>Annexes</h2><ol><li><a href="parcours.html">Parcours de lecture</a></li><li><a href="cantor.html" aria-current="page">Diagonale de Cantor</a></li><li><a href="notations.html">Notations</a></li><li><a href="bases.html">Notions de base</a></li><li><a href="leibniz.html">Leibniz et le binaire</a></li><li><a href="programmes.html">Programmes Python</a></li><li><a href="bibliographie.html">Bibliographie</a></li></ol></nav>
+<aside class="marge" aria-label="Repères du chapitre"><div class="prerequis"><strong>Pré-requis</strong><a href="bases.html#fonctions">Injections, surjections, bijections</a></div></aside>
 <main class="contenu">
+<p class="surtitre">Annexe</p>
 <h1>L’argument diagonal de Cantor</h1>
 <p class="chapo pas-philo">Il y a « plus » de nombres réels que d’entiers. La technique de la preuve, la diagonalisation, est l’arme principale de toute la calculabilité.</p><p class="chapo seulement philo">Il y a « plus » de nombres à virgule que de nombres entiers : on ne peut pas les numéroter tous. La méthode de la démonstration, la diagonale, est l’arme principale de toute la calculabilité.</p>
-<div class="prerequis"><strong>Pré-requis</strong><a href="bases.html#fonctions">Injections, surjections, bijections</a></div>
-
 
 
 <h2 id="les-reels-ne-sont-pas-denombrables">Les réels ne sont pas dénombrables</h2>
 
 <div class="seulement philo clair">
-<p>Supposons qu’on ait numéroté tous les nombres compris entre 0 et 1, écrits avec leurs décimales. Fabriquons un nouveau nombre : sa première décimale diffère de celle du premier nombre de la liste, sa deuxième de celle du deuxième, et ainsi de suite. Ce nouveau nombre diffère de chaque nombre de la liste : la liste n’était pas complète. On ne peut donc pas numéroter tous les réels. Le même argument, appliqué aux programmes, montre qu’il existe des fonctions qu’aucun programme ne calcule.</p>
+<p>Supposons qu’on ait numéroté tous les nombres compris entre 0 et 1, écrits avec leurs décimales. Fabriquons un nouveau nombre : sa première décimale diffère de celle du premier nombre de la liste, sa deuxième de celle du deuxième, et ainsi de suite. Ce nouveau nombre diffère de chaque nombre de la liste : la liste n’était pas complète. On ne peut donc pas numéroter tous les réels. Le même argument, appliqué aux programmes, montre qu’il existe des fonctions qu’aucun programme ne calcule.</p>
 </div>
 
 
-<div class="resultat theoreme" id="cantor-reels"><div class="entete-res"><div class="type">Théorème</div><div class="nom">Non-dénombrabilité de ℝ (Cantor, 1891)</div></div>
+<div class="resultat theoreme italique" id="cantor-reels"><div class="entete-res"><div class="type">Théorème <span class="attribution">— Cantor, 1891</span></div><div class="nom">Non-dénombrabilité de ℝ</div></div>
 <div class="enonce"><p>Il n’existe pas de bijection entre $\N$ et $\R$ (ni même de surjection de $\N$ sur $\R$).</p></div>
 <div class="niveau" data-niveau="philo">
 <p class="en-clair"><strong>En clair.</strong> On ne peut pas faire une liste numérotée de tous les nombres réels (les nombres à virgule, avec autant de décimales qu’on veut). Il y en a strictement plus que de nombres entiers.</p>
-<p>L’infini n’a pas qu’une seule taille. On peut numéroter les entiers, les fractions, les mots d’un dictionnaire, les programmes : on dit que ces ensembles sont <em>dénombrables</em>. Les réels, eux, ne le sont pas : toute liste en oublie.</p>
+<p>L’infini n’a pas qu’une seule taille. On peut numéroter les entiers, les fractions, les mots d’un dictionnaire, les programmes : on dit que ces ensembles sont <em>dénombrables</em>. Les réels, eux, ne le sont pas : toute liste en oublie.</p>
 <p>La preuve tient en une idée, la <em>diagonale</em>. Supposons qu’on ait une liste de nombres entre 0 et 1. On fabrique un nouveau nombre en changeant la première décimale du premier, la deuxième décimale du deuxième, la troisième du troisième, et ainsi de suite. Ce nombre n’est égal à aucun de ceux de la liste, puisqu’il diffère de chacun en au moins une décimale. La liste était donc incomplète.</p>
-<p>Ce petit procédé, qui ressemble à un jeu, est le moteur de presque toutes les impossibilités de ce manuel : l’existence de fonctions qu’aucun programme ne calcule, le problème de l’arrêt, les théorèmes d’incomplétude de Gödel.</p>
+<p>Ce petit procédé, qui ressemble à un jeu, est le moteur de presque toutes les impossibilités de ce manuel : l’existence de fonctions qu’aucun programme ne calcule, le problème de l’arrêt, les théorèmes d’incomplétude de Gödel.</p>
 </div>
 <div class="niveau" data-niveau="tech">
-<p>Il suffit de montrer qu’aucune suite $(x_i)_{i\ge0}$ de réels de $]0,1[$ ne les contient tous, car $]0,1[$ est en bijection avec $\R$ : $t\mapsto\tan\big(\pi(t-\tfrac12)\big)$ est une bijection de $]0,1[$ sur $\R$ (composée de $t\mapsto\pi(t-\frac12)$, bijection de $]0,1[$ sur $]-\frac\pi2,\frac\pi2[$, et de la tangente, bijection de $]-\frac\pi2,\frac\pi2[$ sur $\R$, dont la réciproque est l’arc tangente).</p>
+<p>Il suffit de montrer qu’aucune suite $(x_i)_{i\ge0}$ de réels de $]0,1[$ ne les contient tous, car $]0,1[$ est en bijection avec $\R$ : $t\mapsto\tan\big(\pi(t-\tfrac12)\big)$ est une bijection de $]0,1[$ sur $\R$ (composée de $t\mapsto\pi(t-\frac12)$, bijection de $]0,1[$ sur $]-\frac\pi2,\frac\pi2[$, et de la tangente, bijection de $]-\frac\pi2,\frac\pi2[$ sur $\R$, dont la réciproque est l’arc tangente).</p>
 <p>Écrivons chaque $x_i=0{,}x_{i,1}x_{i,2}x_{i,3}\dots$ en décimal, en choisissant le développement propre (qui ne se termine pas par une infinité de 9). Définissons $y=0{,}y_1y_2y_3\dots$ par</p>
 $$y_j=\begin{cases}5&\text{si }x_{j-1,j}\neq5,\\ 4&\text{si }x_{j-1,j}=5.\end{cases}$$
-<p>Le nombre $y$ est dans $]0,1[$ et son développement, formé de 4 et de 5, est l’unique développement de $y$ (il ne contient ni 0 ni 9). Pour tout $i$, $y$ diffère de $x_i$ par la $(i+1)$<sup>e</sup> décimale ; comme les développements sont uniques, $y\ne x_i$. Donc $y$ n’est pas dans la suite.</p>
-<p><strong>Pourquoi des 4 et des 5 ?</strong> La version la plus souvent citée prend $y_j=9-x_{j-1,j}$. Elle demande une précaution : un réel peut avoir deux développements ($0{,}1000\ldots=0{,}0999\ldots$), et le $y$ ainsi construit pourrait être, sous son autre écriture, l’un des $x_i$. Par exemple, si $x_0=0{,}2\ldots$, $x_1=0{,}8000\ldots$, et si toutes les décimales diagonales à partir de la deuxième valent $0$, on obtient $y=0{,}7999\ldots=0{,}8=x_1$ : le nombre construit figure bien dans la liste, sous son développement propre, alors que ses chiffres diffèrent de ceux de chaque $x_i$. On peut réparer l’argument en traitant à part ce cas, mais le plus simple est de choisir des chiffres différents de $0$ et de $9$ : un développement sans $0$ ni $9$ est l’unique écriture du nombre.</p>
+<p>Le nombre $y$ est dans $]0,1[$ et son développement, formé de 4 et de 5, est l’unique développement de $y$ (il ne contient ni 0 ni 9). Pour tout $i$, $y$ diffère de $x_i$ par la $(i+1)$<sup>e</sup> décimale ; comme les développements sont uniques, $y\ne x_i$. Donc $y$ n’est pas dans la suite.</p>
+<p><strong>Pourquoi des 4 et des 5 ?</strong> La version la plus souvent citée prend $y_j=9-x_{j-1,j}$. Elle demande une précaution : un réel peut avoir deux développements ($0{,}1000\ldots=0{,}0999\ldots$), et le $y$ ainsi construit pourrait être, sous son autre écriture, l’un des $x_i$. Par exemple, si $x_0=0{,}2\ldots$, $x_1=0{,}8000\ldots$, et si toutes les décimales diagonales à partir de la deuxième valent $0$, on obtient $y=0{,}7999\ldots=0{,}8=x_1$ : le nombre construit figure bien dans la liste, sous son développement propre, alors que ses chiffres diffèrent de ceux de chaque $x_i$. On peut réparer l’argument en traitant à part ce cas, mais le plus simple est de choisir des chiffres différents de $0$ et de $9$ : un développement sans $0$ ni $9$ est l’unique écriture du nombre.</p>
 </div>
 <div class="niveau" data-niveau="techno">
-<p>La même diagonale, sur des suites binaires : si $h_0,h_1,h_2,\dots$ sont des fonctions de $\N$ dans $\{0,1\}$, la fonction $h(n)=1-h_n(n)$ n’est aucune des $h_n$.</p>
+<p>La même diagonale, sur des suites binaires : si $h_0,h_1,h_2,\dots$ sont des fonctions de $\N$ dans $\{0,1\}$, la fonction $h(n)=1-h_n(n)$ n’est aucune des $h_n$.</p>
 <table><tr><th></th><th>0</th><th>1</th><th>2</th><th>3</th><th>…</th></tr>
 <tr><th>$h_0$</th><td><b>0</b></td><td>1</td><td>1</td><td>0</td><td></td></tr>
 <tr><th>$h_1$</th><td>1</td><td><b>1</b></td><td>0</td><td>0</td><td></td></tr>
 <tr><th>$h_2$</th><td>0</td><td>0</td><td><b>0</b></td><td>1</td><td></td></tr>
 <tr><th>$h_3$</th><td>1</td><td>0</td><td>1</td><td><b>1</b></td><td></td></tr>
 <tr><th>$h$</th><td>1</td><td>0</td><td>1</td><td>0</td><td>…</td></tr></table>
-<p>Lorsque les $h_n$ sont les fonctions calculées par les programmes successifs, $h$ n’est calculée par aucun programme : c’est la preuve d’existence de fonctions non calculables. Lorsque la diagonale est elle-même calculable, comme dans le <a href="indecidabilite.html#arret">problème de l’arrêt</a>, on obtient une contradiction, donc une impossibilité.</p>
+<p>Lorsque les $h_n$ sont les fonctions calculées par les programmes successifs, $h$ n’est calculée par aucun programme : c’est la preuve d’existence de fonctions non calculables. Lorsque la diagonale est elle-même calculable, comme dans le <a href="indecidabilite.html#arret">problème de l’arrêt</a>, on obtient une contradiction, donc une impossibilité.</p>
 </div>
 </div>
 
-<h2 id="theorie-du-tout">Une théorie du tout est-elle possible ?</h2>
+<h2 id="theorie-du-tout">Une théorie du tout est-elle possible ?</h2>
 
 <p>On rencontre parfois un argument philosophique, que nous reproduisons en le discutant, car il illustre bien la portée et les limites de la diagonalisation hors des mathématiques.</p>
 
@@ -75,14 +80,14 @@ $$y_j=\begin{cases}5&\text{si }x_{j-1,j}\neq5,\\ 4&\text{si }x_{j-1,j}=5.\end{ca
 <p class="en-clair"><strong>En clair.</strong> Une explication s’écrit avec un alphabet, en un texte fini. On peut donc numéroter toutes les explications possibles. Si les phénomènes à expliquer sont plus nombreux que les entiers, certains n’auront jamais d’explication.</p>
 <p>L’argument a de l’allure, mais il faut le discuter. Deux objections l’affaiblissent.</p>
 <ul>
-<li>Une question qu’on ne peut même pas formuler n’est pas vraiment une question. Or les questions que l’on peut poser s’écrivent, elles aussi, en textes finis : elles sont donc en nombre dénombrable, comme les explications.</li>
+<li>Une question qu’on ne peut même pas formuler n’est pas vraiment une question. Or les questions que l’on peut poser s’écrivent, elles aussi, en textes finis : elles sont donc en nombre dénombrable, comme les explications.</li>
 <li>Une loi scientifique n’explique pas les faits un par un. La loi de la chute des corps tient en une ligne et vaut pour toutes les hauteurs possibles, qui sont en nombre infini et même non dénombrable.</li>
 </ul>
-<p>Une version plus solide de l’idée passe par le calcul plutôt que par le nombre. Si une théorie est un système dont on tire les prédictions de façon mécanique, il existe des questions qu’on peut <em>écrire</em> dans son langage et auxquelles elle ne pourra jamais répondre : c’est le <a href="incompletude.html#godel1">théorème d’incomplétude</a>. Ce n’est pas qu’une curiosité de logicien : en 2015, trois physiciens (Cubitt, Pérez-García et Wolf) ont montré qu’une question précise sur certains matériaux quantiques n’a pas de réponse calculable.</p>
+<p>Une version plus solide de l’idée passe par le calcul plutôt que par le nombre. Si une théorie est un système dont on tire les prédictions de façon mécanique, il existe des questions qu’on peut <em>écrire</em> dans son langage et auxquelles elle ne pourra jamais répondre : c’est le <a href="incompletude.html#godel1">théorème d’incomplétude</a>. Ce n’est pas qu’une curiosité de logicien : en 2015, trois physiciens (Cubitt, Pérez-García et Wolf) ont montré qu’une question précise sur certains matériaux quantiques n’a pas de réponse calculable.</p>
 </div>
 </div>
 
-<nav class="nav-chap"><a href="parcours.html"><small>← Précédent</small>Parcours de lecture</a><a href="bases.html" style="text-align:right"><small>Suivant →</small>Notions de base</a></nav>
+<nav class="nav-chap" aria-label="Chapitres voisins"><a class="precedent" href="parcours.html"><small>← précédent</small>Parcours de lecture</a><a class="suivant" href="notations.html"><small>suivant →</small>Notations</a></nav>
 <footer class="pied">Calculabilité — manuel à trois niveaux de lecture. Auteurs : Frédéric Prost et Claude. Texte sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license">CC BY-SA 4.0</a>, code sous licence MIT. Les mathématiques sont rendues par KaTeX (licence MIT), embarqué localement : le site se lit sans connexion.</footer>
 </main>
 </div>
@@ -94,5 +99,7 @@ $$y_j=\begin{cases}5&\text{si }x_{j-1,j}\neq5,\\ 4&\text{si }x_{j-1,j}=5.\end{ca
 <script src="assets/automates.js"></script>
 <script src="assets/niveaux.js"></script>
 <script src="assets/widgets.js"></script>
+<script src="assets/index-resultats.js"></script>
+<script src="assets/recherche.js"></script>
 </body>
 </html>

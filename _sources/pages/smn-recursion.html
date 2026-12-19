@@ -102,7 +102,7 @@ print(s % s)</code></pre>
 </res>
 
 <atelier titre="un point fixe en Python : programmes qui connaissent leur texte">
-<p>La fonction <code>point_fixe(corps)</code> de <code>recursion.py</code> réalise la construction de la preuve pour des programmes Python. Elle part d’un gabarit $T$ qui contient une marque <code>@@</code> à l’endroit où devra figurer sa propre description ; le programme final est $T$ dans lequel la marque est remplacée par <code>repr(T)</code>, l’écriture de $T$ comme chaîne de caractères. C’est l’application « d’un programme à sa propre description », le $s(e,e)$ de la démonstration.</p>
+<p>La fonction <code>point_fixe(corps)</code> de <code>recursion.py</code> réalise la construction de la preuve pour des programmes Python. Elle part d’un gabarit $T$ qui contient une marque <code>@@</code> à l’endroit où devra figurer sa propre description ; le programme final est $T$ dans lequel la marque est remplacée par <code>repr(T)</code>, l’écriture de $T$ comme chaîne de caractères. C’est l’application « d’un programme à sa propre description », celle qui, dans la démonstration, applique $\varphi_u$ à son propre indice $u$.</p>
 <inclure fichier="assets/programmes/recursion.py" de="def point_fixe(corps):" a="def executer(source" titre="Le point fixe" ouvert="1"/>
 <p>Avec <code>corps = "print(MOI, end='')"</code>, on obtient une quine de trois lignes, que <code>tests.py</code> exécute en vérifiant que sa sortie est exactement son texte :</p>
 <pre><code>_T = "_T = @@\nMOI = _T.replace('@' + '@', repr(_T))\nprint(MOI, end='')\n"
@@ -200,7 +200,7 @@ print(s % (x, s))</code></pre>
 <exo niveau="3" titre="Deux programmes qui s’affichent l’un l’autre" id="ex-smn-mutuels">
 <p>Montrer qu’il existe deux indices <em>distincts</em> $a\ne b$ tels que $\varphi_a$ est la fonction constante égale à $b$, et $\varphi_b$ la fonction constante égale à $a$.</p>
 <corrige>
-<p>Soit $i\ge1$ un indice de $(n,x)\mapsto n$ (il en existe une infinité, donc un non nul : <a href="universalite.html#ex-un-indices">exercice</a>), et $k(n)=s^1_1(i,n)$ : $\varphi_{k(n)}$ est la constante $n$. Par le <a href="hierarchie-arithmetique.html#smn-injectif">lemme de bourrage</a>, on peut choisir $s^1_1$ strictement croissante en $\langle i,n\rangle$ ; une fonction strictement croissante $h$ vérifie $h(m)\ge m$, d’où $k(n)\ge\langle i,n\rangle=\frac{(i+n)(i+n+1)}2+i>n$ puisque $i\ge1$.</p>
+<p>Soit $i\ge1$ un indice de $(n,x)\mapsto n$ (il en existe une infinité, donc un non nul : <a href="universalite.html#ex-un-indices">exercice</a>), et $k(n)=s^1_1(i,n)$ : $\varphi_{k(n)}$ est la constante $n$. D’après le <a href="hierarchie-arithmetique.html#smn-injectif">s-m-n injectif (rembourrage)</a>, on peut choisir $s^1_1$ strictement croissante en $\langle i,n\rangle$ ; une fonction strictement croissante $h$ vérifie $h(m)\ge m$, d’où $k(n)\ge\langle i,n\rangle=\frac{(i+n)(i+n+1)}2+i>n$ puisque $i\ge1$.</p>
 <p>On applique alors le théorème de récursion à $\psi(e,x)=k(e)$ : il existe $a$ tel que $\varphi_a(x)=k(a)$ pour tout $x$. Posons $b=k(a)$. Alors $\varphi_a$ est la constante $b$, $\varphi_b=\varphi_{k(a)}$ est la constante $a$, et $b>a$. La <a href="#double-recursion">double récursion de Smullyan</a> donne une autre preuve, plus symétrique.</p>
 </corrige>
 </exo>

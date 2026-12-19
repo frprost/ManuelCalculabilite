@@ -13,10 +13,10 @@ Ouvrir `index.html` dans un navigateur. Aucun serveur ni connexion n’est néce
 ## Contenu
 
 - 25 chapitres, de la machine de Turing à la complexité, au hasard et au calcul quantique, puis des études de cas (fonction d’Ackermann, castors affairés, calculabilité et IA, autres modèles de calcul) ;
-- des annexes : parcours de lecture, argument de Cantor, notions de base, Leibniz, bibliographie ;
+- des annexes : parcours de lecture, argument de Cantor, notations, notions de base, Leibniz, bibliographie ;
 - des exercices corrigés à la fin de chaque chapitre ;
 - les programmes du niveau technologique, dans `assets/programmes/` : simulateur de machines de Turing, fonctions récursives, compilateur des fonctions récursives vers les machines de Turing, traduction inverse (forme normale de Kleene), λ-calcul, fonction et machine universelles, s-m-n et point fixe, argument diagonal ; `python3 tests.py` vérifie l’ensemble ;
-- les programmes de vérification des autres chapitres, dans `assets/code/` ; chacun s’exécute avec `python3 fichier.py` et vérifie ce qu’il affirme.
+- les programmes de vérification des autres chapitres, dans `assets/code/` ; chacun s’exécute avec `python3 fichier.py` (ou se compile avec `cc` pour les fichiers en C) et vérifie ce qu’il affirme, sauf `sat_experiences.py`, qui demande la bibliothèque `python-sat`, et `castors_far.py`, qui lit la sortie de `castors.c` (commande en tête du fichier).
 
 Les résultats énoncés sans démonstration sont signalés « cité pour information ».
 
@@ -29,6 +29,8 @@ Les résultats énoncés sans démonstration sont signalés « cité pour inform
 | `_sources/build.py` | assemblage : gabarit, sommaire, numérotation, liens précédent/suivant |
 | `assets/style.css` | mise en page (thème clair et sombre) |
 | `assets/*.js` | simulateurs interactifs (machines de Turing, λ-calcul, Post, automates cellulaires) |
+| `assets/recherche.js`, `assets/index-resultats.js` | recherche dans les chapitres et les résultats ; l’index est produit par le build |
+| `assets/fonts/` | police EB Garamond |
 | `assets/programmes/` | programmes Python du niveau technologique (archive produite par le build : `assets/programmes.zip`) |
 | `assets/code/` | programmes de vérification |
 
@@ -47,5 +49,6 @@ Pour produire une copie dans un autre dossier : `python3 _sources/build.py --dif
 - Texte, figures et exercices : [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) (Creative Commons Attribution - Partage dans les mêmes conditions 4.0 International).
 - Code (`assets/code/`, `assets/*.js`, `assets/style.css`, `_sources/build.py`) : licence MIT, voir [`LICENSE-CODE`](LICENSE-CODE).
 - KaTeX (`assets/katex/`) garde sa propre licence MIT, voir `assets/katex/LICENSE`.
+- La police EB Garamond (`assets/fonts/`) est distribuée sous licence SIL Open Font License 1.1, voir `assets/fonts/OFL.txt`.
 
 Le détail est dans [`LICENSE`](LICENSE).

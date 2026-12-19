@@ -93,7 +93,7 @@ La minimisation est la seule opération non primitive ; elle termine parce que l
 <h2>Croissance</h2>
 
 <clair>
-<p>Les premières lignes sont modestes ; la quatrième produit des tours de puissances de 2. $A(4,2)$ a déjà 19 729 chiffres, et $A(4,3)$ ne pourrait pas être écrit même si chaque atome de l’univers portait un chiffre.</p>
+<p>Les premières lignes sont modestes ; la cinquième ($m=4$) produit des tours de puissances de 2. $A(4,2)$ a déjà 19 729 chiffres, et $A(4,3)$ ne pourrait pas être écrit même si chaque atome de l’univers portait un chiffre.</p>
 </clair>
 
 
@@ -156,7 +156,7 @@ Enfin $y+|\vec x|\le 2\max(y,|\vec x|)<A(2,\max(y,|\vec x|))$, d’où $f(y,\vec
 
 <res type="Corollaire" nom="La fonction d’Ackermann n’est pas récursive primitive" id="ack-non-rp">
 <enonce><p>$A$ est calculable et totale, mais n’est pas récursive primitive. Plus précisément, la fonction diagonale $d(n)=A(n,n)$ n’est pas récursive primitive.</p></enonce>
-<tech><p>Si $A$ était récursive primitive, $d=\sigma[A,A^{(1)}_1,A^{(1)}_1]$ le serait aussi ; par le théorème, il existerait $m$ tel que $d(n)<A(m,n)$ pour tout $n$. Pour $n=m$ : $A(m,m)<A(m,m)$, contradiction.</p>
+<tech><p>Si $A$ était récursive primitive, $d=\sigma[A,A^{(1)}_1,A^{(1)}_1]$, c’est-à-dire $d(n)=A(n,n)$, le serait aussi (ici $A$ est la fonction d’Ackermann et $A^{(1)}_1$ la projection d’arité 1, l’identité) ; par le théorème, il existerait $m$ tel que $d(n)<A(m,n)$ pour tout $n$. Pour $n=m$ : $A(m,m)<A(m,m)$, contradiction.</p>
 </tech>
 <philo>
 <p class="en-clair"><strong>En clair.</strong> La fonction d’Ackermann se calcule et donne toujours une réponse, mais on ne peut pas l’écrire avec des boucles « répéter n fois » seulement.</p>

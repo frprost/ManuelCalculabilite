@@ -202,7 +202,7 @@ q3 1 B q4</pre></div></techno>
 <enonce>
 <p>La machine suivante, tirée du polycopié de Ch. Boitet, calcule la soustraction <em>partielle</em> $(x,y)\mapsto x-y$, définie seulement si $x\ge y$ : elle retire une barre à chaque bloc, à tour de rôle, jusqu’à épuisement du second ; si le premier s’épuise d’abord ($x<y$), elle entre dans une boucle infinie.</p>
 $$\begin{aligned}&q_0\,1\,B\,q_0\quad q_0\,B\,R\,q_1\quad q_1\,1\,R\,q_1\quad q_1\,B\,R\,q_2\quad q_2\,1\,R\,q_2\quad q_2\,B\,L\,q_3\quad q_3\,1\,B\,q_3\quad q_3\,B\,L\,q_4\\ &q_4\,1\,L\,q_5\quad q_5\,1\,L\,q_5\quad q_5\,B\,L\,q_6\quad q_6\,B\,R\,q_8\quad q_6\,1\,L\,q_7\quad q_7\,1\,L\,q_7\quad q_7\,B\,R\,q_0\quad q_8\,B\,B\,q_8\end{aligned}$$
-<p>En remplaçant le dernier quadruplet par $q_8\,B\,R\,q_9$ et $q_9\,1\,B\,q_8$ (effacer ce qui reste du second bloc), on obtient la <strong>soustraction propre</strong> $x\monus y=\max(x-y,0)$, totale.</p>
+<p>En remplaçant le dernier quadruplet par $q_8\,B\,R\,q_9$ et $q_9\,1\,B\,q_8$ (effacer ce qui reste du second bloc), on obtient la <strong>différence propre</strong> $x\monus y=\max(x-y,0)$, totale.</p>
 </enonce>
 <philo>
 <p class="en-clair"><strong>En clair.</strong> Pour calculer $x-y$, la machine retire un bâton à chaque paquet, à tour de rôle, jusqu’à ce que le second soit épuisé. Si le premier paquet s’épuise d’abord (quand $x$ est plus petit que $y$), la première version tourne en rond pour toujours ; la seconde version répond 0.</p>
@@ -228,7 +228,7 @@ q6 1 L q7
 q7 1 L q7
 q7 B R q0
 q8 B B q8</pre></div>
-<div class="tm-widget" data-titre="Soustraction propre" data-args="2, 4"><pre class="src">q0 1 B q0
+<div class="tm-widget" data-titre="Différence propre" data-args="2, 4"><pre class="src">q0 1 B q0
 q0 B R q1
 q1 1 R q1
 q1 B R q2
@@ -313,7 +313,7 @@ c3 B R b4</pre></div></techno>
 <tr><td>Projections</td><td>$A^{(k)}_i(x_1,\dots,x_k)=x_i$</td><td><a href="fonctions-recursives.html#f-proj">définition</a></td><td><a href="#f-proj">machine</a></td><td><a href="lambda-calcul.html#f-proj">terme</a></td></tr>
 <tr><td>Addition</td><td>$\mathrm{add}(x,y)=x+y$</td><td><a href="fonctions-recursives.html#f-add">définition</a></td><td><a href="#f-add">machine</a></td><td><a href="lambda-calcul.html#f-add">terme</a></td></tr>
 <tr><td>Prédécesseur</td><td>$\mathrm{pred}(x)=x\monus1$</td><td><a href="fonctions-recursives.html#f-pred">définition</a></td><td><a href="#f-pred">machine</a></td><td><a href="lambda-calcul.html#f-pred">terme</a></td></tr>
-<tr><td>Soustraction propre</td><td>$x\monus y=\max(x-y,0)$</td><td><a href="fonctions-recursives.html#f-monus">définition</a></td><td><a href="#f-monus">machine</a></td><td><a href="lambda-calcul.html#f-monus">terme</a></td></tr>
+<tr><td>Différence propre</td><td>$x\monus y=\max(x-y,0)$</td><td><a href="fonctions-recursives.html#f-monus">définition</a></td><td><a href="#f-monus">machine</a></td><td><a href="lambda-calcul.html#f-monus">terme</a></td></tr>
 <tr><td>Multiplication</td><td>$\mathrm{mult}(x,y)=x\times y$</td><td><a href="fonctions-recursives.html#f-mult">définition</a></td><td><a href="#f-mult">machine</a></td><td><a href="lambda-calcul.html#f-mult">terme</a></td></tr>
 <tr><td>Puissance</td><td>$\mathrm{puiss}(x,y)=x^y$</td><td><a href="fonctions-recursives.html#f-pow">définition</a></td><td><a href="#f-pow">machine</a></td><td><a href="lambda-calcul.html#f-pow">terme</a></td></tr>
 <tr><td>Factorielle</td><td>$\mathrm{fact}(y)=y!$</td><td><a href="fonctions-recursives.html#f-fact">définition</a></td><td><a href="#f-fact">machine</a></td><td><a href="lambda-calcul.html#f-fact">terme</a></td></tr>
@@ -352,8 +352,8 @@ q3 1 B q4</pre></div></techno>
 q1 B R q2
 q2 1 B q3</pre></div></techno>
 </res>
-<res type="Exemple" nom="Soustraction propre" id="f-monus">
-<enonce><p>Spécification : $x\monus y=\max(x-y,0)$.</p><p>Machine de la <a href="#ex-sous">soustraction propre</a> (17 quadruplets) : retirer une barre à chaque bloc, à tour de rôle.</p><p class="trois-vues">Les trois versions : <a href="fonctions-recursives.html#f-monus">récursive</a> · <strong>Turing</strong> · <a href="lambda-calcul.html#f-monus">λ-calcul</a>.</p></enonce>
+<res type="Exemple" nom="Différence propre" id="f-monus">
+<enonce><p>Spécification : $x\monus y=\max(x-y,0)$.</p><p>Machine de la <a href="#ex-sous">différence propre</a> (17 quadruplets) : retirer une barre à chaque bloc, à tour de rôle.</p><p class="trois-vues">Les trois versions : <a href="fonctions-recursives.html#f-monus">récursive</a> · <strong>Turing</strong> · <a href="lambda-calcul.html#f-monus">λ-calcul</a>.</p></enonce>
 <tech><p>Notons $C_k=q_0\,1^{x+1-k}B1^{y+1-k}$. Une itération, depuis $C_k$ : $q_0$ efface la première barre du premier bloc ; $q_1$ puis $q_2$ vont au bout du second bloc ; $q_3$ efface sa dernière barre et regarde à gauche. Si le second bloc est vide, $q_4$ lit le séparateur et s’arrête. Sinon $q_5$ revient au premier bloc et $q_6$ regarde sa dernière case : s’il est vide, $q_8,q_9$ effacent ce qui reste du second bloc et s’arrêtent ; sinon $q_7$ revient à sa première barre, et l’on est en $C_{k+1}$ (le premier bloc perd sa barre de gauche, le second sa barre de droite : le séparateur reste un seul blanc).</p><p>Si $x\ge y$, le second bloc se vide à l’itération $k=y+1$, alors que le premier a encore $x+1-(y+1)=x-y$ barres : résultat $x-y$. Si $x<y$, le premier bloc se vide à l’itération $x+1$, le second a encore $y-x\ge1$ barres, qui sont effacées : résultat $0$.</p></tech>
 <techno><p>Voir la <a href="#ex-sous">machine exécutable</a>.</p></techno>
 </res>
@@ -497,7 +497,7 @@ d1 B B z</pre></div><p>La machine compilée depuis la définition récursive :</
 <enonce>
 <p>Soit $A\subseteq\N$. Une machine relative à l’oracle $A$ peut contenir, en plus des trois formes habituelles, des quadruplets de la forme $q_i\,S_j\,q_k\,q_l$. Si $\alpha=\gamma\,q_i\,S_j\,\delta$ et $q_i\,S_j\,q_k\,q_l\in P_Z$, alors</p>
 $$\alpha\vdash_{Z^A}\gamma\,q_k\,S_j\,\delta \text{ si } \langle\alpha\rangle\in A,\qquad \alpha\vdash_{Z^A}\gamma\,q_l\,S_j\,\delta \text{ si } \langle\alpha\rangle\notin A.$$
-<p>On définit comme plus haut $\Psi^{(n)}_{Z^A}$ et la classe $\mathcal T^A$ des fonctions $A$-calculables. On démontre que $\mathcal T^A=P^A$, les fonctions récursives relativement à $A$ (<a href="equivalence.html#relatif">équivalence relative</a>).</p>
+<p>On définit comme plus haut $\Psi^{(n)}_{Z^A}$ et la classe $\mathcal T^A$ des fonctions $A$-calculables. On démontre que $\mathcal T^A=\PR^A$, les fonctions récursives relativement à $A$ (<a href="equivalence.html#relatif">équivalence relative</a>).</p>
 </enonce>
 <philo>
 <p class="en-clair"><strong>En clair.</strong> Une machine avec oracle est une machine ordinaire qui a le droit, à certains moments, de poser une question du type « ce nombre a-t-il telle propriété ? » et de recevoir la bonne réponse sans effort.</p>
@@ -526,7 +526,7 @@ q_4\,1\,B\,q_7 & q_7\,B\,R\,q_4 & &
 <p>La même machine, pour un autre oracle $B$, calcule $\chi_B$ : c’est une seule machine, « uniforme en l’oracle ».</p>
 </tech>
 <techno>
-<p>Vérification par simulation de la machine ci-dessus pour les 63 ensembles $A\subseteq\{0,\dots,5\}$ de taille au plus 6 et $x\le 7$ : le résultat est toujours $\chi_A(x)$.</p>
+<p>Vérification par simulation de la machine ci-dessus pour les 64 ensembles $A\subseteq\{0,\dots,5\}$ et $x\le 7$ : le résultat est toujours $\chi_A(x)$.</p>
 <pre><code>Q = {('q0','1'):('B','q1'), ('q1','B'):('R','q2'),
      ('q3','1'):('B','q5'), ('q5','B'):('R','q3'), ('q3','B'):('1','q6'),
      ('q4','1'):('B','q7'), ('q7','B'):('R','q4')}
@@ -555,19 +555,19 @@ def psi(x, A):
 
 <p>On distingue trois formes d’universalité des machines de Turing : l’universalité <em>externe</em> (modifier raisonnablement le modèle ne change pas ce qu’il calcule, ci-dessous), l’universalité <em>interne</em> (une seule machine simule toutes les autres, voir <a href="universalite.html">Universalité</a>) et l’universalité <em>en termes de modèles de calcul</em> (la <a href="these-church.html">thèse de Church-Turing</a>).</p>
 
-<p>On peut donner plus de capacités à la machine : écrire <em>et</em> se déplacer en un seul pas (quintuplets, c’est le modèle des <a href="castors-affaires.html">castors affairés</a>), plusieurs bandes, plusieurs têtes sur une même bande, un programme non déterministe, ou une combinaison de tout cela. On peut aussi lui en retirer : bande infinie d’un seul côté, alphabet réduit à $\{B,1\}$, nombre d’états borné une fois pour toutes (il suffit d’une <a href="universalite.html#universelle">machine universelle</a>). Pour chacun de ces modèles on reprend le même schéma (descriptions instantanées, pas de calcul, résultante, fonction calculée), et l’on obtient exactement la classe $T$ des fonctions Turing-calculables. Les simulations changent le temps de calcul d’un facteur au plus polynomial (voir <a href="trois-approches.html#cout-simulation">Coût de la simulation</a>), mais jamais l’ensemble des fonctions calculables. Voici le cas le plus simple traité en détail.</p>
+<p>On peut donner plus de capacités à la machine : écrire <em>et</em> se déplacer en un seul pas (quintuplets, c’est le modèle des <a href="castors-affaires.html">castors affairés</a>), plusieurs bandes, plusieurs têtes sur une même bande, un programme non déterministe, ou une combinaison de tout cela. On peut aussi lui en retirer : bande infinie d’un seul côté, alphabet réduit à $\{B,1\}$, nombre d’états borné une fois pour toutes (il suffit d’une <a href="universalite.html#universelle">machine universelle</a>). Pour chacun de ces modèles on reprend le même schéma (descriptions instantanées, pas de calcul, résultante, fonction calculée), et l’on obtient exactement la classe $\mathcal T$ des fonctions Turing-calculables. Les simulations changent le temps de calcul d’un facteur au plus polynomial (voir <a href="trois-approches.html#cout-simulation">Coût de la simulation</a>), mais jamais l’ensemble des fonctions calculables. Voici le cas le plus simple traité en détail.</p>
 
 <res type="Théorème" nom="Les machines à quintuplets calculent les mêmes fonctions" id="quintuplets">
 <enonce>
-<p>Une <strong>machine à quintuplets</strong> (ou « mobile ») est un ensemble fini consistant de quintuplets $q_i\,S_j\,S_k\,X\,q_l$ avec $X\in\{L,R,I\}$ : en lisant $S_j$ dans l’état $q_i$, elle écrit $S_k$, se déplace à gauche, à droite ou reste immobile ($I$), et passe dans l’état $q_l$. En définissant de la même manière descriptions instantanées, calculs et fonctions calculées $\Psi^{(n)}$, on obtient une classe $T_m$ de fonctions, et $T_m=T$.</p>
+<p>Une <strong>machine à quintuplets</strong> (ou « mobile ») est un ensemble fini consistant de quintuplets $q_i\,S_j\,S_k\,X\,q_l$ avec $X\in\{L,R,I\}$ : en lisant $S_j$ dans l’état $q_i$, elle écrit $S_k$, se déplace à gauche, à droite ou reste immobile ($I$), et passe dans l’état $q_l$. En définissant de la même manière descriptions instantanées, calculs et fonctions calculées $\Psi^{(n)}$, on obtient une classe $\mathcal T_m$ de fonctions, et $\mathcal T_m=\mathcal T$.</p>
 </enonce>
 <philo>
 <p class="en-clair"><strong>En clair.</strong> Une machine qui, à chaque étape, écrit un signe <em>et</em> se déplace ne calcule rien de plus qu’une machine qui fait l’un ou l’autre. Elle va seulement deux fois plus vite.</p>
 <p>C’est le premier exemple d’un fait général : les détails de la définition ne comptent pas. Changer les règles du jeu change la vitesse, jamais la frontière entre ce qui se calcule et ce qui ne se calcule pas.</p>
 </philo>
 <tech>
-<p>$T\subseteq T_m$ : une machine à quadruplets est une machine à quintuplets qui n’utilise qu’une partie de ses possibilités. On remplace $q_i\,S_j\,S_k\,q_l$ par $q_i\,S_j\,S_k\,I\,q_l$, et $q_i\,S_j\,X\,q_l$ ($X=L,R$) par $q_i\,S_j\,S_j\,X\,q_l$. Une récurrence sur la longueur des calculs montre que les deux machines ont les mêmes résultantes.</p>
-<p>$T_m\subseteq T$ : un quintuplet $q_i\,S_j\,S_k\,I\,q_l$ devient le quadruplet $q_i\,S_j\,S_k\,q_l$. Pour $q_i\,S_j\,S_k\,X\,q_l$ avec $X=L$ ou $R$, il faut d’abord écrire, puis se déplacer, en passant par un état intermédiaire <em>nouveau</em> $r$, propre à ce quintuplet : $q_i\,S_j\,S_k\,r$ et $r\,S_k\,X\,q_l$. La machine obtenue est consistante, et chaque pas de la machine à quintuplets est simulé par un ou deux pas.</p>
+<p>$\mathcal T\subseteq\mathcal T_m$ : une machine à quadruplets est une machine à quintuplets qui n’utilise qu’une partie de ses possibilités. On remplace $q_i\,S_j\,S_k\,q_l$ par $q_i\,S_j\,S_k\,I\,q_l$, et $q_i\,S_j\,X\,q_l$ ($X=L,R$) par $q_i\,S_j\,S_j\,X\,q_l$. Une récurrence sur la longueur des calculs montre que les deux machines ont les mêmes résultantes.</p>
+<p>$\mathcal T_m\subseteq\mathcal T$ : un quintuplet $q_i\,S_j\,S_k\,I\,q_l$ devient le quadruplet $q_i\,S_j\,S_k\,q_l$. Pour $q_i\,S_j\,S_k\,X\,q_l$ avec $X=L$ ou $R$, il faut d’abord écrire, puis se déplacer, en passant par un état intermédiaire <em>nouveau</em> $r$, propre à ce quintuplet : $q_i\,S_j\,S_k\,r$ et $r\,S_k\,X\,q_l$. La machine obtenue est consistante, et chaque pas de la machine à quintuplets est simulé par un ou deux pas.</p>
 </tech>
 <techno>
 <p>Le compilateur en action sur la machine à 2 états du chapitre des castors affairés ($A\,B\,1\,R\,B$ ; $A\,1\,1\,L\,B$ ; $B\,B\,1\,L\,A$ ; $B\,1\,1\,R\,h$) : chaque quintuplet donne un quadruplet d’écriture et un de déplacement, avec un état intermédiaire par quintuplet.</p>
@@ -575,7 +575,7 @@ def psi(x, A):
 A 1 1 r2     r2 1 L B      # A 1 1 L B
 B B 1 r3     r3 1 L A      # B B 1 L A
 B 1 1 r4     r4 1 R h      # B 1 1 R h</code></pre>
-<p>Ici les intermédiaires $r_1,r_2$ ont le même état d’arrivée $B$ et lisent le même symbole $1$ : avec un seul état « $B^w$ », on aurait eu à la fois $B^w\,1\,R\,B$ et $B^w\,1\,L\,B$. C’est exactement l’écueil signalé ci-dessus.</p>
+<p>Ici les intermédiaires $r_1,r_2$ ont le même état d’arrivée $B$ et lisent le même symbole $1$ : avec un seul état « $B^w$ », on aurait eu à la fois $B^w\,1\,R\,B$ et $B^w\,1\,L\,B$. La machine ne serait plus consistante : il faut bien un état intermédiaire par quintuplet.</p>
 </techno>
 </res>
 
